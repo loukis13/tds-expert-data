@@ -462,6 +462,71 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
   .st-pre{display:none}
   .masthead .jump{width:32px}
 }
+/* range filters: weight, height, diameter and capacity, each a from - to range with two handles */
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rbox{display:flex;flex-direction:column;gap:4px;min-width:0;border:0;background:transparent;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.rbox .fl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-left:4px}
+.rbox .rv{display:flex;align-items:center;gap:7px;min-width:0;border:1.5px solid var(--line);background:var(--sheet);border-radius:14px;padding:11px 12px;font-size:14.5px;font-weight:600;box-shadow:var(--raise);transition:border-color .15s,background-color .15s}
+.rbox .rv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rbox .rv svg{flex:none;color:var(--muted)}
+.rbox:hover .rv{border-color:var(--accent)}
+.rbox.on .rv{background:var(--accent-soft);border-color:var(--accent)}
+.rbox.on .fl,.rbox.on .rv svg{color:var(--accent)}
+.rbox[aria-expanded="true"] .rv{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--raise)}
+.rpanel{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px;box-shadow:var(--raise);display:flex;flex-direction:column;gap:4px}
+.rpanel:empty{display:none}
+.rline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.rline .rl{font-size:14.5px;color:var(--muted)}
+.rline .rl b{color:var(--ink);font-weight:600}
+.rline .rl b.on{color:var(--accent)}
+.rlink{border:0;background:transparent;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer;padding:4px 6px;border-radius:8px}
+.rlink:hover{background:var(--accent-soft)}
+.rslider{position:relative;height:38px;touch-action:none}
+.rslider .trk{position:absolute;left:13px;right:13px;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:var(--accent-soft)}
+.rslider .fill{position:absolute;top:0;bottom:0;left:0;right:0;border-radius:3px;background:var(--accent)}
+.rslider input{position:absolute;left:0;top:0;width:100%;height:38px;margin:0;padding:0;background:transparent;pointer-events:none;-webkit-appearance:none;appearance:none;outline:none}
+.rslider input::-webkit-slider-runnable-track{height:38px;background:transparent;border:0}
+.rslider input::-moz-range-track{height:38px;background:transparent;border:0}
+.rslider input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:6px;border-radius:50%;background:var(--accent);border:3px solid var(--sheet);box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:grab}
+.rslider input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--sheet);box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:grab}
+.rslider input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--marker),0 1px 5px rgba(0,0,0,.35)}
+.rnums{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.rnums .cin{width:116px}
+.rnums .cin input{font-size:16px;padding:8px 2px 8px 10px}
+.rfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;flex-wrap:wrap}
+.rfoot .note{flex:1;min-width:200px}
+@media (max-width:560px){
+  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .rbox .rv{padding:10px;font-size:13.5px;border-radius:12px}
+  .rbox .fl{font-size:10.5px;padding-left:2px}
+}
+/* key figures: the ± printed in the TDS next to the value */
+.fig b .tol{font-size:.72em;font-weight:700;letter-spacing:0;white-space:nowrap}
+.fig small{font-size:12px;color:var(--muted);line-height:1.3}
+/* the price calculator opens on its own page from the product page */
+.calc-open{justify-content:flex-start;gap:12px;width:100%;padding:11px 14px;border-radius:16px;font-size:15.5px;text-align:left}
+.calc-open .ci{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.calc-open .ct{flex:1;display:flex;flex-direction:column;gap:1px}
+.calc-open .ct small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.calc-open > svg{color:var(--muted);flex:none}
+/* plant certificates, and reporting a problem */
+.certs{display:flex;flex-direction:column}
+.cert{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 0}
+.cert+.cert{border-top:1px solid var(--line)}
+.cert .cn{flex:1;min-width:170px;display:flex;flex-direction:column;gap:1px}
+.cert .cn b{font-weight:650;font-size:14.5px}
+.cert .cn span{font-size:12.5px;color:var(--muted)}
+.cst{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cst.ok{color:var(--ok);background:var(--ok-soft)}
+.cst.soon{color:var(--redline);background:var(--redline-soft)}
+.cst.bad{color:var(--accent-ink);background:var(--accent)}
+.cst.nd{color:var(--muted);background:var(--paper)}
+.certs-more{margin-top:4px}
+.certs-more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent);padding:6px 0}
+.ans .certs{background:var(--paper);border-radius:14px;padding:0 12px}
+.report{border-style:dashed;border-width:1.5px}
+.report .acts{margin-top:10px;align-items:center}
+.report .btn.primary svg{flex:none}
 /* phone app: the page runs inside the TDS Expert app and draws under the status bar */
 .app .masthead{padding-top:var(--inset-top,0px)}
 .app .sheet-top{padding-top:calc(8px + var(--inset-top,0px))}
@@ -565,8 +630,9 @@ const DASH_RE = /[\u2012\u2013\u2014\u2015]/g;
 const S = {
   base: [], recs: [], meta: null, byId: new Map(), keyMap: new Map(), digitMap: new Map(),
   overlay: new Map(), syncMeta: null, syncState: "idle",
-  filter: { plant: "", process: "", category: "" },
+  filter: { plant: "", process: "", category: "", rng: {} },
   q: "", compare: [], loaded: false, loadError: null,
+  certs: null, cfg: {}, rOpen: null, rdom: null,
   caps: { mcp: null, db: null, sample: null, user: null, downloads: null },
   live: { state: "idle", items: [], checkedAt: null, error: null, fromCache: false },
   liveText: new Map(), claudeCtl: null, ingest: new Map(), done: [],
@@ -622,13 +688,14 @@ const Native = {
     if (m.type === "init") { appSettings(m); this.init = m; if (this.onInit) this.onInit(m); refreshCopilotStatus(); return; }
     if (m.type === "update") { appApplyUpdate(m.overlay, m.checkedAt, true); return; }
     if (m.type === "updateStatus") { S.app.check = { state: m.state, at: m.checkedAt || S.app.check.at }; renderStatus(); refreshUpdatesView(); return; }
-    if (m.type === "back") { if (!$("#sheet").hidden) go(""); }
+    if (m.type === "back") { if (!$("#sheet").hidden) goBack(); }
   }
 };
 /* settings from the app: they come before the page starts, and again with "init" in case they came late */
 function appSettings(o) {
   if (!o) return;
   if (o.version) S.app.version = o.version;
+  if (o.platform) S.app.platform = o.platform;
   if (o.claudeUrl) S.app.claudeUrl = o.claudeUrl;
   if (o.insets) {
     document.documentElement.style.setProperty("--inset-top", (o.insets.top || 0) + "px");
@@ -636,7 +703,7 @@ function appSettings(o) {
   }
 }
 if (NATIVE) {
-  S.app = { sk: null, published: "", files: 0, pending: null, check: { state: "idle", at: "" }, version: "", claudeUrl: "", copilot: { loaded: false, signedIn: false, name: "", email: "" } };
+  S.app = { sk: null, published: "", files: 0, sheetFiles: 0, platform: "", pending: null, check: { state: "idle", at: "" }, version: "", claudeUrl: "", copilot: { loaded: false, signedIn: false, name: "", email: "" } };
   document.documentElement.classList.add("app");
   window.TDS_APP = window.TDS_APP || { inbox: [] };
   appSettings(window.TDS_APP);
@@ -644,6 +711,12 @@ if (NATIVE) {
   window.TDS_APP.receive = m => Native.receive(m);
   inbox.splice(0).forEach(m => Native.receive(m));
 }
+
+/* the rules every Copilot and Claude question carries (from the TDS app handover brief): values only from the exact
+   product, similar codes are other products, plant + code, every configuration, data checks, certificates per plant,
+   links only as given */
+const AI_RULES_EN = "Rules: (1) Take a product's values only from that product's own line or block. A similar code is a different product (art300, art300s, art300 TH/IML, Art 300.1, art95/300 and art302 are six products): never move a value from one to another. (2) The same code can exist at several plants with different values: give each plant separately, or ask which plant. (3) Quote values exactly as written, with units and tolerances, and give the product code, company, plant and TDS version with them. When a data sheet gives several weights or options, give all of them. (4) If a data sheet has a data check, give the value as printed and say to confirm it with Quality before sending it to a customer. (5) Certificates belong to the plant, not to the product: to say whether a product has a certificate, find the product's plant and look at that plant's certificates in the list; give the certificate number and the valid-until date; an expired certificate is not valid (say that Quality must provide the renewed one); never use another plant's certificate. (6) Use only the links given here, copied unchanged; never build a link.";
+const AI_RULES_EL = "Κανόνες: (1) Πάρε τις τιμές ενός προϊόντος μόνο από τη δική του γραμμή ή ενότητα. Ένας παρόμοιος κωδικός είναι άλλο προϊόν (τα art300, art300s, art300 TH/IML, Art 300.1, art95/300 και art302 είναι έξι διαφορετικά προϊόντα): μη μεταφέρεις ποτέ τιμή από το ένα στο άλλο. (2) Ο ίδιος κωδικός μπορεί να υπάρχει σε περισσότερα εργοστάσια με διαφορετικές τιμές: δώσε κάθε εργοστάσιο χωριστά ή ρώτα ποιο. (3) Γράψε τις τιμές ακριβώς όπως είναι, με μονάδες και ανοχές, μαζί με τον κωδικό προϊόντος, την εταιρεία, το εργοστάσιο και την έκδοση του TDS. Όταν ένα δελτίο δίνει πολλά βάρη ή επιλογές, δώσε όλα. (4) Αν ένα δελτίο έχει έλεγχο δεδομένων (data check), δώσε την τιμή όπως είναι τυπωμένη και πες να επιβεβαιωθεί με το Τμήμα Ποιότητας πριν σταλεί σε πελάτη. (5) Τα πιστοποιητικά ανήκουν στο εργοστάσιο, όχι στο προϊόν: για να πεις αν ένα προϊόν έχει ένα πιστοποιητικό, βρες το εργοστάσιο του προϊόντος και κοίτα τα πιστοποιητικά αυτού του εργοστασίου στη λίστα· δώσε τον αριθμό του πιστοποιητικού και την ημερομηνία λήξης· ένα πιστοποιητικό που έχει λήξει δεν ισχύει (πες ότι το ανανεωμένο πρέπει να το δώσει το Τμήμα Ποιότητας)· μη χρησιμοποιείς ποτέ πιστοποιητικό άλλου εργοστασίου. (6) Χρησιμοποίησε μόνο τους συνδέσμους που δίνονται εδώ, αυτούσιους· μη φτιάχνεις ποτέ σύνδεσμο.";
 
 /* ---------------- language ---------------- */
 const I18N = {
@@ -753,12 +826,35 @@ const I18N = {
     hoCopilot: "Copilot opened in a new tab. Microsoft doesn't let other apps fill in Copilot's message box, so your question and the data sheet data are copied for you:",
     hoCopilotSteps: ["Click the message box in Copilot (sign in with your work account if asked)", "Paste: Ctrl+V, or long-press and Paste on a phone", "Press Enter"],
     copyOpenCopilot: "Copy and open Copilot again", whatCopied: "What was copied",
-    aiAskCopilot: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). Below are all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row). Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. For details the catalogue does not have (for example materials, certificates or drawings), search the TDS PDFs on the SharePoint site TDSRigidPackaging. Quote values exactly as written, with units and tolerances, and give the product code, company and plant for each. For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
-    aiAskClaude: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). The TDS data pasted with this message holds all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row). Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. If you can search SharePoint (Microsoft 365 connector), use it for details the catalogue does not have (for example materials, certificates or drawings): the TDS PDFs are on the SharePoint site TDSRigidPackaging. Quote values exactly as written, with units and tolerances, and give the product code, company and plant for each. For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
+    aiAskCopilot: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). Below are all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row), then the certificates of each plant. Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. " + AI_RULES_EN + " Use this message for the values it holds; search the TDS PDFs on the SharePoint site TDSRigidPackaging only for details that are not here (for example materials or drawings). For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
+    aiAskClaude: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). The TDS data pasted with this message holds all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row), then the certificates of each plant. Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. " + AI_RULES_EN + " Use the pasted data for the values it holds; if you can search SharePoint (Microsoft 365 connector), use it only for details that are not in the data (for example materials or drawings): the TDS PDFs are on the SharePoint site TDSRigidPackaging. For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
     aiTop: "Data sheets that best match the question (full data):",
     aiCatalogue: n => "TDS catalogue: all " + n + " data sheets, one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF",
     aiCataloguePart: (n, k) => "TDS catalogue, part (" + k + " of " + n + " data sheets; the others are on the SharePoint site TDSRigidPackaging), one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF",
     aiDataNote: n => "+ the data of all " + n + " data sheets",
+    r_w: "Weight", r_h: "Height", r_d: "Diameter", r_c: "Capacity", rGroup: "Weight and size ranges", rAny: "Any", rFrom: v => "From " + v, rUpTo: v => "Up to " + v,
+    rMin: "Minimum", rMax: "Maximum", rFromL: "From", rToL: "to", rClear: "Clear", rDone: "Done",
+    rNote: "Data sheets that don't state this value are hidden while the range is set.", rNoteW: "A product printed in several weights shows if one of them is in the range.",
+    moreW: n => n + " weights on the TDS",
+    calcOpen: "Price calculator", calcOpenSub: "Cost from the weight on this TDS", backTo: c => "Back to " + c,
+    calcNote: "The cost is worked out from the weight printed on the TDS. The price per kg and quantity you enter stay on this device.",
+    certTitle: "Certificates of the plant", certNote: (p, d) => "Certificates belong to the plant (" + p + "), not to one product. From SharePoint" + (d ? ", list of " + d : "") + ".",
+    certNone: p => "No certificates of " + p + " are on SharePoint. Ask Quality.", certValid: d => "Valid until " + d, certSoon: d => "Expires " + d, certExpired: d => "Expired " + d, certNoDate: "No expiry date",
+    certAskQA: "Expired: ask Quality for the renewed certificate.", certMore: n => "Sustainability and other certificates (" + n + ")", certNo: n => "No. " + n,
+    certLoading: "The plant certificates come with the data updates: tap the data date at the top, then Check for updates.", certMini: "Certificates of the plant (from SharePoint)",
+    reportTitle: "Something wrong in this data sheet?", reportText: "Report it to Quality. Copilot writes the email with the TDS PDF; you describe the problem in it and press Send.",
+    reportBtn: "Report", reportMail: "Use my email app instead", reportToast: "Copilot is writing the email. Describe the problem in it, then press Send.",
+    reportToastPc: "The report is copied and Copilot opened next to this window: click its message box, press Ctrl+V, then Enter. Copilot writes the email; describe the problem and press Send.",
+    reportCopied: "Report copied. Paste it into Copilot and press Enter; Copilot writes the email.",
+    aiCerts: (d, today) => "Plant certificates on SharePoint (site TDSRigidPackaging, CERTIFICATES folders" + (d ? "; list of " + d : "") + "; status on " + today + "), one per line: company plant | certificate | number | issued | valid until | status | PDF",
+    aiCertValid: "valid", aiCertSoon: n => "valid, expires in " + n + " days", aiCertExpired: "EXPIRED: not valid, Quality must provide the renewed certificate", aiCertNone: "no certificates on SharePoint",
+    lockTextPc: "Enter the password to open the data sheets on this computer.", lockHelpPc: "You enter it once on each computer. Ask the person who shared the app with you for it.",
+    appHowTextPc: n => "This computer keeps a password-locked copy of the " + n + " data sheets. Every weekday at 06:46 (Athens time) the data sheets are refreshed from SharePoint, and the app downloads the changes when you open it.",
+    appPhoneTitlePc: "This computer", appLockTextPc: "Locking removes the password from this browser. You will need it again to open the app.",
+    hoCopilotAppPc: "Copilot opened in a window next to this one (the first time, sign in with your Thrace Microsoft 365 account). Your question and the data sheet data are copied: click in Copilot's message box, press Ctrl+V, then Enter.",
+    hoClaudeAppPc: "Claude opened in a window next to this one (the first time, sign in with your Claude account). Your question and the data sheet data are copied: click in Claude's message box, press Ctrl+V, then Enter.",
+    copilotNotConfiguredPc: "Copilot opens in a window next to this one. Sign in once with your Thrace Microsoft 365 work account. After that, Ask Copilot copies your question with the data sheet data: press Ctrl+V and Enter in Copilot.",
+    claudeInAppPc: "Claude opens in a window next to this one. Sign in once with your Claude account. After that, Ask Claude copies your question with the data sheet data: press Ctrl+V and Enter in Claude.",
     aiPrompt: (q, ctx) => (q ? q + "\n\n" : "") + "Answer using only the technical data sheets (TDS) below, from Thrace Group rigid packaging. Quote values exactly as written, with units and tolerances. For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; state the weight you used and show the calculation. If the data does not answer the question, say so.\n\nTDS data:\n" + ctx
   },
   el: {
@@ -867,12 +963,35 @@ const I18N = {
     hoCopilot: "Το Copilot άνοιξε σε νέα καρτέλα. Η Microsoft δεν επιτρέπει σε άλλες εφαρμογές να συμπληρώνουν το πλαίσιο μηνύματος του Copilot, γι' αυτό η ερώτηση και τα στοιχεία του δελτίου αντιγράφηκαν για εσάς:",
     hoCopilotSteps: ["Πατήστε στο πλαίσιο μηνύματος του Copilot (συνδεθείτε με τον εταιρικό σας λογαριασμό αν ζητηθεί)", "Επικόλληση: Ctrl+V, ή παρατεταμένο πάτημα και Επικόλληση στο κινητό", "Πατήστε Enter"],
     copyOpenCopilot: "Αντιγραφή και άνοιγμα του Copilot ξανά", whatCopied: "Τι αντιγράφηκε",
-    aiAskCopilot: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Παρακάτω είναι και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, και μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους). Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. Για στοιχεία που δεν έχει ο κατάλογος (π.χ. υλικά, πιστοποιήσεις, σχέδια), ψάξε στα PDF των TDS στο SharePoint site TDSRigidPackaging. Γράψε τις τιμές ακριβώς όπως είναι, με μονάδες και ανοχές, με τον κωδικό προϊόντος, την εταιρεία και το εργοστάσιο για καθεμία. Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
-    aiAskClaude: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Τα στοιχεία TDS που επικολλήθηκαν με αυτό το μήνυμα περιέχουν και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, και μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους). Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. Αν μπορείς να ψάξεις στο SharePoint (σύνδεση Microsoft 365), χρησιμοποίησέ το για στοιχεία που δεν έχει ο κατάλογος (π.χ. υλικά, πιστοποιήσεις, σχέδια): τα PDF των TDS είναι στο SharePoint site TDSRigidPackaging. Γράψε τις τιμές ακριβώς όπως είναι, με μονάδες και ανοχές, με τον κωδικό προϊόντος, την εταιρεία και το εργοστάσιο για καθεμία. Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
+    aiAskCopilot: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Παρακάτω είναι και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους) και στο τέλος τα πιστοποιητικά κάθε εργοστασίου. Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. " + AI_RULES_EL + " Για τις τιμές που υπάρχουν σε αυτό το μήνυμα χρησιμοποίησε αυτό το μήνυμα· ψάξε στα PDF των TDS στο SharePoint site TDSRigidPackaging μόνο για στοιχεία που δεν είναι εδώ (π.χ. υλικά ή σχέδια). Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
+    aiAskClaude: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Τα στοιχεία TDS που επικολλήθηκαν με αυτό το μήνυμα περιέχουν και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους) και στο τέλος τα πιστοποιητικά κάθε εργοστασίου. Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. " + AI_RULES_EL + " Για τις τιμές που υπάρχουν στα στοιχεία χρησιμοποίησε τα στοιχεία· αν μπορείς να ψάξεις στο SharePoint (σύνδεση Microsoft 365), χρησιμοποίησέ το μόνο για στοιχεία που δεν υπάρχουν εδώ (π.χ. υλικά ή σχέδια): τα PDF των TDS είναι στο SharePoint site TDSRigidPackaging. Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
     aiTop: "Τα δελτία που ταιριάζουν καλύτερα στην ερώτηση (πλήρη στοιχεία):",
     aiCatalogue: n => "Κατάλογος TDS: και τα " + n + " δελτία, ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF",
     aiCataloguePart: (n, k) => "Κατάλογος TDS, μέρος (" + k + " από " + n + " δελτία· τα υπόλοιπα είναι στο SharePoint site TDSRigidPackaging), ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF",
     aiDataNote: n => "+ τα στοιχεία και των " + n + " δελτίων",
+    r_w: "Βάρος", r_h: "Ύψος", r_d: "Διάμετρος", r_c: "Χωρητικότητα", rGroup: "Εύρη βάρους και διαστάσεων", rAny: "Όλα", rFrom: v => "Από " + v, rUpTo: v => "Έως " + v,
+    rMin: "Ελάχιστο", rMax: "Μέγιστο", rFromL: "Από", rToL: "έως", rClear: "Καθαρισμός", rDone: "Τέλος",
+    rNote: "Όσο ισχύει το εύρος, τα δελτία που δεν αναφέρουν αυτή την τιμή δεν εμφανίζονται.", rNoteW: "Ένα προϊόν με πολλά βάρη εμφανίζεται αν ένα από αυτά είναι μέσα στο εύρος.",
+    moreW: n => n + " βάρη στο TDS",
+    calcOpen: "Υπολογισμός τιμής", calcOpenSub: "Κόστος από το βάρος αυτού του TDS", backTo: c => "Πίσω στο " + c,
+    calcNote: "Το κόστος υπολογίζεται από το βάρος που γράφει το TDS. Η τιμή ανά κιλό και η ποσότητα που βάζετε μένουν σε αυτή τη συσκευή.",
+    certTitle: "Πιστοποιητικά του εργοστασίου", certNote: (p, d) => "Τα πιστοποιητικά ανήκουν στο εργοστάσιο (" + p + "), όχι σε ένα προϊόν. Από το SharePoint" + (d ? ", λίστα της " + d : "") + ".",
+    certNone: p => "Δεν υπάρχουν πιστοποιητικά για " + p + " στο SharePoint. Ρωτήστε το Τμήμα Ποιότητας.", certValid: d => "Ισχύει έως " + d, certSoon: d => "Λήγει " + d, certExpired: d => "Έληξε " + d, certNoDate: "Χωρίς ημερομηνία λήξης",
+    certAskQA: "Έχει λήξει: ζητήστε το ανανεωμένο πιστοποιητικό από το Τμήμα Ποιότητας.", certMore: n => "Βιωσιμότητα και άλλα πιστοποιητικά (" + n + ")", certNo: n => "Αρ. " + n,
+    certLoading: "Τα πιστοποιητικά του εργοστασίου έρχονται με τις ενημερώσεις δεδομένων: πατήστε την ημερομηνία δεδομένων πάνω δεξιά και μετά Έλεγχος για ενημερώσεις.", certMini: "Πιστοποιητικά του εργοστασίου (από το SharePoint)",
+    reportTitle: "Κάτι λάθος σε αυτό το δελτίο;", reportText: "Αναφέρετέ το στο Τμήμα Ποιότητας. Το Copilot γράφει το email με το PDF του TDS· εσείς περιγράφετε το πρόβλημα και πατάτε Αποστολή.",
+    reportBtn: "Αναφορά", reportMail: "Με την εφαρμογή email", reportToast: "Το Copilot γράφει το email. Περιγράψτε το πρόβλημα και πατήστε Αποστολή.",
+    reportToastPc: "Η αναφορά αντιγράφηκε και το Copilot άνοιξε δίπλα: κάντε κλικ στο πλαίσιο μηνύματος, πατήστε Ctrl+V και μετά Enter. Το Copilot γράφει το email· περιγράψτε το πρόβλημα και πατήστε Αποστολή.",
+    reportCopied: "Η αναφορά αντιγράφηκε. Επικολλήστε την στο Copilot και πατήστε Enter· το Copilot γράφει το email.",
+    aiCerts: (d, today) => "Πιστοποιητικά των εργοστασίων στο SharePoint (site TDSRigidPackaging, φάκελοι CERTIFICATES" + (d ? "· λίστα της " + d : "") + "· κατάσταση στις " + today + "), ένα ανά γραμμή: εταιρεία εργοστάσιο | πιστοποιητικό | αριθμός | έκδοση | ισχύει έως | κατάσταση | PDF",
+    aiCertValid: "ισχύει", aiCertSoon: n => "ισχύει, λήγει σε " + n + " ημέρες", aiCertExpired: "ΕΧΕΙ ΛΗΞΕΙ: δεν ισχύει, το ανανεωμένο πρέπει να το δώσει το Τμήμα Ποιότητας", aiCertNone: "κανένα πιστοποιητικό στο SharePoint",
+    lockTextPc: "Βάλτε τον κωδικό για να ανοίξουν τα τεχνικά δελτία σε αυτόν τον υπολογιστή.", lockHelpPc: "Τον βάζετε μία φορά σε κάθε υπολογιστή. Ζητήστε τον από τον συνάδελφο που σας έδωσε την εφαρμογή.",
+    appHowTextPc: n => "Αυτός ο υπολογιστής κρατά ένα κλειδωμένο με κωδικό αντίγραφο των " + n + " τεχνικών δελτίων. Κάθε εργάσιμη στις 06:46 (ώρα Αθήνας) τα δελτία ανανεώνονται από το SharePoint και η εφαρμογή κατεβάζει τις αλλαγές όταν την ανοίγετε.",
+    appPhoneTitlePc: "Αυτός ο υπολογιστής", appLockTextPc: "Το κλείδωμα αφαιρεί τον κωδικό από αυτόν τον browser. Θα τον χρειαστείτε ξανά για να ανοίξετε την εφαρμογή.",
+    hoCopilotAppPc: "Το Copilot άνοιξε σε παράθυρο δίπλα σε αυτό (την πρώτη φορά, συνδεθείτε με τον λογαριασμό Microsoft 365 της Thrace). Η ερώτηση και τα στοιχεία των δελτίων αντιγράφηκαν: κάντε κλικ στο πλαίσιο μηνύματος του Copilot, πατήστε Ctrl+V και μετά Enter.",
+    hoClaudeAppPc: "Το Claude άνοιξε σε παράθυρο δίπλα σε αυτό (την πρώτη φορά, συνδεθείτε με τον λογαριασμό σας στο Claude). Η ερώτηση και τα στοιχεία των δελτίων αντιγράφηκαν: κάντε κλικ στο πλαίσιο μηνύματος του Claude, πατήστε Ctrl+V και μετά Enter.",
+    copilotNotConfiguredPc: "Το Copilot ανοίγει σε παράθυρο δίπλα σε αυτό. Συνδεθείτε μία φορά με τον εταιρικό λογαριασμό Microsoft 365 της Thrace. Μετά, η ερώτηση με τα στοιχεία των δελτίων αντιγράφεται: πατήστε Ctrl+V και Enter στο Copilot.",
+    claudeInAppPc: "Το Claude ανοίγει σε παράθυρο δίπλα σε αυτό. Συνδεθείτε μία φορά με τον λογαριασμό σας στο Claude. Μετά, η ερώτηση με τα στοιχεία των δελτίων αντιγράφεται: πατήστε Ctrl+V και Enter στο Claude.",
     aiPrompt: (q, ctx) => (q ? q + "\n\n" : "") + "Απάντησε στα ελληνικά, μόνο με βάση τα τεχνικά δελτία (TDS) παρακάτω, της Thrace Group. Γράψε τις τιμές ακριβώς όπως είναι, με μονάδες και ανοχές. Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν τα στοιχεία δεν απαντούν στην ερώτηση, πες το.\n\nΣτοιχεία TDS:\n" + ctx
   }
 };
@@ -881,6 +1000,9 @@ function tx(k, ...a) {
   let s = d[k]; if (s == null) s = I18N.en[k]; if (s == null) return k;
   return typeof s === "function" ? s(...a) : s;
 }
+/* the laptop version of the app uses the same texts, with "computer" where the phone app says "phone" */
+const ON_PC = () => NATIVE && !!S.app && S.app.platform === "web";
+function tp(k, ...a) { return ON_PC() && I18N.en[k + "Pc"] != null ? tx(k + "Pc", ...a) : tx(k, ...a); }
 const PLANT_EL = { "Xanthi": "Ξάνθη", "Ioannina": "Ιωάννινα", "Sofia (BG)": "Σόφια (BG)", "Clara (IE)": "Clara (IE)" };
 const PROC_EL = { Injection: "Έγχυση", Thermoforming: "Θερμοδιαμόρφωση", Paper: "Χάρτινα" };
 const CAT_EL = { Round: "Στρογγυλά", Rectangular: "Ορθογώνια", Oval: "Οβάλ", Eurotub: "Eurotub", "Special products": "Ειδικά προϊόντα", Crates: "Κιβώτια", "Cups and lids": "Κύπελλα και καπάκια", "Drinking cups": "Ποτήρια", "Paper cups and lids": "Χάρτινα ποτήρια και καπάκια", "Round / Oval": "Στρογγυλά / Οβάλ", Cups: "Κύπελλα" };
@@ -1123,6 +1245,7 @@ function mergeRecords() {
   S.recsAll = list;
   S.recs = list.filter(r => !r._removed);
   buildIndex();
+  rangeDomains();
 }
 
 /* ---------------- query understanding ---------------- */
@@ -1292,26 +1415,211 @@ function passFilter(r) {
   if (f.plant) { const [co, pl] = f.plant.split("|"); if (r.company !== "Thrace " + co) return false; if (pl && r.plant !== pl) return false; }
   if (f.process && r.process !== f.process) return false;
   if (f.category && r.category !== f.category) return false;
+  const rg = f.rng;
+  if (rg) for (const k in rg) { const x = rg[k]; if (x && !rangeVals(r, k).some(v => v >= x[0] - 1e-9 && v <= x[1] + 1e-9)) return false; }
   return true;
+}
+
+/* ---------------- range filters: weight, height, diameter, capacity ----------------
+   Each is a from - to range with two handles, like the times filter of a flight search, plus boxes to type exact values.
+   A data sheet passes when one of its values is in the range: any main weight of the product (a cup printed in several
+   weights passes with any of them; the lids and handles of a container do not count), the height, the top diameter (the
+   diameter of a lid) and the capacity. Data sheets that state no such value are left out while that range is set. */
+const RANGES = ["w", "h", "d", "c"];
+const R_SCALE = 1000;
+const rSvg = p => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const R_ICON = {
+  w: rSvg('<path d="M6.5 8.5h11l2.3 11.5H4.2z"/><circle cx="12" cy="5.2" r="2.2"/>'),
+  h: rSvg('<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>'),
+  d: rSvg('<circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/>'),
+  c: rSvg('<path d="M5 4h14l-1.7 15.3a1 1 0 0 1-1 .9H7.7a1 1 0 0 1-1-.9z"/><path d="M5.7 10h12.6"/>')
+};
+function mainWeights(r) {
+  if (r._mw) return r._mw;
+  const lid = !!(r.facts || {}).is_lid, out = [];
+  for (const s of r.sections) {
+    if (s.title === "Palletising" || s.title === "Decoration") continue;
+    for (const [l, v] of s.rows) {
+      const ll = String(l).toLowerCase();
+      if (!ll.includes("weight") || /^data check/.test(ll)) continue;
+      if (!lid && (/\blids?\b/.test(ll) || (/handle/.test(ll) && !/bucket|container|cup|glass|crate|basket|tray/.test(ll)))) continue;
+      for (const p of splitWeight(v)) out.push(p.g);
+    }
+  }
+  if (!out.length && (r.facts || {}).weight_g) out.push(r.facts.weight_g);
+  return (r._mw = out);
+}
+function rangeVals(r, k) {
+  if (k === "w") return mainWeights(r);
+  const f = r.facts || {}, v = k === "h" ? f.height_mm : k === "d" ? f.top_diameter_mm : f.capacity_ml;
+  return v != null && v > 0 ? [v] : [];
+}
+const rStep = v => v < 2 ? 0.05 : v < 10 ? 0.1 : v < 50 ? 0.5 : v < 200 ? 1 : v < 1000 ? 5 : v < 5000 ? 10 : 100;
+function rNice(v, how) { const s = rStep(v), q = +(v / s).toFixed(6); return +((how === "down" ? Math.floor(q) : how === "up" ? Math.ceil(q) : Math.round(q)) * s).toFixed(2); }
+function rangeDomains() {
+  const dom = {};
+  for (const k of RANGES) {
+    let lo = Infinity, hi = 0;
+    for (const r of S.recs) for (const v of rangeVals(r, k)) { if (v > 0 && v < lo) lo = v; if (v > hi) hi = v; }
+    dom[k] = isFinite(lo) && hi > lo ? [rNice(lo, "down"), rNice(hi, "up")] : null;
+  }
+  S.rdom = dom;
+}
+/* the handles move on a log scale, so small cups and big buckets both get room */
+function rPos(k, v) { const [a, b] = S.rdom[k]; const p = (Math.log(Math.min(b, Math.max(v, a))) - Math.log(a)) / (Math.log(b) - Math.log(a)); return Math.round(p * R_SCALE); }
+function rVal(k, p) { const [a, b] = S.rdom[k]; if (p <= 0) return a; if (p >= R_SCALE) return b; return Math.min(b, Math.max(a, rNice(Math.exp(Math.log(a) + p / R_SCALE * (Math.log(b) - Math.log(a)))))); }
+const rUnit = (k, v) => k === "w" ? "g" : k === "c" ? (v >= 1000 ? "lt" : "ml") : "mm";
+const rNum = (k, v) => k === "c" && v >= 1000 ? n0(v / 1000) : n0(v);
+const rFmt = (k, v) => rNum(k, v) + " " + rUnit(k, v);
+/* "9 – 11 g", "From 500 ml", "Up to 2 lt", "Any" */
+function rangeText(k, x) {
+  const d = S.rdom && S.rdom[k]; if (!x || !d) return tx("rAny");
+  const lo = x[0] > d[0] + 1e-9, hi = x[1] < d[1] - 1e-9;
+  if (lo && hi) return rUnit(k, x[0]) === rUnit(k, x[1]) ? rNum(k, x[0]) + " – " + rFmt(k, x[1]) : rFmt(k, x[0]) + " – " + rFmt(k, x[1]);
+  if (lo) return tx("rFrom", rFmt(k, x[0]));
+  if (hi) return tx("rUpTo", rFmt(k, x[1]));
+  return tx("rAny");
+}
+function setRange(k, lo, hi) {
+  const d = S.rdom && S.rdom[k]; if (!d) return;
+  lo = Math.max(d[0], Math.min(lo, d[1])); hi = Math.max(d[0], Math.min(hi, d[1]));
+  if (lo > hi) [lo, hi] = [hi, lo];
+  const rng = Object.assign({}, S.filter.rng);
+  if (lo <= d[0] + 1e-9 && hi >= d[1] - 1e-9) delete rng[k]; else rng[k] = [lo, hi];
+  S.filter.rng = rng;
+  store.set("filter", S.filter);
+}
+function rangeBoxesHTML() {
+  return RANGES.map(k => {
+    const x = S.filter.rng && S.filter.rng[k];
+    return `<button type="button" class="rbox${x ? " on" : ""}" data-rng="${k}" aria-expanded="${S.rOpen === k}" aria-controls="rpanel"><span class="fl">${esc(tx("r_" + k))}</span><span class="rv">${R_ICON[k]}<span>${esc(rangeText(k, x))}</span></span></button>`;
+  }).join("");
+}
+function rangePanelHTML(k) {
+  const d = S.rdom && S.rdom[k]; if (!d) return "";
+  const cur = S.filter.rng && S.filter.rng[k], x = cur || d;
+  const unit = k === "w" ? "g" : k === "c" ? "ml" : "mm", name = tx("r_" + k);
+  const inp = (w, v) => `<span class="cin"><input data-rn="${w}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(fmtIn(v))}" aria-label="${esc(tx(w === "lo" ? "rMin" : "rMax") + " · " + name)}"><i>${unit}</i></span>`;
+  return `<div class="rline"><span class="rl">${esc(name)} · <b data-rtext${cur ? ' class="on"' : ""}>${esc(rangeText(k, cur))}</b></span><button type="button" class="rlink" data-rclear="${k}"${cur ? "" : " hidden"}>${esc(tx("rClear"))}</button></div>
+    <div class="rslider" data-rk="${k}"><div class="trk"><div class="fill"></div></div>
+      <input type="range" data-rs="lo" min="0" max="${R_SCALE}" step="1" value="${rPos(k, x[0])}" aria-label="${esc(tx("rMin") + " · " + name)}">
+      <input type="range" data-rs="hi" min="0" max="${R_SCALE}" step="1" value="${rPos(k, x[1])}" aria-label="${esc(tx("rMax") + " · " + name)}"></div>
+    <div class="rnums"><span>${esc(tx("rFromL"))}</span>${inp("lo", x[0])}<span>${esc(tx("rToL"))}</span>${inp("hi", x[1])}</div>
+    <div class="rfoot"><p class="note">${esc(tx("rNote") + (k === "w" ? " " + tx("rNoteW") : ""))}</p><button type="button" class="btn small primary" data-rdone="1">${esc(tx("rDone"))}</button></div>`;
+}
+function renderRangePanel() {
+  const p = $("#rpanel"); if (!p) return;
+  const k = S.rOpen && S.rdom && S.rdom[S.rOpen] ? S.rOpen : null;
+  p.innerHTML = k ? rangePanelHTML(k) : "";
+  if (k) syncRangePanel(k, true);
+}
+/* while a handle moves, only the words, the boxes and the coloured part of the track change: the handle itself is never redrawn */
+function syncRangePanel(k, moveHandles) {
+  const p = $("#rpanel"), sl = p && p.querySelector(".rslider"); if (!sl || sl.dataset.rk !== k) return;
+  const cur = S.filter.rng && S.filter.rng[k], x = cur || S.rdom[k];
+  const a = sl.querySelector('[data-rs="lo"]'), b = sl.querySelector('[data-rs="hi"]');
+  if (moveHandles) { a.value = rPos(k, x[0]); b.value = rPos(k, x[1]); }
+  const fill = sl.querySelector(".fill");
+  fill.style.left = (a.value / R_SCALE * 100) + "%"; fill.style.right = (100 - b.value / R_SCALE * 100) + "%";
+  a.style.zIndex = +a.value >= +b.value - 2 && +a.value > R_SCALE / 2 ? "3" : "";
+  const t = p.querySelector("[data-rtext]"); t.textContent = rangeText(k, cur); t.classList.toggle("on", !!cur);
+  p.querySelector("[data-rclear]").hidden = !cur;
+  for (const [w, v] of [["lo", x[0]], ["hi", x[1]]]) { const i = p.querySelector(`[data-rn="${w}"]`); if (i && document.activeElement !== i) i.value = fmtIn(v); }
+}
+let rRaf = 0, rnT = 0;
+function rangeRender() { if (rRaf) return; rRaf = requestAnimationFrame(() => { rRaf = 0; listLimit = 60; render(); }); }
+function onRangeSlide(t) {
+  const sl = t.closest(".rslider"); if (!sl) return; const k = sl.dataset.rk;
+  const a = sl.querySelector('[data-rs="lo"]'), b = sl.querySelector('[data-rs="hi"]');
+  if (+a.value > +b.value) { if (t === a) a.value = b.value; else b.value = a.value; }
+  setRange(k, rVal(k, +a.value), rVal(k, +b.value));
+  syncRangePanel(k, false);
+  rangeRender();
+}
+function onRangeType(t) {
+  const sl = $("#rpanel .rslider"); if (!sl) return; const k = sl.dataset.rk;
+  const v = parseDec(t.value); if (v == null) return;
+  const x = (S.filter.rng && S.filter.rng[k]) || S.rdom[k];
+  if (t.dataset.rn === "lo") setRange(k, v, x[1]); else setRange(k, x[0], v);
+  syncRangePanel(k, true);
+  rangeRender();
 }
 
 /* ---------------- figures ---------------- */
 const n0 = x => x == null ? "" : (Math.round(x * 100) / 100).toLocaleString(locale());
 function capText(ml) { if (ml == null) return ""; return ml >= 1000 ? n0(ml / 1000) + " lt" : n0(ml) + " ml"; }
+/* the ± printed next to a key figure, read from the TDS row the figure comes from: nothing when that row has none
+   (capacity usually has none), never a ± borrowed from another row */
+const TOL_AFTER = /^\s*(?:mm|ml|lt|l|gr|grs|g|cm|kg)?\.?\s*\(?\s*(?:±|\+\/-|\+-)\s*(\d+(?:[.,]\d+)?)\s*(%)?/i;
+const TOL_SKIP = new Set(["Decoration", "Palletising", "Material", "Certifications", "Company", "Legislation", "Storage", "Quality", "Other", "Stackability"]);
+const TOL_FACT = {
+  capacity_ml: { sc: [1, 1000], lab: l => /capacit/.test(l) },
+  top_diameter_mm: { sc: [1, 10], lab: l => /diamet|^d\s*\d?\b|^d=|^lid\b/.test(l) },
+  height_mm: { sc: [1, 10], lab: l => /height|^h\b|^lid\b/.test(l) && !/stack/.test(l) },
+  length_mm: { sc: [1, 10], lab: l => /length|^l\d?\b|^top (inner|outer) l|top dimension/.test(l) },
+  weight_g: { sc: [1, 1000], lab: (l, lid) => /weight/.test(l) && (lid || !/\blids?\b/.test(l)) },
+  lid_weight_g: { sc: [1, 1000], lab: l => /weight/.test(l) && /\blids?\b/.test(l) },
+  units_per_pallet: { pal: true, sc: [1], lab: l => /pallet/.test(l) && !/pallet ?box|^boxes|^carton boxes|dimension/.test(l) },
+  units_per_pallet_box: { pal: true, sc: [1], lab: l => /pallet ?box/.test(l) && !/dimension/.test(l) },
+  units_per_box: { pal: true, sc: [1], lab: l => /box|carton|bag/.test(l) && !/^boxes|^carton boxes|dimension|pallet ?box/.test(l) }
+};
+function tolInRow(val, want, scales) {
+  const s = String(val == null ? "" : val), re = /\d+(?:[.,]\d+)?/g; let m;
+  while ((m = re.exec(s))) {
+    const n = parseFloat(m[0].replace(",", "."));
+    for (const sc of scales) {
+      if (Math.abs(n * sc - want) > 1e-6 * Math.max(1, Math.abs(want))) continue;
+      const t = s.slice(m.index + m[0].length).match(TOL_AFTER);
+      if (!t) return { none: true };
+      const x = parseFloat(t[1].replace(",", "."));
+      return t[2] ? { pct: x } : { abs: x * sc };
+    }
+  }
+  return null;
+}
+function factTol(r, key) {
+  const want = (r.facts || {})[key], spec = TOL_FACT[key];
+  if (want == null || !spec) return null;
+  const c = r._tol || (r._tol = {});
+  if (key in c) return c[key];
+  const lid = !!(r.facts || {}).is_lid; let out = null;
+  find: for (const s of r.sections) {
+    if (spec.pal ? s.title !== "Palletising" : TOL_SKIP.has(s.title)) continue;
+    for (const [l, v] of s.rows) {
+      const ll = String(l).toLowerCase();
+      if (/^data check/.test(ll) || !spec.lab(ll, lid)) continue;
+      const t = tolInRow(v, want, spec.sc);
+      if (t) { out = t.none ? null : t; break find; }
+    }
+  }
+  return (c[key] = out);
+}
+const nT = x => Number(x).toLocaleString(locale(), { maximumFractionDigits: 3 });
+function tolTxt(t, div) {
+  if (!t) return "";
+  if (t.pct != null) return t.pct > 0 ? "± " + nT(t.pct) + "%" : "";
+  return t.abs > 0 ? "± " + nT(t.abs / (div || 1)) : "";
+}
+/* key figures: [label, value, ± (or ""), small note (or "")] */
 function keyFigs(r) {
   const f = r.facts || {}; const out = [];
-  if (f.capacity_ml) out.push([tx("f_cap"), capText(f.capacity_ml)]);
-  if (f.top_diameter_mm) out.push([f.is_lid ? tx("f_diam") : tx("f_topd"), n0(f.top_diameter_mm) + " mm"]);
-  else if (f.length_mm && f.width_mm) out.push([tx("f_lw"), n0(f.length_mm) + " x " + n0(f.width_mm) + " mm"]);
-  else if (f.length_mm) out.push([tx("f_len"), n0(f.length_mm) + " mm"]);
-  if (f.height_mm) out.push([tx("f_h"), n0(f.height_mm) + " mm"]);
-  if (f.weight_g) out.push([tx("f_w"), n0(f.weight_g) + " g"]);
-  if (f.lid_weight_g) out.push([tx("f_lidw"), n0(f.lid_weight_g) + " g"]);
-  if (f.units_per_pallet) out.push([tx("f_upp"), n0(f.units_per_pallet)]);
-  else if (f.units_per_pallet_box) out.push([tx("f_uppb"), n0(f.units_per_pallet_box)]);
-  if (f.units_per_box) out.push([tx("f_upb"), n0(f.units_per_box)]);
+  if (f.capacity_ml) out.push([tx("f_cap"), capText(f.capacity_ml), tolTxt(factTol(r, "capacity_ml"), f.capacity_ml >= 1000 ? 1000 : 1)]);
+  if (f.top_diameter_mm) out.push([f.is_lid ? tx("f_diam") : tx("f_topd"), n0(f.top_diameter_mm) + " mm", tolTxt(factTol(r, "top_diameter_mm"))]);
+  else if (f.length_mm && f.width_mm) out.push([tx("f_lw"), n0(f.length_mm) + " x " + n0(f.width_mm) + " mm", ""]);
+  else if (f.length_mm) out.push([tx("f_len"), n0(f.length_mm) + " mm", tolTxt(factTol(r, "length_mm"))]);
+  if (f.height_mm) out.push([tx("f_h"), n0(f.height_mm) + " mm", tolTxt(factTol(r, "height_mm"))]);
+  if (f.weight_g) { const n = new Set(mainWeights(r).map(x => +x.toFixed(3))).size; out.push([tx("f_w"), n0(f.weight_g) + " g", tolTxt(factTol(r, "weight_g")), n > 1 ? tx("moreW", n) : ""]); }
+  if (f.lid_weight_g) out.push([tx("f_lidw"), n0(f.lid_weight_g) + " g", tolTxt(factTol(r, "lid_weight_g"))]);
+  if (f.units_per_pallet) out.push([tx("f_upp"), n0(f.units_per_pallet), tolTxt(factTol(r, "units_per_pallet"))]);
+  else if (f.units_per_pallet_box) out.push([tx("f_uppb"), n0(f.units_per_pallet_box), tolTxt(factTol(r, "units_per_pallet_box"))]);
+  if (f.units_per_box) out.push([tx("f_upb"), n0(f.units_per_box), tolTxt(factTol(r, "units_per_box"))]);
   return out;
 }
+/* "8.7 g" with "± 0.35" reads "8.7 ± 0.35 g" */
+const FIG_UNIT = /^(.*?)(\s(?:g|mm|ml|lt))$/;
+function figPlain(v, t) { if (!t) return v; const m = String(v).match(FIG_UNIT); return m ? m[1] + " " + t + m[2] : v + " " + t; }
+function figHTML(v, t) { if (!t) return esc(v); const m = String(v).match(FIG_UNIT); return m ? `${esc(m[1])} <span class="tol">${esc(t)}</span>${esc(m[2])}` : `${esc(v)} <span class="tol">${esc(t)}</span>`; }
+function figsHTML(figs) { return `<div class="figs">${figs.map(([k, v, t, more]) => `<div class="fig"><span>${esc(k)}</span><b>${figHTML(v, t)}</b>${more ? `<small>${esc(more)}</small>` : ""}</div>`).join("")}</div>`; }
 
 /* ---------------- price: cost worked out from the weight printed in the TDS ---------------- */
 const EUR = (x, max) => {
@@ -1578,7 +1886,8 @@ function updateAskButtons() {
 }
 function aiPrompt(q, recs) {
   const ctx = recs.slice(0, 4).map(r => recText(r, 2400)).join("\n\n");
-  return tx("aiPrompt", q, ctx || "(no matching data sheets)");
+  const certs = certsForAI(true);
+  return tx("aiPrompt", q, (ctx || "(no matching data sheets)") + (certs ? "\n\n" + certs : ""));
 }
 /* Copilot and Claude in the phone app get every data sheet: one catalogue line per data sheet (key figures and every
    weight row) besides the best matches in full, so they can filter, compare and calculate over all of them, whatever the
@@ -1598,26 +1907,46 @@ function catalogueLine(r) {
   return [r.code, r.company + (r.plant ? " " + r.plant : ""), r.process + (r.category ? "/" + r.category : ""), r.title, r.version || "", bits.join("; "), [...new Set(rows)].join("; "), r._en ? r._en.name : ""].join(" | ");
 }
 const AI_SHORT = 15000;
+/* every plant's certificates for Copilot and Claude, with the status worked out here from the dates */
+function certsForAI(withLinks) {
+  const P = S.certs && S.certs.plants; if (!P) return "";
+  const now = new Date(), lines = [];
+  const plants = [...new Set(S.recs.map(r => r.company + "|" + (r.plant || "")))].sort();
+  for (const key of plants) {
+    const [co, pl] = key.split("|"), who = co + (pl ? " " + pl : "");
+    const list = (P[key] || []).filter(c => c.kind !== "annex");
+    if (!list.length) { lines.push(who + " | " + tx("aiCertNone")); continue; }
+    for (const c of list) {
+      const st = certStatus(c);
+      const days = c.until ? Math.ceil((new Date(c.until + "T23:59:59") - now) / 864e5) : null;
+      const status = st === "bad" ? tx("aiCertExpired") : st === "soon" ? tx("aiCertSoon", days) : st === "ok" ? tx("aiCertValid") : "";
+      lines.push([who, c.name, c.number || "", c.issued || "", c.until || "", status, withLinks && st !== "bad" && c.url ? c.url : ""].join(" | "));
+    }
+  }
+  return tx("aiCerts", S.certs.updated || "", now.toISOString().slice(0, 10)) + "\n" + lines.join("\n");
+}
 function aiParts(q, recs, who) {
   const n = S.recs.length;
   let at = ""; try { at = appDataAt(); } catch (e) { at = (S.meta && S.meta.generated) || ""; }
   const intro = tx(who === "claude" ? "aiAskClaude" : "aiAskCopilot", q, n, fmtDate(at));
   const best = recs.slice(0, 6).map(r => recText(r, 2400)).join("\n\n");
-  const data = (best ? tx("aiTop") + "\n" + best + "\n\n" : "") + tx("aiCatalogue", n) + "\n" + S.recs.map(catalogueLine).join("\n");
+  const certs = certsForAI(true);
+  const data = (best ? tx("aiTop") + "\n" + best + "\n\n" : "") + tx("aiCatalogue", n) + "\n" + S.recs.map(catalogueLine).join("\n") + (certs ? "\n\n" + certs : "");
   /* Claude: the question in the message box, the data pasted with it (claude.ai attaches a long paste as a file) */
   if (who === "claude") return { intro, n, text: intro, data };
-  /* Copilot: one message; and a shorter one for a Copilot that takes fewer characters (best matches and as many
-     catalogue lines as fit) */
+  /* Copilot: one message; and a shorter one for a Copilot that takes fewer characters (best matches, as many
+     catalogue lines as fit, and the certificates without links) */
   const best3 = recs.slice(0, 3).map(r => recText(r, 2000)).join("\n\n");
+  const certsS = certsForAI(false);
   const seen = new Set(), lines = [];
-  let size = intro.length + best3.length + 600;
+  let size = intro.length + best3.length + certsS.length + 600;
   for (const r of [...recs, ...textSearch(q), ...S.recs]) {
     if (seen.has(r.id)) continue; seen.add(r.id);
     const ln = catalogueLine(r);
     if (size + ln.length + 1 > AI_SHORT) break;
     size += ln.length + 1; lines.push(ln);
   }
-  const short = intro + "\n\n" + (best3 ? tx("aiTop") + "\n" + best3 + "\n\n" : "") + tx("aiCataloguePart", n, lines.length) + "\n" + lines.join("\n");
+  const short = intro + "\n\n" + (best3 ? tx("aiTop") + "\n" + best3 + "\n\n" : "") + tx("aiCataloguePart", n, lines.length) + "\n" + lines.join("\n") + (certsS ? "\n\n" + certsS : "");
   return { intro, n, text: intro + "\n\n" + data, short };
 }
 /* the copy has to finish before the browser leaves for Copilot or Claude, so it is done at once inside the click */
@@ -1736,7 +2065,7 @@ async function signInCopilot(host) {
       S.app.copilot = { loaded: true, configured: false, signedIn: false, name: "", email: "" }; refreshUpdatesView();
       const pending = S.copilot.pending; S.copilot.pending = null;
       if (pending) { copilotHandoffNative(aiParts(pending.q, pending.recs, "copilot"), pending.host, pending.what); return; }
-      if (host) host.innerHTML = `<div class="claude"><div class="ans-title">Copilot</div><p class="note">${esc(tx("copilotNotConfigured"))}</p></div>`;
+      if (host) host.innerHTML = `<div class="claude"><div class="ans-title">Copilot</div><p class="note">${esc(tp("copilotNotConfigured"))}</p></div>`;
       Native.post({ type: "copilotWeb", text: "" });
       return;
     }
@@ -1747,7 +2076,7 @@ async function signInCopilot(host) {
 /* no IT set-up: Microsoft 365 Copilot Chat opens inside the app and the app types the question and data for the user */
 function copilotHandoffNative(parts, host, what) {
   if (host) {
-    host.innerHTML = `<div class="claude ho"><div class="ans-title">Copilot</div><p class="ho-msg">${esc(tx("hoCopilotApp"))}</p>
+    host.innerHTML = `<div class="claude ho"><div class="ans-title">Copilot</div><p class="ho-msg">${esc(tp("hoCopilotApp"))}</p>
       <div class="acts"><button class="btn small primary" type="button" data-copilot-open="1">${esc(tx("copilotOpenApp"))}</button></div>
       <details class="ho-copied"><summary>${esc(tx("whatCopied"))}</summary><div class="pre">${esc(parts.intro + "\n\n" + tx("aiDataNote", parts.n))}</div></details></div>`;
     if (host.id === "claudeOut") scrollToClaude();
@@ -1758,7 +2087,7 @@ function copilotHandoffNative(parts, host, what) {
 function claudeHandoffNative(parts) {
   const out = $("#claudeOut");
   if (out) {
-    out.innerHTML = `<div class="claude ho"><div class="ans-title">Claude</div><p class="ho-msg">${esc(tx("hoClaudeApp"))}</p>
+    out.innerHTML = `<div class="claude ho"><div class="ans-title">Claude</div><p class="ho-msg">${esc(tp("hoClaudeApp"))}</p>
       <div class="acts"><button class="btn small primary" type="button" data-claude-open="1">${esc(tx("claudeOpenApp"))}</button></div>
       <details class="ho-copied"><summary>${esc(tx("whatCopied"))}</summary><div class="pre">${esc(parts.intro + "\n\n" + tx("aiDataNote", parts.n))}</div></details></div>`;
     scrollToClaude();
@@ -1912,15 +2241,16 @@ function answerCard(r, keys) {
     ${hl && hl.big ? `<p class="big">${bigValue(hl)}<small>${esc(hl.sub || "")}</small></p>` : ""}
     ${rows.length ? `<table class="kv"><tbody>${rows.map(x => { const [l, val] = disp(r, x); const hit = hl && hl.si === x.si && hl.ri === x.ri; return `<tr${hit ? ' class="hit"' : ""}><th>${esc(l)}</th><td>${hit ? `<mark>${esc(val)}</mark>` : esc(val)}</td></tr>`; }).join("")}</tbody></table>`
       : (keys.length ? `<p class="note">${esc(tx("noRows", keys.map(k => tx("attr_" + k)).join(" / ")))}</p>` : "")}
-    ${figs.length ? `<div class="figs">${figs.map(([k, val]) => `<div class="fig"><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join("")}</div>` : ""}
+    ${figs.length ? figsHTML(figs) : ""}
     ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
+    ${keys.includes("cert") ? certsMini(r) : ""}
     <div class="acts">${pdfButtons(r)}<button class="btn small" type="button" data-open="${esc(r.id)}">${esc(tx("fullTds"))}</button><button class="btn small" type="button" data-copy="${esc(r.id)}" data-keys="${esc(keys.join(","))}">${esc(tx("copy"))}</button></div>
   </article>`;
 }
 function copyText(r, keys) {
   const rows = keys.length ? rowsFor(r, keys) : [];
   const v = vw(r);
-  const figs = keyFigs(r).map(([k, val]) => k + ": " + val).join("; ");
+  const figs = keyFigs(r).map(([k, val, t]) => k + ": " + figPlain(val, t)).join("; ");
   const lines = [`${r.code} - ${v.title} (${plantFull(r)}${r.version ? ", " + r.version : ""})`];
   if (rows.length) for (const x of rows) { const [l, val] = disp(r, x); lines.push(`${l}: ${val}`); } else if (figs) lines.push(figs);
   for (const c of v.checks) lines.push(tx("dataCheck") + ": " + c);
@@ -1995,6 +2325,7 @@ function fixCategory() {
   if (!facetCount("category", S.filter.category)) { S.filter.category = ""; store.set("filter", S.filter); }
 }
 function renderFilters() {
+  if (!$("#fdd")) $("#filters").innerHTML = `<div id="fdd"></div><div class="rgrid" id="rgrid" role="group"></div><div class="rpanel" id="rpanel"></div><div id="fbarH"></div>`;
   const ld = S.loaded;
   /* on a phone the label above each box already names it, so "All" alone fits */
   const narrow = NARROW.matches;
@@ -2009,22 +2340,23 @@ function renderFilters() {
   const plantCo = S.filter.plant ? CO_VAR["Thrace " + S.filter.plant.split("|")[0]] : "";
   const total = S.recs.length;
   const count = S.recs.filter(passFilter).length;
-  const any = !!(S.filter.plant || S.filter.process || S.filter.category);
+  const any = !!(S.filter.plant || S.filter.process || S.filter.category || Object.keys(S.filter.rng || {}).length);
   const sel = (id, key, label, sw, opts) => `<label class="fsel${S.filter[key] ? " on" : ""}"${sw ? ` style="--co:${sw}"` : ""}><span class="fl">${sw ? `<i class="sw" aria-hidden="true"></i>` : ""}${esc(label)}</span><span class="box"><select id="${id}" aria-label="${esc(label)}">${opts}</select></span></label>`;
-  $("#filters").innerHTML =
+  $("#fdd").innerHTML =
     `<div class="fgrid">
       ${sel("fPlant", "plant", tx("aPlant"), plantCo, PLANTS.map(([v, k]) => opt("plant", v, v ? tx(k) : allP)).join(""))}
       ${sel("fProc", "process", tx("aProc"), "", [["", allPr], ["Injection", procName("Injection")], ["Thermoforming", procName("Thermoforming")], ["Paper", procName("Paper")]].map(([v, l]) => opt("process", v, l)).join(""))}
       ${sel("fCat", "category", tx("aCat"), "", opt("category", "", allC) + cats.map(c => opt("category", c, catName(c))).join(""))}
-    </div>
-    <div class="fbar"><span class="count">${ld ? tx("countLine", `<b>${esc(count.toLocaleString(locale()))}</b>`, esc(total.toLocaleString(locale()))) : ""}</span>${any ? `<button type="button" class="fclear" data-clearfilter="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>${esc(tx("clearFilters"))}</button>` : ""}</div>`;
+    </div>`;
+  const rg = $("#rgrid"); rg.setAttribute("aria-label", tx("rGroup")); rg.innerHTML = rangeBoxesHTML();
+  $("#fbarH").innerHTML = `<div class="fbar"><span class="count">${ld ? tx("countLine", `<b>${esc(count.toLocaleString(locale()))}</b>`, esc(total.toLocaleString(locale()))) : ""}</span>${any ? `<button type="button" class="fclear" data-clearfilter="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>${esc(tx("clearFilters"))}</button>` : ""}</div>`;
 }
 
 /* ---------------- product sheet ---------------- */
 /* titleHTML is built by the callers from escaped text */
-function openSheet(html, titleHTML) {
+function openSheet(html, titleHTML, back) {
   const sh = $("#sheet");
-  sh.innerHTML = `<div class="sheet-top"><button class="icon-btn" type="button" data-close="1" aria-label="${esc(tx("close"))}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ttl">${titleHTML}</div></div><div class="sheet-body">${html}</div>`;
+  sh.innerHTML = `<div class="sheet-top"><button class="icon-btn" type="button" ${back ? `data-back="${esc(back)}"` : `data-close="1"`} aria-label="${esc(tx("close"))}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ttl">${titleHTML}</div></div><div class="sheet-body">${html}</div>`;
   sh.hidden = false; sh.scrollTop = 0; document.body.classList.add("sheet-open");
   if (window.matchMedia("(max-width:999px)").matches) document.body.style.overflow = "hidden";
   if (NATIVE) Native.post({ type: "sheet", open: true });
@@ -2033,6 +2365,91 @@ function closeSheet() {
   const sh = $("#sheet"); const was = !sh.hidden; sh.hidden = true; sh.innerHTML = ""; document.body.classList.remove("sheet-open"); document.body.style.overflow = "";
   if (NATIVE && was) Native.post({ type: "sheet", open: false });
 }
+/* ---------------- plant certificates (SharePoint, one list per plant) ----------------
+   Certificates belong to the plant, not to a product: a product page shows the certificates of its plant, with the
+   status worked out here from the expiry date. An expired certificate is shown as expired and never offered as valid. */
+const CERT_MAIN = new Set(["iso9001", "iso22000", "brcgs", "fda", "halal"]);
+const plantKey = r => r.company + "|" + (r.plant || "");
+function plantCerts(r) { const p = S.certs && S.certs.plants; return p ? (p[plantKey(r)] || []).filter(c => c.kind !== "annex") : null; }
+function certStatus(c) {
+  if (!c || !c.until) return "nd";
+  const end = new Date(c.until + "T23:59:59");
+  if (isNaN(end)) return "nd";
+  const left = end - Date.now();
+  return left < 0 ? "bad" : left < 60 * 864e5 ? "soon" : "ok";
+}
+function certBadge(c) {
+  const st = certStatus(c), d = c.until ? fmtDate(c.until) : "";
+  return `<span class="cst ${st}">${esc(st === "bad" ? tx("certExpired", d) : st === "soon" ? tx("certSoon", d) : st === "ok" ? tx("certValid", d) : tx("certNoDate"))}</span>`;
+}
+function certRow(c) {
+  const st = certStatus(c);
+  const sub = [c.number ? tx("certNo", c.number) : "", c.body || ""].filter(Boolean).join(" · ");
+  const link = st !== "bad" && c.url ? `<a class="btn small pdf" href="${esc(c.url)}" target="_blank" rel="noopener">${PDF_ICON} PDF</a>` : "";
+  return `<div class="cert"><div class="cn"><b>${esc(c.name)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}${st === "bad" ? `<span>${esc(tx("certAskQA"))}</span>` : ""}</div>${certBadge(c)}${link}</div>`;
+}
+function certsCard(r) {
+  const list = plantCerts(r), head = `<h3>${esc(tx("certTitle"))}</h3>`;
+  if (list == null) return NATIVE ? `<div class="card">${head}<p class="note">${esc(tx("certLoading"))}</p></div>` : "";
+  if (!list.length) return `<div class="card">${head}<p class="note">${esc(tx("certNone", plantFull(r)))}</p></div>`;
+  const main = list.filter(c => CERT_MAIN.has(c.type)), more = list.filter(c => !CERT_MAIN.has(c.type));
+  return `<div class="card">${head}<p class="note">${esc(tx("certNote", plantFull(r), S.certs.updated ? fmtDate(S.certs.updated) : ""))}</p>
+    ${main.length ? `<div class="certs">${main.map(certRow).join("")}</div>` : ""}
+    ${more.length ? `<details class="certs-more"${main.length ? "" : " open"}><summary>${esc(tx("certMore", more.length))}</summary><div class="certs">${more.map(certRow).join("")}</div></details>` : ""}</div>`;
+}
+function certsMini(r) {
+  const list = plantCerts(r); if (list == null) return "";
+  const main = list.filter(c => CERT_MAIN.has(c.type));
+  return `<div><p class="note" style="margin:0 0 4px">${esc(tx("certMini"))}</p>${main.length ? `<div class="certs">${main.map(certRow).join("")}</div>` : `<p class="note">${esc(tx("certNone", plantFull(r)))}</p>`}</div>`;
+}
+/* claude.ai and local copies of the page read the certificates from data/certs.json; the app gets them sealed with the data updates */
+function loadCertsFile() {
+  fetch("data/certs.json").then(r => r.ok ? r.json() : null).then(c => { if (c && c.certs) { S.certs = c.certs; S.cfg = c.config || {}; refreshSheet(false); } }).catch(() => { });
+}
+
+/* ---------------- report a problem in a data sheet ----------------
+   Copilot drafts the email to Quality (subject "Issue Found on <code>", the TDS PDF attached or linked); the person
+   writes what is wrong after "Describe:" and presses Send. Nothing is ever sent for them. The recipient comes with the
+   locked data (config.reportTo), so it is not in the public page. */
+const reportSubject = r => "Issue Found on " + r.code;
+function reportBody(r) {
+  const pdf = r._en;
+  const L = ["Hello,", "", "I found an issue in the technical data sheet (TDS) of " + r.code + " - " + r.title + " (" + r.company + (r.plant ? " · " + r.plant : "") + (r.version ? ", version " + r.version : "") + ").", "", "Describe: ", ""];
+  if (pdf) L.push("TDS PDF: " + pdf.name, pdf.url);
+  return L.join("\n");
+}
+function reportMailto(r) { const to = (S.cfg && S.cfg.reportTo) || ""; return "mailto:" + to + "?subject=" + encodeURIComponent(reportSubject(r)) + "&body=" + encodeURIComponent(reportBody(r)); }
+function reportPrompt(r) {
+  const to = (S.cfg && S.cfg.reportTo) || "";
+  return ["Draft an email for me in Outlook. Do not send it: show me the draft, so I can describe the problem in it and press Send myself.", "",
+    "To: " + (to || "(ask me who should get it)"), "Subject: " + reportSubject(r), "", "Body:", reportBody(r), "",
+    'Attach that TDS PDF file to the email (it is on the SharePoint site TDSRigidPackaging, at the link above). If you cannot attach it, keep the link in the email. Keep the line "Describe:" empty for me to fill in, and keep the rest as written.'].join("\n");
+}
+const FLAG_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></svg>`;
+function reportCard(r) {
+  if (r._removed) return "";
+  return `<div class="card report"><h3>${esc(tx("reportTitle"))}</h3><p class="note">${esc(tx("reportText"))}</p>
+    <div class="acts"><a class="btn primary" href="${COPILOT_URL}" target="_blank" rel="noopener" data-report="${esc(r.id)}">${FLAG_SVG}${esc(tx("reportBtn"))}</a><a class="btn small ghost" href="${esc(reportMailto(r))}" data-mailto="1">${esc(tx("reportMail"))}</a></div></div>`;
+}
+
+/* ---------------- the price calculator: its own page, opened from the product page ---------------- */
+const CALC_SVG = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 6.5h8"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/></svg>`;
+const CHEV_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+function calcPageHTML(r) {
+  const v = vw(r);
+  return `<div class="p-head"><span class="code">${esc(r.code)}</span><h2>${esc(v.title)}</h2>
+    <div class="chips"><span class="tag" style="background:color-mix(in srgb, ${CO_VAR[r.company] || "var(--accent)"} 18%, transparent)">${esc(plantFull(r))}</span>${r.version ? `<span class="tag">${esc(r.version)}</span>` : ""}</div></div>
+  ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
+  <div class="card"><h3>${esc(tx("calcTitle"))}</h3>${calcHTML(r, calcInit(r, null))}</div>
+  <p class="note">${esc(tx("calcNote"))}</p>
+  <div class="acts"><button class="btn" type="button" data-back="p-${esc(r.id)}">${esc(tx("backTo", r.code))}</button></div>`;
+}
+function showCalc(id) {
+  const r = S.byId.get(id) || (S.recsAll || []).find(x => x.id === id);
+  if (!r) { closeSheet(); return; }
+  openSheet(calcPageHTML(r), `<span class="code">${esc(r.code)}</span><span class="ttl-sub">${esc(tx("calcTitle"))}</span>`, "p-" + r.id);
+}
+
 function productHTML(r) {
   const figs = keyFigs(r);
   const bk = baseKey(r.code);
@@ -2050,8 +2467,9 @@ function productHTML(r) {
   ${r._removed ? `<div class="check"><b>${esc(tx("removed"))}</b><span>${esc(tx("removedText", r._removedAt ? fmtDate(r._removedAt) : ""))}</span></div>` : ""}
   ${live ? `<div class="check"><b>${esc(tx("changedTitle"))}</b><span>${esc(tx("changedText", fmtDate(live.modified, true)))}</span></div>` : ""}
   ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
-  ${figs.length ? `<div class="figs">${figs.map(([k, val]) => `<div class="fig"><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join("")}</div>` : ""}
-  <div class="card"><h3>${esc(tx("calcTitle"))}</h3>${calcHTML(r, calcInit(r, null))}</div>
+  ${figs.length ? figsHTML(figs) : ""}
+  <button class="btn calc-open" type="button" data-calcpage="${esc(r.id)}"><span class="ci">${CALC_SVG}</span><span class="ct">${esc(tx("calcOpen"))}<small>${esc(tx("calcOpenSub"))}</small></span>${CHEV_SVG}</button>
+  ${same.length ? `<div class="card"><h3>${esc(tx("sameCode"))}</h3><div class="list">${same.slice(0, 8).map(itemHTML).join("")}</div></div>` : ""}
   <div class="card"><h3>${esc(tx("sourcePdfs"))}</h3><div class="files">${grRow}${pdfFiles(r).map(f => `<div class="file"><span class="fn">${esc(f.lang === "GR" ? tx("pdfGR") : tx("pdfEN"))} · ${esc(f.name)}${f.note ? " · " + esc(noteText(f.note)) : ""}</span><a class="btn small pdf" href="${esc(f.url)}" target="_blank" rel="noopener">${PDF_ICON} ${esc(tx("openPdf"))}</a></div>`).join("")}</div>
     <div class="acts" style="margin-top:10px">
       <button class="btn small" type="button" data-cmp="${esc(r.id)}">${esc(S.compare.includes(r.id) ? tx("rmCmp") : tx("addCmp"))}</button>
@@ -2064,7 +2482,8 @@ function productHTML(r) {
   </div>
   ${S.caps.sample ? `<div class="card"><h3>${esc(tx("askAbout", r.code))}</h3><form data-pask="${esc(r.id)}" class="field" style="box-shadow:none"><label class="vh" for="pq">${esc(tx("pqAria", r.code))}</label><input id="pq" type="text" placeholder="${esc(tx("askAboutPh"))}"><button class="btn primary small" type="submit">${esc(tx("ask"))}</button></form><div id="pOut" style="margin-top:8px"></div></div>` : ""}
   ${v.sections.filter(s => s.rows.length).map(s => `<div class="card"><h3>${esc(s.title)}</h3><table class="kv"><tbody>${s.rows.map(([l, val]) => `<tr><th>${esc(l)}</th><td>${esc(val)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
-  ${same.length ? `<div class="card"><h3>${esc(tx("sameCode"))}</h3><div class="list">${same.slice(0, 8).map(itemHTML).join("")}</div></div>` : ""}
+  ${certsCard(r)}
+  ${reportCard(r)}
   `;
 }
 function showProduct(id) {
@@ -2089,15 +2508,15 @@ function compareHTML() {
   return `<div class="cmp-wrap card" style="padding:0"><table class="cmp"><thead><tr><th></th>${rs.map(r => `<th>${esc(r.code)}</th>`).join("")}</tr></thead><tbody>
     ${row(tx("c_plant"), r => esc(plantFull(r)))}
     ${row(tx("c_product"), r => esc(vw(r).title))}
-    ${row(tx("c_cap"), r => esc(capText(f(r).capacity_ml)))}
-    ${row(tx("c_topd"), r => f(r).top_diameter_mm ? esc(n0(f(r).top_diameter_mm) + " mm") : "")}
+    ${row(tx("c_cap"), r => f(r).capacity_ml ? esc(figPlain(capText(f(r).capacity_ml), tolTxt(factTol(r, "capacity_ml"), f(r).capacity_ml >= 1000 ? 1000 : 1))) : "")}
+    ${row(tx("c_topd"), r => f(r).top_diameter_mm ? esc(figPlain(n0(f(r).top_diameter_mm) + " mm", tolTxt(factTol(r, "top_diameter_mm")))) : "")}
     ${row(tx("c_botd"), r => f(r).bottom_diameter_mm ? esc(n0(f(r).bottom_diameter_mm) + " mm") : "")}
     ${row(tx("c_lw"), r => f(r).length_mm ? esc(n0(f(r).length_mm) + (f(r).width_mm ? " x " + n0(f(r).width_mm) : "") + " mm") : "")}
-    ${row(tx("c_h"), r => f(r).height_mm ? esc(n0(f(r).height_mm) + " mm") : "")}
-    ${row(tx("c_w"), r => f(r).weight_g ? esc(n0(f(r).weight_g) + " g") : "")}
-    ${row(tx("c_lw2"), r => f(r).lid_weight_g ? esc(n0(f(r).lid_weight_g) + " g") : "")}
-    ${row(tx("c_upp"), r => esc(n0(f(r).units_per_pallet || null)))}
-    ${row(tx("c_upb"), r => esc(n0(f(r).units_per_box || null)))}
+    ${row(tx("c_h"), r => f(r).height_mm ? esc(figPlain(n0(f(r).height_mm) + " mm", tolTxt(factTol(r, "height_mm")))) : "")}
+    ${row(tx("c_w"), r => f(r).weight_g ? esc(figPlain(n0(f(r).weight_g) + " g", tolTxt(factTol(r, "weight_g")))) : "")}
+    ${row(tx("c_lw2"), r => f(r).lid_weight_g ? esc(figPlain(n0(f(r).lid_weight_g) + " g", tolTxt(factTol(r, "lid_weight_g")))) : "")}
+    ${row(tx("c_upp"), r => f(r).units_per_pallet ? esc(figPlain(n0(f(r).units_per_pallet), tolTxt(factTol(r, "units_per_pallet")))) : "")}
+    ${row(tx("c_upb"), r => f(r).units_per_box ? esc(figPlain(n0(f(r).units_per_box), tolTxt(factTol(r, "units_per_box")))) : "")}
     ${row(tx("c_ver"), r => esc(r.version))}
     ${row(tx("c_checks"), r => r.checks.length ? esc(vw(r).checks.join(" | ")) : esc(tx("none")))}
     ${row("PDF", r => pdfOf(r) ? `<a href="${esc(pdfOf(r).url)}" target="_blank" rel="noopener">${esc(tx("open"))}</a>` : "")}
@@ -2132,22 +2551,22 @@ function appUpdatesHTML() {
   const state = ck.state === "checking" ? `<span class="spin"></span> ${esc(tx("checkingData"))}` : ck.state === "offline" ? esc(tx("appOffline")) : ck.state === "none" ? esc(tx("appNoNew")) : "";
   const who = [cp.name, cp.email && cp.email !== cp.name ? cp.email : ""].filter(Boolean).join(" · ") || "Microsoft 365";
   const copilot = cp.configured === false
-    ? `<div class="card"><h3>Copilot</h3><p class="note">${esc(tx("copilotNotConfigured"))}</p><div class="acts" style="margin-top:10px"><button class="btn small primary" type="button" data-copilot-open="1">${esc(tx("copilotOpenApp"))}</button></div></div>`
+    ? `<div class="card"><h3>Copilot</h3><p class="note">${esc(tp("copilotNotConfigured"))}</p><div class="acts" style="margin-top:10px"><button class="btn small primary" type="button" data-copilot-open="1">${esc(tx("copilotOpenApp"))}</button></div></div>`
     : cp.signedIn
     ? `<div class="card"><h3>Copilot</h3><p class="note">${esc(tx("copilotSignedIn", who))}</p><div class="acts" style="margin-top:10px"><button class="btn small" type="button" data-copilot-signout="1">${esc(tx("copilotSignOut"))}</button></div></div>`
     : `<div class="card"><h3>Copilot</h3><p class="note">${esc(tx(cp.loaded ? "copilotSignedOut" : "copilotSignInText"))}</p><div class="acts" style="margin-top:10px"><button class="btn small primary" type="button" data-copilot-signin="1">${esc(tx("copilotSignIn"))}</button></div></div>`;
   return `
   <div class="card"><h3>${esc(tx("howTitle"))} <span><button class="btn small" type="button" data-appcheck="1"${ck.state === "checking" ? " disabled" : ""}>${esc(tx("appCheck"))}</button></span></h3>
-    <p class="note" style="color:var(--ink)">${esc(tx("appHowText", S.base.length))}</p>
+    <p class="note" style="color:var(--ink)">${esc(tp("appHowText", S.base.length))}</p>
     <p class="note" style="margin-top:8px">${esc(tx("appDataLine", fmtDate(appDataAt()), ck.at ? fmtDate(ck.at, true) : ""))}</p>
     ${state ? `<p class="note" style="margin-top:4px">${state}</p>` : ""}
   </div>
   ${sm ? `<div class="card"><h3>${esc(tx("syncTitle"))}</h3><p class="note">${esc(tx("lastRun", fmtDate(sm.lastRun, true)))} ${esc(summary || "")}</p>${(sm.changes || []).slice(0, 30).map(c => `<div class="upd-row"><div><b class="mono">${esc(c.name || fileName(c.id))}</b> <span class="tag">${esc(actName(c.action))}</span></div><div class="note">${esc(c.folder || "")} ${c.at ? "· " + esc(fmtDate(c.at)) : ""}</div></div>`).join("")}<p class="note">${esc(tx("sinceIndex", S.overlay.size))}</p></div>` : ""}
   ${copilot}
-  ${NATIVE ? `<div class="card"><h3>Claude</h3><p class="note">${esc(tx("claudeInApp"))}</p><div class="acts" style="margin-top:10px"><button class="btn small primary" type="button" data-claude-open="1">${esc(tx("claudeOpenApp"))}</button></div></div>` : ""}
+  ${NATIVE ? `<div class="card"><h3>Claude</h3><p class="note">${esc(tp("claudeInApp"))}</p><div class="acts" style="margin-top:10px"><button class="btn small primary" type="button" data-claude-open="1">${esc(tx("claudeOpenApp"))}</button></div></div>` : ""}
   ${S.app.claudeUrl ? `<div class="card"><h3>${esc(tx("appClaudeTitle"))}</h3><p class="note">${esc(tx("appClaudeText"))}</p><div class="acts" style="margin-top:10px"><a class="btn small pdf" href="${esc(S.app.claudeUrl)}" target="_blank" rel="noopener">${esc(tx("appOpenClaude"))}</a></div></div>` : ""}
   ${checksCard()}
-  <div class="card"><h3>${esc(tx("appPhoneTitle"))}</h3><p class="note">${esc(tx("appLockText"))}</p><div class="acts" style="margin-top:10px"><button class="btn small" type="button" data-applock="1">${esc(tx("appLock"))}</button></div>${S.app.version ? `<p class="note" style="margin-top:10px">${esc(tx("appVersion", S.app.version))}</p>` : ""}</div>`;
+  <div class="card"><h3>${esc(tp("appPhoneTitle"))}</h3><p class="note">${esc(tp("appLockText"))}</p><div class="acts" style="margin-top:10px"><button class="btn small" type="button" data-applock="1">${esc(tx("appLock"))}</button></div>${S.app.version ? `<p class="note" style="margin-top:10px">${esc(tx("appVersion", S.app.version))}</p>` : ""}</div>`;
 }
 function updatesHTML() {
   if (NATIVE) return appUpdatesHTML();
@@ -2309,11 +2728,12 @@ async function spSearch(q) {
 /* ---------------- Claude ---------------- */
 function recText(r, maxLen) {
   const lines = [`### ${r.code} | ${r.title} | ${plantFull(r)} | ${r.process}${r.category ? " / " + r.category : ""} | ${r.version || ""}`];
+  /* the link right under the title, so a long data sheet cut short never cuts the link */
+  if (r._en) lines.push("PDF: " + r._en.name + " " + r._en.url);
   for (const s of r.sections) {
     if (["Company"].includes(s.title)) continue;
     lines.push(s.title + ": " + s.rows.map(([l, v]) => l + " = " + v).join("; "));
   }
-  if (r._en) lines.push("PDF: " + r._en.name);
   const t = lines.join("\n");
   return t.length > (maxLen || 3200) ? t.slice(0, maxLen || 3200) + " ..." : t;
 }
@@ -2646,6 +3066,7 @@ function applyStatic() {
 function refreshSheet(force) {
   const sh = $("#sheet"); if (sh.hidden) return;
   const h = location.hash.slice(1);
+  if (h.startsWith("c-") && !force && sh.querySelector(".calc[data-dirty]")) return;
   if (h.startsWith("p-") && !force) {
     const pq = $("#pq"), pOut = $("#pOut"), lo = $("#liveOut");
     if ((pq && pq.value) || (pOut && pOut.innerHTML.trim()) || (lo && lo.innerHTML.trim()) || sh.querySelector(".calc[data-dirty]") || sh.querySelector("[data-cpout] > *")) return;
@@ -2659,6 +3080,7 @@ function setLang(l) {
   if (NATIVE && S.app.redrawLock) S.app.redrawLock();
   if (l === "el" && !S.el) loadEl().catch(() => { });
   render();
+  renderRangePanel();
   refreshSheet(true);
 }
 
@@ -2666,11 +3088,14 @@ function setLang(l) {
 function route() {
   const h = (location.hash || "").slice(1);
   if (h.startsWith("p-")) { showProduct(h.slice(2)); return; }
+  if (h.startsWith("c-")) { showCalc(h.slice(2)); return; }
   if (h === "updates") { openSheet(updatesHTML(), esc(tx("updTitle"))); return; }
   if (h === "compare") { openSheet(compareHTML(), esc(tx("cmpTitle"))); return; }
   closeSheet();
 }
 function go(hash) { if (location.hash.slice(1) === hash) route(); else location.hash = hash; }
+/* back from the calculator goes to its product; back from a product closes it */
+function goBack() { const h = location.hash.slice(1); go(h.startsWith("c-") ? "p-" + h.slice(2) : ""); }
 function refreshUpdatesView() { if (location.hash === "#updates" && !$("#sheet").hidden) { const b = $("#sheet .sheet-body"); if (b) b.innerHTML = updatesHTML(); } }
 
 /* ---------------- events ---------------- */
@@ -2697,6 +3122,14 @@ document.addEventListener("click", ev => {
   }
   if (NATIVE && d.copilotOpen) { ev.preventDefault(); Native.post({ type: "copilotWeb", text: "" }); return; }
   if (NATIVE && d.claudeOpen) { ev.preventDefault(); Native.post({ type: "claudeWeb", text: "" }); return; }
+  if (d.report) {
+    const r = calcRec(d.report); if (!r) { ev.preventDefault(); return; }
+    const text = reportPrompt(r);
+    if (NATIVE) { ev.preventDefault(); Native.post({ type: "copilotWeb", text }); toast(tp("reportToast"), 9000); return; }
+    copyForAI(text, "reportCopied");
+    return;
+  }
+  if (d.mailto) { if (NATIVE) { ev.preventDefault(); Native.post({ type: "open", url: t.getAttribute("href") }); } return; }
   if (d.copilot || d.claudeq) {
     let q = "", recs = [];
     if (d.claudeq || d.copilot === "q") {
@@ -2750,11 +3183,16 @@ document.addEventListener("click", ev => {
   if (NATIVE && d.appcheck) { appCheckNow(); return; }
   if (NATIVE && d.applock) { if (!t.dataset.armed) { t.dataset.armed = "1"; t.textContent = tx("appLockConfirm"); return; } Native.post({ type: "forget", reload: true }); return; }
   if (t.id === "jumpQ") { window.scrollTo({ top: 0, behavior: "smooth" }); $("#q").focus({ preventScroll: true }); return; }
+  if (d.rng) { S.rOpen = S.rOpen === d.rng ? null : d.rng; renderRangePanel(); renderFilters(); return; }
+  if (d.rclear) { setRange(d.rclear, -Infinity, Infinity); syncRangePanel(d.rclear, true); listLimit = 60; render(); return; }
+  if (d.rdone) { S.rOpen = null; renderRangePanel(); renderFilters(); return; }
+  if (d.calcpage) { go("c-" + d.calcpage); return; }
+  if (d.back) { go(d.back); return; }
   if (d.open) { go("p-" + d.open); return; }
   if (d.close) { go(""); return; }
   if (d.ex) { setQuery(d.ex); remember(d.ex); return; }
   if (d.more) { listLimit = 1000; render(); return; }
-  if (d.clearfilter) { S.filter = { plant: "", process: "", category: "" }; store.set("filter", S.filter); listLimit = 60; render(); return; }
+  if (d.clearfilter) { S.filter = { plant: "", process: "", category: "", rng: {} }; store.set("filter", S.filter); listLimit = 60; renderRangePanel(); render(); return; }
   if (d.lang) { setLang(d.lang); return; }
   if (d.grpdf) { greekPdf(d.grpdf, t); return; }
   if (d.elretry) { loadEl().catch(() => { }); return; }
@@ -2788,11 +3226,17 @@ document.addEventListener("submit", ev => {
 });
 document.addEventListener("change", ev => {
   const t = ev.target;
+  if (t.dataset && t.dataset.rn) { clearTimeout(rnT); onRangeType(t); return; }
   if (t.id === "fPlant") S.filter.plant = t.value; else if (t.id === "fProc") S.filter.process = t.value; else if (t.id === "fCat") S.filter.category = t.value; else return;
   fixCategory();
   store.set("filter", S.filter); listLimit = 60; render();
 });
-document.addEventListener("input", ev => { const t = ev.target; const box = t && t.closest ? t.closest(".calc") : null; if (box) onCalc(box, t); });
+document.addEventListener("input", ev => {
+  const t = ev.target, dd = (t && t.dataset) || {};
+  if (dd.rs) { onRangeSlide(t); return; }
+  if (dd.rn) { clearTimeout(rnT); rnT = setTimeout(() => onRangeType(t), 600); return; }
+  const box = t && t.closest ? t.closest(".calc") : null; if (box) onCalc(box, t);
+});
 function resetClaude() {
   if (S.claudeCtl) { S.claudeCtl.abort(); S.claudeCtl = null; }
   S.copilot.conversationId = ""; S.copilot.query = ""; S.copilot.pending = null;
@@ -2800,7 +3244,7 @@ function resetClaude() {
 }
 $("#q").addEventListener("input", ev => { clearTimeout(typeT); const v = ev.target.value; $("#clearQ").hidden = !v; typeT = setTimeout(() => { if (v.trim() !== S.q.trim()) resetClaude(); S.q = v; listLimit = 60; render(); }, 140); });
 window.addEventListener("hashchange", route);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#sheet").hidden) go(""); if (ev.key === "/" && document.activeElement.tagName !== "INPUT") { ev.preventDefault(); $("#q").focus(); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#sheet").hidden) goBack(); if (ev.key === "/" && document.activeElement.tagName !== "INPUT") { ev.preventDefault(); $("#q").focus(); } });
 
 /* ---------------- capabilities ---------------- */
 /* whether Claude can answer inside the page settles a moment after the page opens */
@@ -2854,12 +3298,16 @@ async function appBoot() {
 function appOpenBundle(b) {
   if (!b || typeof b !== "object") return null;
   const open = env => { try { return env ? TDSCrypto.unseal(S.app.sk, env) : null; } catch (e) { return null; } };
-  const out = { published: "", records: {}, sync: null, files: 0 };
+  const out = { published: "", records: {}, sync: null, files: 0, sheetFiles: 0, certs: null, config: null };
   for (const f of Array.isArray(b.files) ? b.files : []) {
     const d = open(f && f.env);
     if (!d) continue;
     Object.assign(out.records, d.records || {});
     out.files++;
+    if (d.records && Object.keys(d.records).length) out.sheetFiles++;
+    /* the plant certificates and the app's settings (who gets problem reports) travel in the same sealed files; the latest wins */
+    if (d.certs && typeof d.certs === "object") out.certs = d.certs;
+    if (d.config && typeof d.config === "object") out.config = d.config;
     if ((d.published || "") > out.published) out.published = d.published;
   }
   const s = open(b.sync);
@@ -2870,12 +3318,15 @@ function appApplyOverlay(bundle, announce) {
   const ov = appOpenBundle(bundle);
   if (!ov) return false;
   if (S.app.published && ov.published && ov.published <= S.app.published) return false;
-  const newSheets = ov.files > S.app.files;
+  const newSheets = ov.sheetFiles > S.app.sheetFiles;
   S.app.published = ov.published || "";
   S.app.files = ov.files;
+  S.app.sheetFiles = ov.sheetFiles;
   S.overlay = new Map(Object.entries(ov.records));
   S.syncMeta = ov.sync;
-  if (S.loaded) { mergeRecords(); render(); refreshUpdatesView(); if (announce && newSheets) toast(tx("dataUpdated")); }
+  if (ov.certs) S.certs = ov.certs;
+  if (ov.config) S.cfg = ov.config;
+  if (S.loaded) { mergeRecords(); render(); refreshUpdatesView(); refreshSheet(false); if (announce && newSheets) toast(tx("dataUpdated")); }
   return true;
 }
 function appApplyUpdate(env, checkedAt, announce) {
@@ -2903,12 +3354,12 @@ function showLock(box, base) {
           <div class="lang" role="group" aria-label="Language / Γλώσσα" data-lang="${S.lang}"><span class="thumb" aria-hidden="true"></span>
             <button type="button" data-lang="en" lang="en" aria-pressed="${S.lang === "en"}">EN</button><button type="button" data-lang="el" lang="el" aria-pressed="${S.lang === "el"}">ΕΛ</button></div></div>
         <h1>TDS Expert</h1>
-        <p>${esc(tx("lockText"))}</p>
+        <p>${esc(tp("lockText"))}</p>
         <form id="lockForm" autocomplete="off"><label class="vh" for="pw">${esc(tx("lockPw"))}</label>
           <div class="field"><input id="pw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(tx("lockPw"))}">
           <button type="submit" class="btn primary"${busy ? " disabled" : ""}>${busy ? '<span class="spin"></span>' : ""} ${esc(tx("lockOpen"))}</button></div></form>
         <p class="lock-err" role="alert">${esc(err)}</p>
-        <p class="lock-help">${esc(tx("lockHelp"))}</p></div>`;
+        <p class="lock-help">${esc(tp("lockHelp"))}</p></div>`;
       const pw = el.querySelector("#pw"); pw.value = val;
       el.querySelector("#lockForm").addEventListener("submit", async ev => {
         ev.preventDefault();
@@ -2931,12 +3382,18 @@ async function boot() {
   watchSearch();
   applyStatic();
   renderExamples();
-  S.filter = Object.assign({ plant: "", process: "", category: "" }, store.get("filter", {}));
+  S.filter = Object.assign({ plant: "", process: "", category: "", rng: {} }, store.get("filter", {}));
+  if (!S.filter.rng || typeof S.filter.rng !== "object" || Array.isArray(S.filter.rng)) S.filter.rng = {};
+  for (const k of Object.keys(S.filter.rng)) { const x = S.filter.rng[k]; if (!RANGES.includes(k) || !Array.isArray(x) || x.length !== 2 || !x.every(n => typeof n === "number" && isFinite(n))) delete S.filter.rng[k]; }
   render();
   startCaps();
   if (NATIVE) {
     Native.post({ type: "ready" });
-    try { await appBoot(); S.loaded = true; mergeRecords(); render(); route(); Native.post({ type: "loaded" }); }
+    try {
+      await appBoot(); S.loaded = true; mergeRecords(); render(); route(); Native.post({ type: "loaded" });
+      /* a phone that has the data but not yet the plant certificates fetches them now, not in 3 hours */
+      if (!S.certs) setTimeout(() => { if (!S.certs) appCheckNow(); }, 2500);
+    }
     catch (e) { S.loadError = String(e && e.message || e); render(); }
     return;
   }
@@ -2952,6 +3409,7 @@ async function boot() {
     mergeRecords();
     render();
     route();
+    loadCertsFile();
     if (S.caps.mcp) liveCheck(false);
     /* the Greek text also makes Greek words work in searches, so it loads in English too, after the page is ready */
     if (S.lang !== "el") setTimeout(() => loadEl().catch(() => { }), 1500);

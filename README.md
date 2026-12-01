@@ -16,12 +16,24 @@ Installing the app: **https://loukis13.github.io/tds-expert-data/** (the page is
 made by `.github/workflows/android-apk.yml` from the Expo build named in `release/android.json`. iPhones use the
 TestFlight invitation on that page until the App Store version is out (then set `APP_STORE` in `docs/index.html`).
 
-Phone preview on a computer: **https://loukis13.github.io/tds-expert-data/preview/** (`docs/preview/`). It runs the
-app's own screens (`docs/preview/app.html`: the same page as in the app, with the same locked data and password box)
-in an iPhone or Android frame. `tools/preview-shim.js` stands in for the app's native side: it remembers the key for
-the browser tab, downloads the changes of this repository like the app, and opens Copilot and Claude in a new tab.
-After new screens are built in tds-expert-app ("Update packages and screens"), rebuild the preview with
-`python tools/build-preview.py ../tds-expert-app/src/generated/webapp.ts <app version>` and commit `docs/preview/app.html`.
+TDS Expert on a computer: **https://loukis13.github.io/tds-expert-data/app/** (`docs/app/`). The app's own screens
+full screen, with the same locked data and password box. `tools/web-shim.js` stands in for the app's native side: the
+password is asked once per computer, the data updates of this repository are downloaded and kept in the browser, and
+Copilot and Claude open in a window next to the app with the question copied (Ctrl+V, Enter). The browser can install
+it as an app (`manifest.webmanifest`, `sw.js`), which then also opens without a connection.
+
+Phone preview on a computer: **https://loukis13.github.io/tds-expert-data/preview/** (`docs/preview/`): the same screens
+in an iPhone or Android frame (`tools/preview-shim.js`; the key is kept only for the browser tab).
+
+After new screens are built in tds-expert-app ("Update packages and screens"), rebuild both with
+`python tools/build-preview.py ../tds-expert-app/src/generated/webapp.ts <app version>` and commit `docs/app/index.html`
+and `docs/preview/app.html`.
+
+Plant certificates and app settings (who gets problem reports): `python tools/publish-certs.py
+../tds-expert-app/source/data/certs.json` seals them like the data sheets into a new `changes/` file and adds it to
+`manifest.json`; phones and computers pick it up with their next data check. Run it again when a certificate is renewed
+or the report address changes, then push. `tools/tdsseal.py` is the same lock in plain Python
+(`python tools/tdsseal.py --selftest` checks it against the published test vectors).
 
 - [Privacy policy](PRIVACY.md)
 - [Support](SUPPORT.md)
