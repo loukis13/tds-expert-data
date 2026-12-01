@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TDS Expert preview</title>
+<meta name="description" content="The TDS Expert phone app, running on a computer.">
+<meta name="theme-color" content="#b72d2d">
+<link rel="icon" href="../icon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:"Commissioner";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(../fonts/commissioner-latin-wght-normal.woff2) format("woff2-variations"),url(../fonts/commissioner-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Commissioner";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(../fonts/commissioner-greek-wght-normal.woff2) format("woff2-variations"),url(../fonts/commissioner-greek-wght-normal.woff2) format("woff2");
+  unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+
+/* Thrace Group palette, as in the app: red #b72d2d, charcoal #434343, rule grey #d6d5d3, warm white #fffefc */
+:root{
+  --paper:#f4f3f1;--sheet:#fffefc;--ink:#434343;--muted:#6b6b6b;--line:#d6d5d3;--red:#b72d2d;--red-deep:#8e2222;
+  --seg:#e9e7e4;--note:#fff4e0;--note-ink:#7a4a06;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#151413;--sheet:#1f1d1c;--ink:#ecebea;--muted:#a8a5a1;--line:#34312f;--seg:#2a2826;--note:#33270f;--note-ink:#f3cf8f}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15.5px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px;border-radius:8px}
+
+.page{min-height:100vh;display:grid;grid-template-columns:minmax(260px,330px) auto;gap:48px;justify-content:center;align-items:center;padding:24px}
+@media (max-width:820px){.page{grid-template-columns:1fr;justify-items:center;gap:24px}.side{max-width:440px}}
+
+/* Side panel */
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:11px;box-shadow:0 6px 16px -8px rgba(80,12,12,.6)}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:760;letter-spacing:-.012em}
+.sub{margin:3px 0 0;color:var(--muted);font-size:14.5px}
+.lead{margin:20px 0 18px;font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:inline-grid;grid-auto-flow:column;gap:3px;padding:3px;border-radius:12px;background:var(--seg)}
+.seg button{font:650 14.5px/1 var(--font);color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 4px 12px -6px rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:650 14.5px/1 var(--font);color:var(--ink);background:var(--sheet);border:1px solid var(--line);
+  border-radius:11px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--red)}
+.btn svg{width:17px;height:17px}
+.notes{margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.notes li{position:relative;padding-left:16px;margin-bottom:7px}
+.notes li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.foot{margin-top:18px;font-size:14px}
+.foot a{text-underline-offset:3px}
+
+/* The phone */
+.stage{position:relative}
+.phone{--w:393px;--h:852px;--r:64px;--bz:13px;position:absolute;left:0;top:0;transform-origin:0 0;
+  width:calc(var(--w) + 2 * var(--bz));height:calc(var(--h) + 2 * var(--bz));padding:var(--bz);border-radius:var(--r);
+  background:#1c1c1f;box-shadow:inset 0 0 0 2px #46464c,0 0 0 2px #0e0e10,0 46px 90px -34px rgba(20,6,6,.6)}
+.phone.android{--w:412px;--h:892px;--r:46px;--bz:11px}
+.phone::before,.phone::after{content:"";position:absolute;background:#2a2a2f;border-radius:3px}
+.phone::before{left:-4px;top:180px;width:4px;height:64px;box-shadow:0 84px 0 #2a2a2f}
+.phone::after{right:-4px;top:230px;width:4px;height:96px}
+.android.phone::before{left:auto;right:-4px;top:160px;height:110px;box-shadow:none}
+.android.phone::after{top:300px;height:56px}
+.screen{position:relative;width:var(--w);height:var(--h);border-radius:calc(var(--r) - var(--bz));overflow:hidden;background:#b72d2d;isolation:isolate}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#b72d2d}
+.island{position:absolute;z-index:3;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;pointer-events:none}
+.android .island{top:11px;width:20px;height:20px;border-radius:50%}
+.bar{position:absolute;z-index:2;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;
+  padding:4px 34px 0 52px;color:#fff;font:620 16.5px/1 -apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;pointer-events:none;transition:color .25s}
+.android .bar{height:32px;padding:2px 22px 0 24px;font:500 14px/1 Roboto,"Segoe UI",system-ui,sans-serif}
+.bar.dark{color:#111}
+.bar .icons{display:flex;gap:6px;align-items:center}
+.bar svg{display:block}
+.home{position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:#1a1a1a;opacity:.8;pointer-events:none}
+.android .home{width:110px;height:4px;bottom:7px}
+@media (prefers-color-scheme:dark){.home{background:#f2f2f2}}
+
+/* Message under the phone (Copilot or Claude opened in a new tab) */
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;translate:0 100%;width:min(420px,92vw);
+  background:var(--note);color:var(--note-ink);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 26px -14px rgba(0,0,0,.45)}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="side" aria-labelledby="title">
+    <div class="brand">
+      <img src="../icon-180.png" alt="" width="48" height="48">
+      <div>
+        <h1 id="title">TDS Expert</h1>
+        <p class="sub" data-t="sub">Phone preview</p>
+      </div>
+    </div>
+    <p class="lead" data-t="lead">The real phone app, running on this computer. Unlock it with the same password as on the phone.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Phone" id="os">
+        <button type="button" data-os="ios" aria-pressed="true">iPhone</button>
+        <button type="button" data-os="android" aria-pressed="false">Android</button>
+      </div>
+      <div class="seg" role="group" aria-label="Language" id="lang">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="el" aria-pressed="false">ΕΛ</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span data-t="reload">Restart the app</span></button>
+      <a class="btn" id="full" href="app.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span data-t="full">Open in a full window</span></a>
+    </div>
+    <ul class="notes">
+      <li data-t="n1">Click and scroll as you would tap and swipe on a phone. Typing works with the keyboard.</li>
+      <li data-t="n2">New and changed data sheets arrive here by themselves, like on the phone.</li>
+      <li data-t="n3">Ask Copilot and Ask Claude open in a new browser tab here, with your question and the data copied: paste them there. On a phone they open inside the app.</li>
+      <li data-t="n4">Light or dark follows your computer's setting.</li>
+    </ul>
+    <p class="foot"><a href="../" data-t="install">Install the app on a phone</a></p>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <iframe id="app" title="TDS Expert" src="app.html?os=ios" allow="clipboard-write"></iframe>
+        <div class="island" aria-hidden="true"></div>
+        <div class="bar" id="bar" aria-hidden="true">
+          <span id="clock">9:41</span>
+          <span class="icons">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.3 10.8.2 8 .2S2.6 1.3.7 3.2L2 4.6c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.5 4.6 9.8 3.9 8 3.9s-3.5.7-4.7 1.8l1.3 1.4c.9-.8 2.1-1.3 3.4-1.3zm0 3.4L6 11.3 8 12l2-.7-2-2.1z"/></svg>
+            <svg width="27" height="12" viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.3" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="toast" id="toast" role="status" hidden></p>
+  </div>
+</main>
+
+<script>
+const T = {
+  en: {
+    sub: "Phone preview",
+    lead: "The real phone app, running on this computer. Unlock it with the same password as on the phone.",
+    reload: "Restart the app",
+    full: "Open in a full window",
+    n1: "Click and scroll as you would tap and swipe on a phone. Typing works with the keyboard.",
+    n2: "New and changed data sheets arrive here by themselves, like on the phone.",
+    n3: "Ask Copilot and Ask Claude open in a new browser tab here, with your question and the data copied: paste them there. On a phone they open inside the app.",
+    n4: "Light or dark follows your computer's setting.",
+    install: "Install the app on a phone",
+    ai: name => name + " opened in a new browser tab. Your question and the data sheet data are copied: click in its message box, press Ctrl+V (Cmd+V on a Mac) and send."
+  },
+  el: {
+    sub: "Προεπισκόπηση κινητού",
+    lead: "Η πραγματική εφαρμογή του κινητού, σε αυτόν τον υπολογιστή. Ξεκλειδώστε τη με τον ίδιο κωδικό όπως στο κινητό.",
+    reload: "Επανεκκίνηση της εφαρμογής",
+    full: "Άνοιγμα σε πλήρες παράθυρο",
+    n1: "Κάντε κλικ και κύλιση όπως θα πατούσατε και θα σύρατε στο κινητό. Η πληκτρολόγηση γίνεται από το πληκτρολόγιο.",
+    n2: "Τα νέα και τα αλλαγμένα δελτία έρχονται εδώ μόνα τους, όπως και στο κινητό.",
+    n3: "Το «Ρώτα το Copilot» και το «Ρώτα το Claude» ανοίγουν εδώ σε νέα καρτέλα, με την ερώτηση και τα στοιχεία αντιγραμμένα: επικολλήστε τα εκεί. Στο κινητό ανοίγουν μέσα στην εφαρμογή.",
+    n4: "Το φωτεινό ή σκούρο θέμα ακολουθεί τη ρύθμιση του υπολογιστή.",
+    install: "Εγκατάσταση της εφαρμογής σε κινητό",
+    ai: name => "Το " + name + " άνοιξε σε νέα καρτέλα. Η ερώτηση και τα στοιχεία των δελτίων αντιγράφηκαν: κάντε κλικ στο πλαίσιο μηνύματος, πατήστε Ctrl+V (Cmd+V σε Mac) και στείλτε."
+  }
+};
+const $ = s => document.querySelector(s);
+const phone = $("#phone"), stage = $("#stage"), frame = $("#app"), bar = $("#bar"), toast = $("#toast");
+const dark = window.matchMedia("(prefers-color-scheme: dark)");
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+let lang = store("tds-lang") || ((navigator.languages || [navigator.language || ""]).some(l => /^el\b/i.test(l)) ? "el" : "en");
+function setLang(l) {
+  lang = T[l] ? l : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const s = T[lang][el.dataset.t]; if (typeof s === "string") el.textContent = s; });
+  document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+}
+
+/* the phone fits the window height */
+function fit() {
+  const w = phone.offsetWidth, h = phone.offsetHeight;
+  const room = Math.max(320, window.innerHeight - 48 - (window.innerWidth <= 820 ? 0 : 0));
+  const s = Math.min(1, room / h, (window.innerWidth - 32) / w);
+  phone.style.transform = "scale(" + s + ")";
+  stage.style.width = Math.round(w * s) + "px";
+  stage.style.height = Math.round(h * s) + "px";
+}
+
+let os = /android/i.test(location.hash) ? "android" : "ios";
+function setOS(next, restart) {
+  os = next;
+  phone.classList.toggle("android", os === "android");
+  document.querySelectorAll("#os button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
+  $("#full").href = "app.html?os=" + os;
+  if (restart) frame.src = "app.html?os=" + os;
+  history.replaceState(null, "", os === "android" ? "#android" : location.pathname + location.search);
+  bar.classList.remove("dark");
+  fit();
+}
+
+/* phone clock */
+function tick() { const d = new Date(); $("#clock").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); }
+tick(); setInterval(tick, 10000);
+
+/* messages from the app: product sheet open (dark status bar text on the white sheet), Copilot or Claude opened */
+let toastTimer = 0;
+window.addEventListener("message", ev => {
+  if (ev.origin !== location.origin || !ev.data || !ev.data.tdsPreview) return;
+  if ("sheet" in ev.data) bar.classList.toggle("dark", !!ev.data.sheet && !dark.matches);
+  if (ev.data.ai) {
+    toast.textContent = T[lang].ai(ev.data.ai); toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 12000);
+  }
+});
+
+document.querySelectorAll("#os button").forEach(b => b.addEventListener("click", () => { if (b.dataset.os !== os) setOS(b.dataset.os, true); }));
+document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => { setLang(b.dataset.lang); store("tds-lang", b.dataset.lang); }));
+$("#reload").addEventListener("click", () => { bar.classList.remove("dark"); frame.src = "app.html?os=" + os; });
+window.addEventListener("resize", fit);
+
+setLang(lang);
+if (os === "android") frame.src = "app.html?os=android";
+setOS(os, false);
+</script>
+</body>
+</html>
