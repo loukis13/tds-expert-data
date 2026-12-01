@@ -829,8 +829,8 @@ const I18N = {
     aiAskCopilot: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). Below are all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row), then the certificates of each plant. Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. " + AI_RULES_EN + " Use this message for the values it holds; search the TDS PDFs on the SharePoint site TDSRigidPackaging only for details that are not here (for example materials or drawings). For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
     aiAskClaude: (q, n, date) => q + "\n\nAnswer this for a procurement analyst at Thrace Group (rigid packaging). The TDS data pasted with this message holds all " + n + " Thrace Group technical data sheets (TDS) from the SharePoint site TDSRigidPackaging" + (date ? " (data of " + date + ")" : "") + ": first the data sheets that best match the question, in full, if any, then the TDS catalogue with one line per data sheet (key figures and every weight row), then the certificates of each plant. Go through the whole catalogue, not only the first lines, and filter, compare or calculate as the question needs. " + AI_RULES_EN + " Use the pasted data for the values it holds; if you can search SharePoint (Microsoft 365 connector), use it only for details that are not in the data (for example materials or drawings): the TDS PDFs are on the SharePoint site TDSRigidPackaging. For a price or cost question: price per piece = weight per piece in kg x price per kg, and total = price per piece x quantity; say which weight you used and show the calculation. If nothing matches, say so and name the closest data sheets. Answer in the language of the question.",
     aiTop: "Data sheets that best match the question (full data):",
-    aiCatalogue: n => "TDS catalogue: all " + n + " data sheets, one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF",
-    aiCataloguePart: (n, k) => "TDS catalogue, part (" + k + " of " + n + " data sheets; the others are on the SharePoint site TDSRigidPackaging), one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF",
+    aiCatalogue: n => "TDS catalogue: all " + n + " data sheets, one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF | data check",
+    aiCataloguePart: (n, k) => "TDS catalogue, part (" + k + " of " + n + " data sheets; the others are on the SharePoint site TDSRigidPackaging), one per line: code | company plant | process/category | title | version | key figures | weight rows | PDF | data check",
     aiDataNote: n => "+ the data of all " + n + " data sheets",
     r_w: "Weight", r_h: "Height", r_d: "Diameter", r_c: "Capacity", rGroup: "Weight and size ranges", rAny: "Any", rFrom: v => "From " + v, rUpTo: v => "Up to " + v,
     rMin: "Minimum", rMax: "Maximum", rFromL: "From", rToL: "to", rClear: "Clear", rDone: "Done",
@@ -841,6 +841,7 @@ const I18N = {
     certTitle: "Certificates of the plant", certNote: (p, d) => "Certificates belong to the plant (" + p + "), not to one product. From SharePoint" + (d ? ", list of " + d : "") + ".",
     certNone: p => "No certificates of " + p + " are on SharePoint. Ask Quality.", certValid: d => "Valid until " + d, certSoon: d => "Expires " + d, certExpired: d => "Expired " + d, certNoDate: "No expiry date",
     certAskQA: "Expired: ask Quality for the renewed certificate.", certMore: n => "Sustainability and other certificates (" + n + ")", certNo: n => "No. " + n,
+    certOld: x => "This TDS still cites " + x + ". Go by the plant's current certificates below, and ask Quality to update the TDS.", andW: "and",
     certLoading: "The plant certificates come with the data updates: tap the data date at the top, then Check for updates.", certMini: "Certificates of the plant (from SharePoint)",
     reportTitle: "Something wrong in this data sheet?", reportText: "Report it to Quality. Copilot writes the email with the TDS PDF; you describe the problem in it and press Send.",
     reportBtn: "Report", reportMail: "Use my email app instead", reportToast: "Copilot is writing the email. Describe the problem in it, then press Send.",
@@ -966,8 +967,8 @@ const I18N = {
     aiAskCopilot: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Παρακάτω είναι και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους) και στο τέλος τα πιστοποιητικά κάθε εργοστασίου. Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. " + AI_RULES_EL + " Για τις τιμές που υπάρχουν σε αυτό το μήνυμα χρησιμοποίησε αυτό το μήνυμα· ψάξε στα PDF των TDS στο SharePoint site TDSRigidPackaging μόνο για στοιχεία που δεν είναι εδώ (π.χ. υλικά ή σχέδια). Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
     aiAskClaude: (q, n, date) => q + "\n\nΑπάντησε στα ελληνικά, για αναλυτή προμηθειών της Thrace Group (άκαμπτες συσκευασίες). Τα στοιχεία TDS που επικολλήθηκαν με αυτό το μήνυμα περιέχουν και τα " + n + " τεχνικά δελτία (TDS) της Thrace Group από το SharePoint site TDSRigidPackaging" + (date ? " (στοιχεία της " + date + ")" : "") + ": πρώτα, πλήρως, τα δελτία που ταιριάζουν καλύτερα στην ερώτηση, αν υπάρχουν, μετά ο κατάλογος TDS με μία γραμμή ανά δελτίο (βασικά στοιχεία και όλες οι γραμμές βάρους) και στο τέλος τα πιστοποιητικά κάθε εργοστασίου. Εξέτασε ολόκληρο τον κατάλογο, όχι μόνο τις πρώτες γραμμές, και φίλτραρε, σύγκρινε ή υπολόγισε όπως χρειάζεται η ερώτηση. " + AI_RULES_EL + " Για τις τιμές που υπάρχουν στα στοιχεία χρησιμοποίησε τα στοιχεία· αν μπορείς να ψάξεις στο SharePoint (σύνδεση Microsoft 365), χρησιμοποίησέ το μόνο για στοιχεία που δεν υπάρχουν εδώ (π.χ. υλικά ή σχέδια): τα PDF των TDS είναι στο SharePoint site TDSRigidPackaging. Για ερώτηση τιμής ή κόστους: τιμή ανά τεμάχιο = βάρος τεμαχίου σε κιλά x τιμή ανά κιλό, και σύνολο = τιμή ανά τεμάχιο x ποσότητα· γράψε το βάρος που χρησιμοποίησες και τον υπολογισμό. Αν δεν ταιριάζει τίποτα, πες το και ανέφερε τα πιο κοντινά δελτία.",
     aiTop: "Τα δελτία που ταιριάζουν καλύτερα στην ερώτηση (πλήρη στοιχεία):",
-    aiCatalogue: n => "Κατάλογος TDS: και τα " + n + " δελτία, ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF",
-    aiCataloguePart: (n, k) => "Κατάλογος TDS, μέρος (" + k + " από " + n + " δελτία· τα υπόλοιπα είναι στο SharePoint site TDSRigidPackaging), ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF",
+    aiCatalogue: n => "Κατάλογος TDS: και τα " + n + " δελτία, ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF | έλεγχος δεδομένων",
+    aiCataloguePart: (n, k) => "Κατάλογος TDS, μέρος (" + k + " από " + n + " δελτία· τα υπόλοιπα είναι στο SharePoint site TDSRigidPackaging), ένα ανά γραμμή: κωδικός | εταιρεία εργοστάσιο | διαδικασία/κατηγορία | τίτλος | έκδοση | βασικά στοιχεία | γραμμές βάρους | PDF | έλεγχος δεδομένων",
     aiDataNote: n => "+ τα στοιχεία και των " + n + " δελτίων",
     r_w: "Βάρος", r_h: "Ύψος", r_d: "Διάμετρος", r_c: "Χωρητικότητα", rGroup: "Εύρη βάρους και διαστάσεων", rAny: "Όλα", rFrom: v => "Από " + v, rUpTo: v => "Έως " + v,
     rMin: "Ελάχιστο", rMax: "Μέγιστο", rFromL: "Από", rToL: "έως", rClear: "Καθαρισμός", rDone: "Τέλος",
@@ -978,6 +979,7 @@ const I18N = {
     certTitle: "Πιστοποιητικά του εργοστασίου", certNote: (p, d) => "Τα πιστοποιητικά ανήκουν στο εργοστάσιο (" + p + "), όχι σε ένα προϊόν. Από το SharePoint" + (d ? ", λίστα της " + d : "") + ".",
     certNone: p => "Δεν υπάρχουν πιστοποιητικά για " + p + " στο SharePoint. Ρωτήστε το Τμήμα Ποιότητας.", certValid: d => "Ισχύει έως " + d, certSoon: d => "Λήγει " + d, certExpired: d => "Έληξε " + d, certNoDate: "Χωρίς ημερομηνία λήξης",
     certAskQA: "Έχει λήξει: ζητήστε το ανανεωμένο πιστοποιητικό από το Τμήμα Ποιότητας.", certMore: n => "Βιωσιμότητα και άλλα πιστοποιητικά (" + n + ")", certNo: n => "Αρ. " + n,
+    certOld: x => "Αυτό το TDS αναφέρει ακόμη " + x + ". Βασιστείτε στα τρέχοντα πιστοποιητικά του εργοστασίου παρακάτω και ζητήστε από το Τμήμα Ποιότητας να ενημερώσει το TDS.", andW: "και",
     certLoading: "Τα πιστοποιητικά του εργοστασίου έρχονται με τις ενημερώσεις δεδομένων: πατήστε την ημερομηνία δεδομένων πάνω δεξιά και μετά Έλεγχος για ενημερώσεις.", certMini: "Πιστοποιητικά του εργοστασίου (από το SharePoint)",
     reportTitle: "Κάτι λάθος σε αυτό το δελτίο;", reportText: "Αναφέρετέ το στο Τμήμα Ποιότητας. Το Copilot γράφει το email με το PDF του TDS· εσείς περιγράφετε το πρόβλημα και πατάτε Αποστολή.",
     reportBtn: "Αναφορά", reportMail: "Με την εφαρμογή email", reportToast: "Το Copilot γράφει το email. Περιγράψτε το πρόβλημα και πατήστε Αποστολή.",
@@ -1082,6 +1084,8 @@ const LOOK = { "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I",
 const latin = s => String(s || "").replace(/[\u0370-\u03ff\u0400-\u04ff]/g, ch => LOOK[ch] || ch);
 const normCode = s => latin(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fileKey = n => normCode(String(n || "").replace(/\.pdf\s*$/i, "").replace(/\b(en|gr)\b/gi, " "));
+/* leading zeros don't count: "tb 25" finds TB025 (the exact code still comes first) */
+const zeroKey = c => String(c || "").replace(/(^|[A-Z])0+(?=\d)/g, "$1");
 function baseKey(code) {
   const m = latin(code).match(/^([A-Za-z]{1,6})\s?(\d{2,5}(?:[.\/]\d{1,3})*)/);
   return m ? normCode(m[1] + m[2]) : "";
@@ -1093,6 +1097,9 @@ function codeCandidates(q) {
   let m;
   while ((m = re.exec(t))) {
     const g = [normCode(m[1] + m[2] + (m[3] || "") + (m[4] || "")), normCode(m[1] + m[2] + (m[3] || "")), normCode(m[1] + m[2])];
+    /* a letter O typed for a zero just before the number: "TBO25" is TB025 */
+    if (m[1].length > 1 && /o$/i.test(m[1])) { const p = m[1].slice(0, -1); g.push(normCode(p + "0" + m[2] + (m[3] || "") + (m[4] || "")), normCode(p + "0" + m[2] + (m[3] || ""))); }
+    for (const c of g.slice()) g.push(zeroKey(c));
     groups.push([...new Set(g)].filter(Boolean));
   }
   const whole = normCode(q);
@@ -1220,6 +1227,8 @@ function buildIndex() {
     addKey(km, r._code, r, 3);
     for (const f of r.files || []) addKey(km, fileKey(f.name), r, 3);
     addKey(km, baseKey(r.code), r, 2);
+    addKey(km, zeroKey(r._code), r, 2);
+    addKey(km, zeroKey(baseKey(r.code)), r, 2);
     for (const a of r.aliases) { const k = normCode(a); if (k !== r._code) addKey(km, k, r, 1); }
     const dg = (r.code.match(/\d{3,5}/) || [])[0];
     if (dg) addKey(dm, dg, r, 1);
@@ -1904,7 +1913,7 @@ function catalogueLine(r) {
   if (f.units_per_box) bits.push(f.units_per_box + " per box");
   r.sections.forEach(s => { if (s.title === "Decoration" || s.title === "Company") return; s.rows.forEach(([l, v]) => { if (/weight/i.test(l) && !/^data check/i.test(l)) rows.push(l + ": " + v); }); });
   if (!rows.length && f.weight_g) rows.push("weight: " + f.weight_g + " g");
-  return [r.code, r.company + (r.plant ? " " + r.plant : ""), r.process + (r.category ? "/" + r.category : ""), r.title, r.version || "", bits.join("; "), [...new Set(rows)].join("; "), r._en ? r._en.name : ""].join(" | ");
+  return [r.code, r.company + (r.plant ? " " + r.plant : ""), r.process + (r.category ? "/" + r.category : ""), r.title, r.version || "", bits.join("; "), [...new Set(rows)].join("; "), r._en ? r._en.name : "", r.checks && r.checks.length ? "CHECK: " + r.checks.join(" / ") : ""].join(" | ");
 }
 const AI_SHORT = 15000;
 /* every plant's certificates for Copilot and Claude, with the status worked out here from the dates */
@@ -2388,8 +2397,17 @@ function certRow(c) {
   const link = st !== "bad" && c.url ? `<a class="btn small pdf" href="${esc(c.url)}" target="_blank" rel="noopener">${PDF_ICON} PDF</a>` : "";
   return `<div class="cert"><div class="cn"><b>${esc(c.name)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}${st === "bad" ? `<span>${esc(tx("certAskQA"))}</span>` : ""}</div>${certBadge(c)}${link}</div>`;
 }
+/* what the TDS itself still cites that is outdated (Ipoma TDS cite BRC Issue 6 and EcoVadis) */
+function tdsOldCerts(r) {
+  const t = r.sections.filter(s => /certif|quality|legislation/i.test(s.title)).map(s => s.rows.map(x => x[1]).join(" ")).join(" ");
+  const old = [];
+  if (/issue\s*6\b/i.test(t)) old.push("BRC Issue 6");
+  if (/ecovadis/i.test(t)) old.push("EcoVadis");
+  return old;
+}
 function certsCard(r) {
-  const list = plantCerts(r), head = `<h3>${esc(tx("certTitle"))}</h3>`;
+  const list = plantCerts(r), old = tdsOldCerts(r);
+  const head = `<h3>${esc(tx("certTitle"))}</h3>` + (old.length ? `<div class="check" style="margin-bottom:8px"><b>${esc(tx("dataCheck"))}</b><span>${esc(tx("certOld", old.join(" " + tx("andW") + " ")))}</span></div>` : "");
   if (list == null) return NATIVE ? `<div class="card">${head}<p class="note">${esc(tx("certLoading"))}</p></div>` : "";
   if (!list.length) return `<div class="card">${head}<p class="note">${esc(tx("certNone", plantFull(r)))}</p></div>`;
   const main = list.filter(c => CERT_MAIN.has(c.type)), more = list.filter(c => !CERT_MAIN.has(c.type));
@@ -2730,6 +2748,7 @@ function recText(r, maxLen) {
   const lines = [`### ${r.code} | ${r.title} | ${plantFull(r)} | ${r.process}${r.category ? " / " + r.category : ""} | ${r.version || ""}`];
   /* the link right under the title, so a long data sheet cut short never cuts the link */
   if (r._en) lines.push("PDF: " + r._en.name + " " + r._en.url);
+  if (r.checks && r.checks.length) lines.push("DATA CHECK (confirm with Quality before quoting): " + r.checks.join(" | "));
   for (const s of r.sections) {
     if (["Company"].includes(s.title)) continue;
     lines.push(s.title + ": " + s.rows.map(([l, v]) => l + " = " + v).join("; "));

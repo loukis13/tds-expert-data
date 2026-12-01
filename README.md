@@ -35,5 +35,9 @@ Plant certificates and app settings (who gets problem reports): `python tools/pu
 or the report address changes, then push. `tools/tdsseal.py` is the same lock in plain Python
 (`python tools/tdsseal.py --selftest` checks it against the published test vectors).
 
+Corrected data sheets outside the daily sync (for example the 1 Dec 2026 fixes from the TDS handover brief, kept in
+`tds-expert-app/source/data/fixes-2026-12-01.json`): `python tools/publish-records.py <file>` seals them into a new
+`changes/` file the same way; a later sync of the same data sheet replaces it again.
+
 - [Privacy policy](PRIVACY.md)
 - [Support](SUPPORT.md)
