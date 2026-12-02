@@ -11,7 +11,9 @@
    - data updates: manifest.json and changes/ of this repository, sealed and opened by the page with the key; they are
      kept in this browser, so the app opens with the latest data also without a connection;
    - Copilot and Claude open in a window next to the app with the question and the data copied: browsers don't let one
-     site type into another, so the person pastes them there (Ctrl+V, then Enter);
+     site type into another, so the person pastes them there (Ctrl+V, then Enter). Claude gets the question typed in
+     from the link (claude.ai/new?q=) and only the data is pasted. A panel at the bottom left says what to do and can
+     copy again;
    - PDF: the browser's print window, where it can be saved as PDF;
    - the browser can install it as an app (its own window and icon); the page works offline after the first visit.
    Built into docs/app/index.html by tools/build-preview.py. */
@@ -76,17 +78,27 @@
     }
   }
 
-  function copy(t) {
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(fallback); return; } } catch (e) { }
-    fallback();
-    function fallback() {
-      try {
-        var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-      } catch (e) { }
-    }
+  /* Copying has to happen while this window still has the focus: once the Copilot or Claude window opens, the browser
+     refuses to write to the clipboard (that was why nothing was pasted before 2 Dec 2026). So the text is copied at
+     once and synchronously, and only then the other window opens. */
+  function copyNow(t) {
+    var ok = false, ta = null, had = document.activeElement;
+    try {
+      ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (ta) ta.remove();
+    try { if (had && had.focus && had !== document.body) had.focus({ preventScroll: true }); } catch (e) { }
+    return ok;
   }
+  function copyText(t) {
+    if (copyNow(t)) return Promise.resolve(true);
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) { }
+    return Promise.resolve(false);
+  }
+  function copy(t) { copyText(t); }
   /* Copilot and Claude: a window on the right part of the screen, next to the app, reused for the next question */
   function side(url, name) {
     var sw = screen.availWidth || 1440, sh = screen.availHeight || 900;
@@ -94,13 +106,89 @@
     var left = (screen.availLeft || 0) + sw - w, top = screen.availTop || 0;
     var win = null;
     try { win = window.open(url, name, "popup=yes,width=" + w + ",height=" + sh + ",left=" + left + ",top=" + top); } catch (e) { win = null; }
-    if (win) { try { win.focus(); } catch (e) { } return; }
-    window.open(url, "_blank");
+    if (win) { try { win.focus(); } catch (e) { } return true; }
+    try { win = window.open(url, "_blank"); } catch (e) { win = null; }
+    return !!win;
   }
+  /* what was handed over last, per service, so "Open Copilot" / "Copy again" give it again */
+  var last = {};
+  var T = {
+    en: {
+      copilot: "Copilot", claude: "Claude",
+      copied: function (s, n) { return "Copied for " + s + " (" + n + " characters)."; },
+      copiedQ: function (s, n) { return "Claude has your question, and the data sheet data is copied (" + n + " characters)."; },
+      blocked: function (s) { return "The browser did not let the app copy. Click Copy, then go to the " + s + " window."; },
+      steps: function (s) { return "In the " + s + " window: click the message box, press Ctrl+V, then Enter."; },
+      stepsQ: "In the Claude window: click at the end of your question, press Ctrl+V (Claude attaches the data as pasted text), then Enter.",
+      signin: function (s) { return "The first time, sign in to " + s + " in that window."; },
+      again: "Copy again", copyBtn: "Copy", open: function (s) { return "Open " + s; }, shorter: "Copy a shorter version",
+      shorterTip: "If Copilot cuts the text off, paste this shorter version (the best matches and part of the catalogue).",
+      close: "Close", done: "Copied"
+    },
+    el: {
+      copilot: "Copilot", claude: "Claude",
+      copied: function (s, n) { return "Αντιγράφηκε για το " + s + " (" + n + " χαρακτήρες)."; },
+      copiedQ: function (s, n) { return "Το Claude έχει ήδη την ερώτησή σας και τα στοιχεία των δελτίων αντιγράφηκαν (" + n + " χαρακτήρες)."; },
+      blocked: function (s) { return "Ο browser δεν επέτρεψε την αντιγραφή. Πατήστε Αντιγραφή και μετά πηγαίνετε στο παράθυρο του " + s + "."; },
+      steps: function (s) { return "Στο παράθυρο του " + s + ": κάντε κλικ στο πλαίσιο μηνύματος, πατήστε Ctrl+V και μετά Enter."; },
+      stepsQ: "Στο παράθυρο του Claude: κάντε κλικ στο τέλος της ερώτησης, πατήστε Ctrl+V (το Claude επισυνάπτει τα στοιχεία ως κείμενο) και μετά Enter.",
+      signin: function (s) { return "Την πρώτη φορά, συνδεθείτε στο " + s + " σε εκείνο το παράθυρο."; },
+      again: "Αντιγραφή ξανά", copyBtn: "Αντιγραφή", open: function (s) { return "Άνοιγμα " + s; }, shorter: "Αντιγραφή συντομότερης εκδοχής",
+      shorterTip: "Αν το Copilot κόβει το κείμενο, επικολλήστε αυτή τη συντομότερη εκδοχή (οι καλύτερες αντιστοιχίες και μέρος του καταλόγου).",
+      close: "Κλείσιμο", done: "Αντιγράφηκε"
+    }
+  };
+  function tr() { return T[lang()] || T.en; }
+  function num(n) { try { return n.toLocaleString(lang() === "el" ? "el-GR" : "en-GB"); } catch (e) { return String(n); } }
+  function el(tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
+  var BTN = "border:1px solid var(--line,#d8d8d8);background:var(--card,#fff);color:var(--ink,#222);border-radius:999px;padding:7px 13px;font:600 13px/1.2 Commissioner,system-ui,sans-serif;cursor:pointer";
+  var BTN1 = "border:0;background:var(--accent,#b72d2d);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px/1.2 Commissioner,system-ui,sans-serif;cursor:pointer";
+  /* a panel in the app window (left side, so the Copilot / Claude window on the right does not cover it) */
+  function banner(name, ok) {
+    var x = last[name]; if (!x) return;
+    var t = tr(), s = t[name === "tds-claude" ? "claude" : "copilot"];
+    var old = document.getElementById("tdsAiBar"); if (old) old.remove();
+    var b = el("div", "position:fixed;left:16px;bottom:16px;z-index:80;max-width:min(440px,calc(100vw - 32px));background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#d8d8d8);border-left:5px solid " + (ok ? "#2e7d32" : "var(--accent,#b72d2d)") + ";border-radius:14px;padding:14px 16px 12px;box-shadow:0 18px 44px -14px rgba(0,0,0,.45);font:14px/1.45 Commissioner,system-ui,sans-serif");
+    b.id = "tdsAiBar"; b.setAttribute("role", "status");
+    var x1 = el("button", "position:absolute;top:6px;right:8px;border:0;background:none;color:inherit;font:20px/1 system-ui;cursor:pointer;padding:4px 6px", "×");
+    x1.type = "button"; x1.setAttribute("aria-label", t.close); x1.onclick = function () { b.remove(); };
+    var h = el("div", "font-weight:700;margin:0 22px 4px 0", ok ? (x.q ? t.copiedQ(s, num(x.copy.length)) : t.copied(s, num(x.copy.length))) : t.blocked(s));
+    var st = el("div", "font-weight:600;color:var(--accent,#b72d2d);margin:6px 0 2px", x.q ? t.stepsQ : t.steps(s));
+    var si = el("div", "font-size:12.5px;opacity:.75;margin-bottom:10px", t.signin(s));
+    var acts = el("div", "display:flex;flex-wrap:wrap;gap:8px");
+    var c = el("button", ok ? BTN : BTN1, ok ? t.again : t.copyBtn); c.type = "button";
+    c.onclick = function () { copyText(x.copy).then(function (y) { if (y) { c.textContent = t.done + " ✓"; setTimeout(function () { c.textContent = t.again; }, 2500); } }); };
+    var o = el("button", ok ? BTN1 : BTN, t.open(s)); o.type = "button";
+    o.onclick = function () { copyNow(x.copy); side(x.url, name); };
+    acts.appendChild(c); acts.appendChild(o);
+    if (x.short) {
+      var sh = el("button", BTN, t.shorter); sh.type = "button"; sh.title = t.shorterTip;
+      sh.onclick = function () { copyText(x.short).then(function (y) { if (y) { sh.textContent = t.done + " ✓"; setTimeout(function () { sh.textContent = t.shorter; }, 2500); } }); };
+      acts.appendChild(sh);
+    }
+    b.appendChild(x1); b.appendChild(h); b.appendChild(st); b.appendChild(si); b.appendChild(acts);
+    document.body.appendChild(b);
+  }
+  /* Claude: claude.ai fills a new chat from ?q=, so the question is typed for the person and only the data is pasted.
+     Copilot cannot be filled from a link (Microsoft turned that off), so everything is pasted there. */
+  var Q_MAX = 1800;
   function openAi(url, name, m) {
     var text = String(m.text || "");
-    if (text) copy(m.data ? text + "\n\n" + m.data : text);
-    side(url, name);
+    if (text) {
+      var x = { url: url, copy: m.data ? text + "\n\n" + m.data : text, short: m.short ? String(m.short) : "", q: "" };
+      if (name === "tds-claude" && m.data) {
+        var q = String(m.question || text.split("\n\n")[0] || "").trim();
+        var link = url + "?q=" + encodeURIComponent(q + "\n\n" + (lang() === "el" ? "(Τα στοιχεία των δελτίων TDS και οι οδηγίες για την απάντηση είναι στο κείμενο που επικόλλησα.)" : "(The TDS data and how to answer are in the pasted text.)"));
+        if (q && link.length <= Q_MAX * 3) { x.url = link; x.q = q; }
+      }
+      last[name] = x;
+    }
+    var cur = last[name];
+    if (!cur) { side(url, name); return; }
+    var ok = copyNow(cur.copy);
+    if (ok) { side(cur.url, name); banner(name, true); return; }
+    /* the synchronous copy was refused: try the clipboard API before the other window takes the focus */
+    copyText(cur.copy).then(function (y) { side(cur.url, name); banner(name, y); });
   }
   function print(m) {
     var w = window.open("", "_blank");
@@ -543,11 +631,94 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
 .rnums .cin input{font-size:16px;padding:8px 2px 8px 10px}
 .rfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;flex-wrap:wrap}
 .rfoot .note{flex:1;min-width:200px}
+/* phones: the four boxes side by side in one row, as on a computer */
 @media (max-width:560px){
-  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .rbox .rv{padding:10px;font-size:13.5px;border-radius:12px}
-  .rbox .fl{font-size:10.5px;padding-left:2px}
+  .rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .rbox{gap:3px}
+  .rbox .fl{font-size:9.5px;letter-spacing:.01em;padding-left:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbox .rv{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:7px 3px;font-size:12px;line-height:1.15;border-radius:12px;text-align:center}
+  .rbox .rv svg{width:16px;height:16px}
+  .rbox .rv span{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
 }
+/* "Focus on": one part of every data sheet (product information, palletising, decoration, photos and drawings) */
+.focus{display:flex;flex-direction:column;gap:4px}
+.focus .fl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-left:4px}
+.focus.on .fl{color:var(--accent)}
+.frow{display:flex;gap:6px}
+.fbtn{flex:1;display:flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;font-weight:650;text-align:left;cursor:pointer;box-shadow:var(--raise);transition:border-color .15s,background-color .15s}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn .fi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.fbtn .fv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.fbtn .fv small{font-size:12px;font-weight:400;color:var(--muted)}
+.fbtn .chev{flex:none;color:var(--muted);transition:transform .2s}
+.fbtn[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--raise)}
+.fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.focus.on .fbtn{background:var(--accent-soft);border-color:var(--accent)}
+.focus.on .fbtn .fi{background:var(--accent);color:var(--accent-ink)}
+.fclr{flex:none;width:48px;border:1.5px solid var(--accent);background:var(--sheet);color:var(--accent);border-radius:14px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--raise)}
+.fclr:hover{background:var(--accent-soft)}
+.fopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.fopt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:14px;padding:12px;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s}
+.fopt:hover{border-color:var(--accent)}
+.fopt:active{transform:scale(.98)}
+.fopt .fi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.fopt b{font-size:14.5px;font-weight:700;line-height:1.2}
+.fopt small{font-size:12px;color:var(--muted);line-height:1.3}
+.fopt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fopt[aria-pressed="true"] .fi{background:var(--accent);color:var(--accent-ink)}
+.fall{grid-column:1/-1;justify-self:start}
+@media (max-width:560px){
+  .fopts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .fopt{padding:10px}
+  .focus .fl{font-size:10.5px;padding-left:2px}
+  .fbtn{padding:8px 10px;font-size:13.5px;border-radius:12px}
+  .fclr{width:44px;border-radius:12px}
+}
+/* a data sheet in a focus view: its usual heading, then only that part */
+.vcard{gap:10px;padding:0 0 16px;scroll-margin-top:90px}
+.vcard .vchead{display:flex;flex-direction:column;gap:6px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:20px 46px 0 18px;cursor:pointer;position:relative}
+.vcard .vchead::after{content:"";position:absolute;right:22px;top:28px;width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg)}
+.vcard .vchead:hover .code{color:var(--accent)}
+.vcard .ans-sub{margin:0}
+.vcard .vb{padding:0 18px;display:flex;flex-direction:column;gap:12px}
+.vsec h4{margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.vsec .kv th{padding:7px 12px 7px 0}
+.vsec .kv td{padding:7px 0}
+.vnone{margin:0;font-size:13.5px;color:var(--muted)}
+.vnote{margin:0 2px 4px}
+.vcard.flash,.card.flash{animation:vflash 1.8s ease}
+@keyframes vflash{0%,40%{box-shadow:0 0 0 4px var(--marker),var(--raise)}100%{box-shadow:var(--raise)}}
+.card[data-sec]{scroll-margin-top:76px}
+/* photos and drawings cut from the TDS PDF: shown unchanged, on white like the PDF page */
+.pics{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.pic{margin:0;display:flex;flex-direction:column;gap:5px;min-width:0;flex:var(--ar,1) 1 calc(var(--ar,1) * 120px);max-width:100%}
+.pic button{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;cursor:zoom-in;line-height:0}
+.pic button:hover{border-color:var(--accent)}
+.pic img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff}
+.pic figcaption{font-size:12px;color:var(--muted)}
+.pic figcaption b{font-weight:700;color:var(--ink)}
+.pics-wait{display:flex;gap:10px}
+.pics-wait span{flex:1;height:140px;border-radius:12px;background:var(--paper);animation:pulse 1.4s ease-in-out infinite}
+/* full screen picture: tap to zoom, drag to move */
+.lbx{position:fixed;inset:0;z-index:95;background:rgba(18,16,16,.96);display:flex;flex-direction:column;color:#fff}
+.lbx-top{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px}
+.lbx-top b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbx button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lbx-body{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px;-webkit-overflow-scrolling:touch}
+.lbx-body img{background:#fff;max-width:100%;max-height:100%;cursor:zoom-in;padding:6px;border-radius:6px}
+.lbx-body.zoom{display:block}
+.lbx-body.zoom img{max-width:none;max-height:none;width:260%;cursor:zoom-out}
+.lbx-nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 12px max(12px,env(safe-area-inset-bottom));font-size:14px}
+/* "2 weights on the TDS": red, so nobody quotes only the first weight */
+.wwarn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent);background:var(--accent-soft);padding:4px 10px 4px 9px;border-radius:999px;color:var(--accent);font:inherit;font-size:13px;font-weight:750;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .15s}
+.wwarn::after{content:"›";font-size:17px;line-height:.8;font-weight:700}
+.wwarn:hover{border-color:var(--accent)}
+.wwarn svg{flex:none}
+.item .wwarn{grid-column:1/2;justify-self:start;margin-top:5px}
+.fig .wwarn{margin-top:3px;font-size:12px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:2px;gap:4px}
+.fig .wwarn::after{content:none}
+.fig.w2{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-soft)}
+.kv tr.wrow th,.kv tr.wrow td{color:var(--accent);font-weight:700}
 /* key figures: the ± printed in the TDS next to the value */
 .fig b .tol{font-size:.72em;font-weight:700;letter-spacing:0;white-space:nowrap}
 .fig small{font-size:12px;color:var(--muted);line-height:1.3}
@@ -685,7 +856,8 @@ const S = {
   live: { state: "idle", items: [], checkedAt: null, error: null, fromCache: false },
   liveText: new Map(), claudeCtl: null, ingest: new Map(), done: [],
   copilot: { conversationId: "", query: "", pending: null },
-  lang: "en", el: null, sampleState: "loading", ho: null
+  lang: "en", el: null, sampleState: "loading", ho: null,
+  view: "", focusOpen: false, pics: null, lbx: null
 };
 
 /* ---------------- helpers ---------------- */
@@ -736,7 +908,7 @@ const Native = {
     if (m.type === "init") { appSettings(m); this.init = m; if (this.onInit) this.onInit(m); refreshCopilotStatus(); return; }
     if (m.type === "update") { appApplyUpdate(m.overlay, m.checkedAt, true); return; }
     if (m.type === "updateStatus") { S.app.check = { state: m.state, at: m.checkedAt || S.app.check.at }; renderStatus(); refreshUpdatesView(); return; }
-    if (m.type === "back") { if (!$("#sheet").hidden) goBack(); }
+    if (m.type === "back") { if (S.lbx) { closeLbx(); return; } if (!$("#sheet").hidden) goBack(); }
   }
 };
 /* settings from the app: they come before the page starts, and again with "init" in case they came late */
@@ -883,7 +1055,20 @@ const I18N = {
     r_w: "Weight", r_h: "Height", r_d: "Diameter", r_c: "Capacity", rGroup: "Weight and size ranges", rAny: "Any", rFrom: v => "From " + v, rUpTo: v => "Up to " + v,
     rMin: "Minimum", rMax: "Maximum", rFromL: "From", rToL: "to", rClear: "Clear", rDone: "Done",
     rNote: "Data sheets that don't state this value are hidden while the range is set.", rNoteW: "A product printed in several weights shows if one of them is in the range.",
-    moreW: n => n + " weights on the TDS",
+    moreW: n => n + " weights on the TDS", moreWTip: "See both weights as printed on the TDS",
+    fFocus: "Focus on", fAll: "All information", fAllSub: "Or pick one part of the data sheets", fShowAll: "Show all information again",
+    v_info: "Product information", v_pallet: "Palletising", v_deco: "Decoration", v_pics: "Photos & drawings",
+    v_infoS: "Capacity, weights and sizes", v_palletS: "Pallet, boxes and quantities", v_decoS: "Printing, labels, print area", v_picsS: "As in the TDS PDF, unchanged",
+    vNoInfo: "This TDS has no product information table.", vNoPallet: "This TDS gives no palletising.", vNoDeco: "This TDS gives no decoration.",
+    picsLoading: "Loading the photos and drawings", picsNone: "This TDS has no product photo or drawing.",
+    picsNotYet: "The photos and drawings of this TDS are not in the app yet: open the PDF.",
+    picsErr: "The photos and drawings could not be loaded. Check the connection.", picsRetry: "Try again",
+    picsWeb: "Photos and drawings are shown in the TDS Expert app (phone and computer). Open the PDF to see them.",
+    picsOld: v => "These pictures are from version " + v + " of the TDS, which has changed since: open the PDF for the current drawing.",
+    picPhoto: "Photo", picDrawing: "Drawing", picPage: n => "page " + n, picOpen: "Enlarge",
+    picsNote: "Photos and drawings cut from each TDS PDF, unchanged. Tap a picture to enlarge it.",
+    picsNotePc: "Photos and drawings cut from each TDS PDF, unchanged. Click a picture to enlarge it.",
+    lbxZoom: "Zoom", lbxFit: "Fit", lbxClose: "Close", lbxOf: (i, n) => i + " of " + n,
     calcOpen: "Price calculator", calcOpenSub: "Cost from the weight on this TDS", backTo: c => "Back to " + c,
     calcNote: "The cost is worked out from the weight printed on the TDS. The price per kg and quantity you enter stay on this device.",
     certTitle: "Certificates of the plant", certNote: (p, d) => "Certificates belong to the plant (" + p + "), not to one product. From SharePoint" + (d ? ", list of " + d : "") + ".",
@@ -1021,7 +1206,20 @@ const I18N = {
     r_w: "Βάρος", r_h: "Ύψος", r_d: "Διάμετρος", r_c: "Χωρητικότητα", rGroup: "Εύρη βάρους και διαστάσεων", rAny: "Όλα", rFrom: v => "Από " + v, rUpTo: v => "Έως " + v,
     rMin: "Ελάχιστο", rMax: "Μέγιστο", rFromL: "Από", rToL: "έως", rClear: "Καθαρισμός", rDone: "Τέλος",
     rNote: "Όσο ισχύει το εύρος, τα δελτία που δεν αναφέρουν αυτή την τιμή δεν εμφανίζονται.", rNoteW: "Ένα προϊόν με πολλά βάρη εμφανίζεται αν ένα από αυτά είναι μέσα στο εύρος.",
-    moreW: n => n + " βάρη στο TDS",
+    moreW: n => n + " βάρη στο TDS", moreWTip: "Δείτε και τα δύο βάρη όπως είναι τυπωμένα στο TDS",
+    fFocus: "Εστίαση σε", fAll: "Όλες οι πληροφορίες", fAllSub: "Ή διαλέξτε ένα μέρος των δελτίων", fShowAll: "Ξανά όλες οι πληροφορίες",
+    v_info: "Στοιχεία προϊόντος", v_pallet: "Παλετοποίηση", v_deco: "Διακόσμηση", v_pics: "Φωτογραφίες & σχέδια",
+    v_infoS: "Χωρητικότητα, βάρη, διαστάσεις", v_palletS: "Παλέτα, κιβώτια, ποσότητες", v_decoS: "Εκτύπωση, ετικέτες, επιφάνεια", v_picsS: "Όπως στο PDF του TDS, αυτούσια",
+    vNoInfo: "Αυτό το TDS δεν έχει πίνακα στοιχείων προϊόντος.", vNoPallet: "Αυτό το TDS δεν δίνει παλετοποίηση.", vNoDeco: "Αυτό το TDS δεν δίνει διακόσμηση.",
+    picsLoading: "Φόρτωση φωτογραφιών και σχεδίων", picsNone: "Αυτό το TDS δεν έχει φωτογραφία ή σχέδιο προϊόντος.",
+    picsNotYet: "Οι φωτογραφίες και τα σχέδια αυτού του TDS δεν είναι ακόμη στην εφαρμογή: ανοίξτε το PDF.",
+    picsErr: "Δεν ήταν δυνατή η φόρτωση των φωτογραφιών και των σχεδίων. Ελέγξτε τη σύνδεση.", picsRetry: "Δοκιμάστε ξανά",
+    picsWeb: "Οι φωτογραφίες και τα σχέδια εμφανίζονται στην εφαρμογή TDS Expert (κινητό και υπολογιστής). Ανοίξτε το PDF για να τα δείτε.",
+    picsOld: v => "Οι εικόνες είναι από την έκδοση " + v + " του TDS, που έχει αλλάξει από τότε: ανοίξτε το PDF για το τρέχον σχέδιο.",
+    picPhoto: "Φωτογραφία", picDrawing: "Σχέδιο", picPage: n => "σελίδα " + n, picOpen: "Μεγέθυνση",
+    picsNote: "Φωτογραφίες και σχέδια από το PDF κάθε TDS, αυτούσια. Πατήστε μια εικόνα για μεγέθυνση.",
+    picsNotePc: "Φωτογραφίες και σχέδια από το PDF κάθε TDS, αυτούσια. Κάντε κλικ σε μια εικόνα για μεγέθυνση.",
+    lbxZoom: "Μεγέθυνση", lbxFit: "Προσαρμογή", lbxClose: "Κλείσιμο", lbxOf: (i, n) => i + " από " + n,
     calcOpen: "Υπολογισμός τιμής", calcOpenSub: "Κόστος από το βάρος αυτού του TDS", backTo: c => "Πίσω στο " + c,
     calcNote: "Το κόστος υπολογίζεται από το βάρος που γράφει το TDS. Η τιμή ανά κιλό και η ποσότητα που βάζετε μένουν σε αυτή τη συσκευή.",
     certTitle: "Πιστοποιητικά του εργοστασίου", certNote: (p, d) => "Τα πιστοποιητικά ανήκουν στο εργοστάσιο (" + p + "), όχι σε ένα προϊόν. Από το SharePoint" + (d ? ", λίστα της " + d : "") + ".",
@@ -1665,18 +1863,30 @@ function keyFigs(r) {
   else if (f.length_mm && f.width_mm) out.push([tx("f_lw"), n0(f.length_mm) + " x " + n0(f.width_mm) + " mm", ""]);
   else if (f.length_mm) out.push([tx("f_len"), n0(f.length_mm) + " mm", tolTxt(factTol(r, "length_mm"))]);
   if (f.height_mm) out.push([tx("f_h"), n0(f.height_mm) + " mm", tolTxt(factTol(r, "height_mm"))]);
-  if (f.weight_g) { const n = new Set(mainWeights(r).map(x => +x.toFixed(3))).size; out.push([tx("f_w"), n0(f.weight_g) + " g", tolTxt(factTol(r, "weight_g")), n > 1 ? tx("moreW", n) : ""]); }
+  if (f.weight_g) { const n = weightCount(r); out.push([tx("f_w"), n0(f.weight_g) + " g", tolTxt(factTol(r, "weight_g")), n > 1 ? tx("moreW", n) : ""]); }
   if (f.lid_weight_g) out.push([tx("f_lidw"), n0(f.lid_weight_g) + " g", tolTxt(factTol(r, "lid_weight_g"))]);
   if (f.units_per_pallet) out.push([tx("f_upp"), n0(f.units_per_pallet), tolTxt(factTol(r, "units_per_pallet"))]);
   else if (f.units_per_pallet_box) out.push([tx("f_uppb"), n0(f.units_per_pallet_box), tolTxt(factTol(r, "units_per_pallet_box"))]);
   if (f.units_per_box) out.push([tx("f_upb"), n0(f.units_per_box), tolTxt(factTol(r, "units_per_box"))]);
   return out;
 }
+/* how many different main weights the TDS prints (art300: glass weight 1 and 2) */
+function weightCount(r) { return (r.facts || {}).weight_g ? new Set(mainWeights(r).map(x => +x.toFixed(3))).size : 0; }
+const WARN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6h.01"/></svg>`;
+/* the red "2 weights on the TDS": opens the product information of that data sheet */
+function weightsLink(r, n, tag) {
+  return tag === "span"
+    ? `<span class="wwarn" role="button" tabindex="0" data-wview="${esc(r.id)}" title="${esc(tx("moreWTip"))}">${WARN_SVG}${esc(tx("moreW", n))}</span>`
+    : `<button type="button" class="wwarn" data-wview="${esc(r.id)}" title="${esc(tx("moreWTip"))}">${WARN_SVG}${esc(tx("moreW", n))}</button>`;
+}
 /* "8.7 g" with "± 0.35" reads "8.7 ± 0.35 g" */
 const FIG_UNIT = /^(.*?)(\s(?:g|mm|ml|lt))$/;
 function figPlain(v, t) { if (!t) return v; const m = String(v).match(FIG_UNIT); return m ? m[1] + " " + t + m[2] : v + " " + t; }
 function figHTML(v, t) { if (!t) return esc(v); const m = String(v).match(FIG_UNIT); return m ? `${esc(m[1])} <span class="tol">${esc(t)}</span>${esc(m[2])}` : `${esc(v)} <span class="tol">${esc(t)}</span>`; }
-function figsHTML(figs) { return `<div class="figs">${figs.map(([k, v, t, more]) => `<div class="fig"><span>${esc(k)}</span><b>${figHTML(v, t)}</b>${more ? `<small>${esc(more)}</small>` : ""}</div>`).join("")}</div>`; }
+function figsHTML(figs, r) {
+  const nW = r ? weightCount(r) : 0;
+  return `<div class="figs">${figs.map(([k, v, t, more]) => `<div class="fig${more && r && nW > 1 ? " w2" : ""}"><span>${esc(k)}</span><b>${figHTML(v, t)}</b>${more ? (r && nW > 1 ? weightsLink(r, nW) : `<small>${esc(more)}</small>`) : ""}</div>`).join("")}</div>`;
+}
 
 /* ---------------- price: cost worked out from the weight printed in the TDS ---------------- */
 const EUR = (x, max) => {
@@ -2203,6 +2413,7 @@ function itemHTML(r) {
     <span class="r">${flags}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
     <span class="t">${esc(vw(r).title)} · ${esc(plantLabel(r))}</span>
     ${figs ? `<span class="f">${figs}</span>` : ""}
+    ${weightCount(r) > 1 ? weightsLink(r, weightCount(r), "span") : ""}
   </button>`;
 }
 let listLimit = 60;
@@ -2214,22 +2425,24 @@ function renderResults(list, heading) {
     return;
   }
   const shown = list.slice(0, listLimit);
-  let html = "";
+  const card = S.view ? (r => viewCardHTML(r)) : itemHTML;
+  let html = S.view === "pics" && shown.length ? `<p class="note vnote">${esc(tp("picsNote"))}</p>` : "";
   if (heading) html += `<div class="group-h"><i class="sw" aria-hidden="true"></i>${esc(heading)}</div>`;
   if (!S.q && !heading) {
     let last = "";
     for (const r of shown) {
       const g = plantFull(r) + " · " + procName(r.process);
       if (g !== last) { html += `<div class="group-h" style="--co:${CO_VAR[r.company]}"><i class="sw" aria-hidden="true"></i>${esc(r.company)}<span>${esc([pName(r.plant), procName(r.process)].filter(Boolean).join(", "))}</span></div>`; last = g; }
-      html += itemHTML(r);
+      html += card(r);
     }
     html = `<div class="list">${html}</div>`;
   } else {
-    html += `<div class="list">${shown.map(itemHTML).join("")}</div>`;
+    html += `<div class="list">${shown.map(card).join("")}</div>`;
   }
   if (list.length > shown.length) html += `<div class="acts" style="justify-content:center;margin-top:10px"><button class="btn more" type="button" data-more="1">${esc(tx("showAll", list.length))}</button></div>`;
   el.innerHTML = html;
   $("#foot").textContent = S.meta ? tx("foot", S.base.length, S.meta.counts.files, fmtDate(S.meta.generated)) : "";
+  if (S.view === "pics") watchPics();
 }
 
 /* ---------------- rendering: answers ---------------- */
@@ -2285,6 +2498,7 @@ function headline(r, keys) {
   return { big: gv, sub: gl, si: hit.si, ri: hit.ri, dim };
 }
 function answerCard(r, keys) {
+  if (S.view && !keys.length) return viewCardHTML(r, true);
   const hl = keys.length ? headline(r, keys) : null;
   const rows = !keys.length ? [] : (hl && hl.text) ? rowsFor(r, ["length", "width", "height"]) : rowsFor(r, keys);
   const figs = !keys.length ? keyFigs(r) : [];
@@ -2298,7 +2512,8 @@ function answerCard(r, keys) {
     ${hl && hl.big ? `<p class="big">${bigValue(hl)}<small>${esc(hl.sub || "")}</small></p>` : ""}
     ${rows.length ? `<table class="kv"><tbody>${rows.map(x => { const [l, val] = disp(r, x); const hit = hl && hl.si === x.si && hl.ri === x.ri; return `<tr${hit ? ' class="hit"' : ""}><th>${esc(l)}</th><td>${hit ? `<mark>${esc(val)}</mark>` : esc(val)}</td></tr>`; }).join("")}</tbody></table>`
       : (keys.length ? `<p class="note">${esc(tx("noRows", keys.map(k => tx("attr_" + k)).join(" / ")))}</p>` : "")}
-    ${figs.length ? figsHTML(figs) : ""}
+    ${figs.length ? figsHTML(figs, r) : ""}
+    ${S.view ? `<div class="vsec"><h4>${esc(tx("v_" + S.view))}</h4>${viewBodyHTML(r, S.view)}</div>` : ""}
     ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
     ${keys.includes("cert") ? certsMini(r) : ""}
     <div class="acts">${pdfButtons(r)}<button class="btn small" type="button" data-open="${esc(r.id)}">${esc(tx("fullTds"))}</button><button class="btn small" type="button" data-copy="${esc(r.id)}" data-keys="${esc(keys.join(","))}">${esc(tx("copy"))}</button></div>
@@ -2350,6 +2565,7 @@ function renderAnswer() {
     html += `</div>`;
   }
   el.innerHTML = html;
+  if (S.view === "pics") watchPics();
   return { list, byCode: !!byCode.list.length, cards };
 }
 
@@ -2382,7 +2598,7 @@ function fixCategory() {
   if (!facetCount("category", S.filter.category)) { S.filter.category = ""; store.set("filter", S.filter); }
 }
 function renderFilters() {
-  if (!$("#fdd")) $("#filters").innerHTML = `<div id="fdd"></div><div class="rgrid" id="rgrid" role="group"></div><div class="rpanel" id="rpanel"></div><div id="fbarH"></div>`;
+  if (!$("#fdd")) $("#filters").innerHTML = `<div id="fdd"></div><div class="rgrid" id="rgrid" role="group"></div><div class="rpanel" id="rpanel"></div><div id="focusH"></div><div id="fbarH"></div>`;
   const ld = S.loaded;
   /* on a phone the label above each box already names it, so "All" alone fits */
   const narrow = NARROW.matches;
@@ -2406,7 +2622,165 @@ function renderFilters() {
       ${sel("fCat", "category", tx("aCat"), "", opt("category", "", allC) + cats.map(c => opt("category", c, catName(c))).join(""))}
     </div>`;
   const rg = $("#rgrid"); rg.setAttribute("aria-label", tx("rGroup")); rg.innerHTML = rangeBoxesHTML();
+  $("#focusH").innerHTML = focusHTML();
   $("#fbarH").innerHTML = `<div class="fbar"><span class="count">${ld ? tx("countLine", `<b>${esc(count.toLocaleString(locale()))}</b>`, esc(total.toLocaleString(locale()))) : ""}</span>${any ? `<button type="button" class="fclear" data-clearfilter="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>${esc(tx("clearFilters"))}</button>` : ""}</div>`;
+}
+
+/* ---------------- "Focus on": one part of every data sheet ----------------
+   Nothing selected: the app shows everything as before. A view shows each data sheet with its usual heading and only
+   that part of the TDS: the product information, the palletising or the decoration (the TDS rows, as on the product
+   page), or the photos and drawings cut from the TDS PDF. */
+const VIEWS = ["info", "pallet", "deco", "pics"];
+const VIEW_SECS = { info: /^(product|drawing|dimensions from pdf drawing|lid)$/i, pallet: /^(palletising|palletizing|packaging|stackability)$/i, deco: /^decoration$/i };
+const vSvg = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const V_ICON = {
+  all: vSvg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),
+  info: vSvg('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/>'),
+  pallet: vSvg('<rect x="4.5" y="9" width="6.5" height="6.5" rx="1"/><rect x="13" y="9" width="6.5" height="6.5" rx="1"/><rect x="8.75" y="2.5" width="6.5" height="6.5" rx="1"/><path d="M3 18h18M5 18v2.5M12 18v2.5M19 18v2.5"/>'),
+  deco: vSvg('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h2.2A5.2 5.2 0 0 0 21 9.9C21 6.1 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/>'),
+  pics: vSvg('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="M21 15.5l-5-5-9.5 9"/>')
+};
+const CHEV_D = `<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+function focusHTML() {
+  const v = S.view, open = !!S.focusOpen;
+  const opts = open ? `<div class="fopts" id="fopts" role="group" aria-label="${esc(tx("fFocus"))}">${VIEWS.map(k => `<button type="button" class="fopt" data-view="${k}" aria-pressed="${v === k}"><span class="fi">${V_ICON[k]}</span><b>${esc(tx("v_" + k))}</b><small>${esc(tx("v_" + k + "S"))}</small></button>`).join("")}${v ? `<button type="button" class="btn small ghost fall" data-view="">${esc(tx("fShowAll"))}</button>` : ""}</div>` : "";
+  return `<div class="focus${v ? " on" : ""}"><span class="fl">${esc(tx("fFocus"))}</span>
+    <div class="frow"><button type="button" class="fbtn" data-focus="1" aria-expanded="${open}" aria-controls="fopts"><span class="fi">${V_ICON[v || "all"]}</span><span class="fv">${esc(v ? tx("v_" + v) : tx("fAll"))}<small>${esc(v ? tx("v_" + v + "S") : tx("fAllSub"))}</small></span>${CHEV_D}</button>${v ? `<button type="button" class="fclr" data-view="" aria-label="${esc(tx("fShowAll"))}" title="${esc(tx("fShowAll"))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}</div>${opts}</div>`;
+}
+function setView(v) {
+  S.view = VIEWS.includes(v) ? v : "";
+  store.set("view", S.view);
+  S.focusOpen = false;
+  render();
+}
+/* the weight rows of a data sheet with more than one weight are shown in red */
+const isWeightRow = l => /weight/i.test(l) && !/\b(lid|handle|pallet|box|carton|bag)\b/i.test(l);
+function viewBodyHTML(r, view) {
+  if (view === "pics") return picsHTML(r);
+  const re = VIEW_SECS[view]; if (!re) return "";
+  const v = vw(r), nW = weightCount(r);
+  const idx = r.sections.map((s, i) => re.test(s.title) && s.rows.length ? i : -1).filter(i => i >= 0);
+  if (!idx.length) return `<p class="vnone">${esc(tx(view === "info" ? "vNoInfo" : view === "pallet" ? "vNoPallet" : "vNoDeco"))}</p>`;
+  return idx.map(i => {
+    const s = v.sections[i], en = r.sections[i];
+    const rows = s.rows.map(([l, val], j) => `<tr${nW > 1 && /^product$/i.test(en.title) && isWeightRow(en.rows[j][0]) ? ' class="wrow"' : ""}><th>${esc(l)}</th><td>${esc(val)}</td></tr>`).join("");
+    return `<div class="vsec">${idx.length > 1 ? `<h4>${esc(s.title)}</h4>` : ""}<table class="kv"><tbody>${rows}</tbody></table></div>`;
+  }).join("");
+}
+function viewCardHTML(r, withActs) {
+  const v = vw(r), nW = weightCount(r), lf = liveFlag(r);
+  const ver = r.version ? `<span class="tag">${esc(r.version)}</span>` : "";
+  const flag = r.checks.length ? `<span class="flag" title="${esc(tx("flagCheckTitle"))}">${esc(tx("flagCheck"))}</span>` : "";
+  return `<article class="ans vcard" data-vid="${esc(r.id)}" style="--co:${CO_VAR[r.company] || "var(--accent)"}">
+    <button type="button" class="vchead" data-open="${esc(r.id)}"><span class="ans-h"><span class="code">${esc(r.code)}</span><span class="plant">${esc(plantFull(r))}</span>${ver}${flag}${lf ? `<span class="flag new">${esc(lf)}</span>` : ""}</span><span class="ans-sub">${esc(v.title)}</span></button>
+    ${nW > 1 && S.view !== "info" ? `<div class="vb">${weightsLink(r, nW)}</div>` : ""}
+    <div class="vb">${viewBodyHTML(r, S.view)}${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}</div>
+    ${withActs ? `<div class="vb"><div class="acts">${pdfButtons(r)}<button class="btn small" type="button" data-open="${esc(r.id)}">${esc(tx("fullTds"))}</button></div></div>` : ""}
+  </article>`;
+}
+/* the red weights note: in the list and the answers it switches to the product information view at that data sheet;
+   on the product page it goes to the product information table there */
+function showWeights(id, el) {
+  const flashTo = c => { c.scrollIntoView({ behavior: "smooth", block: "start" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); };
+  if (el && el.closest("#sheet")) { const c = $('#sheet [data-sec="Product"]'); if (c) flashTo(c); return; }
+  setView("info");
+  setTimeout(() => {
+    const c = document.querySelector(`.vcard[data-vid="${CSS.escape(id)}"]`);
+    if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); return; }
+    go("p-" + id);
+    setTimeout(() => { const p = $('#sheet [data-sec="Product"]'); if (p) flashTo(p); }, 380);
+  }, 40);
+}
+
+/* ---------------- photos and drawings from the TDS PDFs ----------------
+   Cut from each TDS PDF exactly as printed (tds-expert-data/tools/make-drawings.py), locked to the app's key like the
+   data (img/<record id>.json in tds-expert-data); the list of those files comes with the data updates ("pics"). A data
+   sheet's pictures are downloaded when they are first shown and kept on the device, still locked. */
+const IMG_BASE = window.TDS_DATA_URL || "https://raw.githubusercontent.com/loukis13/tds-expert-data/main/";
+const PICS = new Map();
+let picsDbP = null;
+function picsDb() {
+  if (!picsDbP) picsDbP = new Promise(res => {
+    try { const q = indexedDB.open("tds-pics", 1); q.onupgradeneeded = () => q.result.createObjectStore("p"); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }
+    catch (e) { res(null); }
+  });
+  return picsDbP;
+}
+async function picsCache(id, val) {
+  const db = await picsDb(); if (!db) return null;
+  return new Promise(res => {
+    try {
+      const st = db.transaction("p", val ? "readwrite" : "readonly").objectStore("p");
+      const q = val ? st.put(val, id) : st.get(id);
+      q.onsuccess = () => res(val ? true : q.result || null); q.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+const picsEntry = r => (S.pics && S.pics.files && S.pics.files[r.id]) || null;
+async function loadPics(id) {
+  const r = S.byId.get(id); const e = r && picsEntry(r);
+  if (!e || !S.app || !S.app.sk) return;
+  const cur = PICS.get(id); if (cur && (cur.state === "load" || cur.state === "ok")) return;
+  PICS.set(id, { state: "load" });
+  try {
+    let got = await picsCache(id), env = got && got.h === e.h ? got.env : null;
+    if (!env) {
+      const res = await fetch(IMG_BASE + e.f + "?h=" + encodeURIComponent(e.h));
+      if (!res.ok) throw new Error(String(res.status));
+      env = await res.json();
+      picsCache(id, { h: e.h, env });
+    }
+    const d = TDSCrypto.unseal(S.app.sk, env);
+    if (!d || d.id !== id || !Array.isArray(d.figs)) throw new Error("bad file");
+    PICS.set(id, { state: "ok", version: d.version || "", figs: d.figs.map(x => ({ kind: x.kind === "photo" ? "photo" : "drawing", w: x.w, h: x.h, page: x.page || 1, url: "data:" + (x.type || "image/webp") + ";base64," + x.data })) });
+  } catch (err) { PICS.set(id, { state: "err" }); }
+  for (const h of document.querySelectorAll(`[data-pics="${CSS.escape(id)}"]`)) h.innerHTML = picsInner(r);
+}
+let picsIO = null;
+function watchPics() {
+  const hosts = document.querySelectorAll("[data-pics]");
+  if (!("IntersectionObserver" in window)) { hosts.forEach(h => loadPics(h.dataset.pics)); return; }
+  if (picsIO) picsIO.disconnect();
+  picsIO = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { picsIO.unobserve(x.target); loadPics(x.target.dataset.pics); } }, { rootMargin: "600px 0px" });
+  hosts.forEach(h => { const st = PICS.get(h.dataset.pics); if (!st || st.state === "err") picsIO.observe(h); });
+}
+const picName = f => tx(f.kind === "photo" ? "picPhoto" : "picDrawing");
+function picsInner(r) {
+  const st = PICS.get(r.id), e = picsEntry(r);
+  if (!st || st.state === "load") return `<div class="pics-wait" aria-label="${esc(tx("picsLoading"))}">${"<span></span>".repeat(Math.min(3, Math.max(1, (e && e.n) || 2)))}</div>`;
+  if (st.state === "err") return `<p class="vnone">${esc(tx("picsErr"))} <button type="button" class="btn small" data-picsretry="${esc(r.id)}">${esc(tx("picsRetry"))}</button></p>`;
+  const old = st.version && r.version && st.version !== r.version ? `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(tx("picsOld", st.version))}</span></div>` : "";
+  return `${old}<div class="pics">${st.figs.map((f, i) => `<figure class="pic" style="--ar:${(f.w / f.h).toFixed(3)}"><button type="button" data-pic="${esc(r.id)}" data-i="${i}" aria-label="${esc(picName(f) + " · " + tx("picOpen"))}"><img src="${f.url}" width="${f.w}" height="${f.h}" alt="${esc(r.code + " · " + picName(f))}" decoding="async"></button><figcaption><b>${esc(picName(f))}</b>${f.page > 1 ? " · " + esc(tx("picPage", f.page)) : ""}</figcaption></figure>`).join("")}</div>`;
+}
+function picsHTML(r) {
+  const pdf = `<div class="acts">${pdfButtons(r, true)}</div>`;
+  if (!NATIVE || !S.app) return `<p class="vnone">${esc(tx("picsWeb"))}</p>${pdf}`;
+  const e = picsEntry(r);
+  if (!e) return `<p class="vnone">${esc(tx("picsNotYet"))}</p>${pdf}`;
+  if (!e.n) return `<p class="vnone">${esc(tx("picsNone"))}</p>`;
+  return `<div data-pics="${esc(r.id)}">${picsInner(r)}</div>`;
+}
+/* full screen: tap the picture to zoom in and out, drag to move, arrows for the next picture */
+function drawLbx() {
+  const x = S.lbx; const st = x && PICS.get(x.id); const r = x && S.byId.get(x.id);
+  if (!st || st.state !== "ok" || !r) { closeLbx(); return; }
+  const f = st.figs[x.i];
+  let el = $("#lbx");
+  if (!el) {
+    el = document.createElement("div"); el.id = "lbx"; el.className = "lbx"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el);
+    /* Android's back button closes the picture instead of the app */
+    if (NATIVE) Native.post({ type: "sheet", open: true });
+  }
+  el.innerHTML = `<div class="lbx-top"><b>${esc(r.code)} · ${esc(picName(f))}</b><button type="button" data-lbxzoom="1">${esc(tx(x.zoom ? "lbxFit" : "lbxZoom"))}</button><button type="button" data-lbxclose="1">${esc(tx("lbxClose"))}</button></div>
+    <div class="lbx-body${x.zoom ? " zoom" : ""}"><img src="${f.url}" alt="${esc(r.code + " · " + picName(f))}" data-lbxzoom="1"></div>
+    ${st.figs.length > 1 ? `<div class="lbx-nav"><button type="button" data-lbxgo="-1" aria-label="&lt;">‹</button><span>${esc(tx("lbxOf", x.i + 1, st.figs.length))}</span><button type="button" data-lbxgo="1" aria-label="&gt;">›</button></div>` : ""}`;
+  document.body.style.overflow = "hidden";
+  if (x.zoom) { const b = el.querySelector(".lbx-body"); const img = b.querySelector("img"); const c = () => { b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2; b.scrollTop = (b.scrollHeight - b.clientHeight) / 2; }; if (img.complete) c(); else img.onload = c; }
+}
+function closeLbx() {
+  const el = $("#lbx"); if (el) el.remove(); S.lbx = null;
+  if ($("#sheet").hidden || !window.matchMedia("(max-width:999px)").matches) document.body.style.overflow = "";
+  if (el && NATIVE && $("#sheet").hidden) Native.post({ type: "sheet", open: false });
 }
 
 /* ---------------- product sheet ---------------- */
@@ -2533,7 +2907,7 @@ function productHTML(r) {
   ${r._removed ? `<div class="check"><b>${esc(tx("removed"))}</b><span>${esc(tx("removedText", r._removedAt ? fmtDate(r._removedAt) : ""))}</span></div>` : ""}
   ${live ? `<div class="check"><b>${esc(tx("changedTitle"))}</b><span>${esc(tx("changedText", fmtDate(live.modified, true)))}</span></div>` : ""}
   ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
-  ${figs.length ? figsHTML(figs) : ""}
+  ${figs.length ? figsHTML(figs, r) : ""}
   <button class="btn calc-open" type="button" data-calcpage="${esc(r.id)}"><span class="ci">${CALC_SVG}</span><span class="ct">${esc(tx("calcOpen"))}<small>${esc(tx("calcOpenSub"))}</small></span>${CHEV_SVG}</button>
   ${same.length ? `<div class="card"><h3>${esc(tx("sameCode"))}</h3><div class="list">${same.slice(0, 8).map(itemHTML).join("")}</div></div>` : ""}
   <div class="card"><h3>${esc(tx("sourcePdfs"))}</h3><div class="files">${grRow}${pdfFiles(r).map(f => `<div class="file"><span class="fn">${esc(f.lang === "GR" ? tx("pdfGR") : tx("pdfEN"))} · ${esc(f.name)}${f.note ? " · " + esc(noteText(f.note)) : ""}</span><a class="btn small pdf" href="${esc(f.url)}" target="_blank" rel="noopener">${PDF_ICON} ${esc(tx("openPdf"))}</a></div>`).join("")}</div>
@@ -2547,7 +2921,7 @@ function productHTML(r) {
     <div data-cpout></div>
   </div>
   ${S.caps.sample ? `<div class="card"><h3>${esc(tx("askAbout", r.code))}</h3><form data-pask="${esc(r.id)}" class="field" style="box-shadow:none"><label class="vh" for="pq">${esc(tx("pqAria", r.code))}</label><input id="pq" type="text" placeholder="${esc(tx("askAboutPh"))}"><button class="btn primary small" type="submit">${esc(tx("ask"))}</button></form><div id="pOut" style="margin-top:8px"></div></div>` : ""}
-  ${v.sections.filter(s => s.rows.length).map(s => `<div class="card"><h3>${esc(s.title)}</h3><table class="kv"><tbody>${s.rows.map(([l, val]) => `<tr><th>${esc(l)}</th><td>${esc(val)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+  ${v.sections.map((s, i) => s.rows.length ? `<div class="card" data-sec="${esc(r.sections[i].title)}"><h3>${esc(s.title)}</h3><table class="kv"><tbody>${s.rows.map(([l, val], j) => `<tr${weightCount(r) > 1 && /^product$/i.test(r.sections[i].title) && isWeightRow(r.sections[i].rows[j][0]) ? ' class="wrow"' : ""}><th>${esc(l)}</th><td>${esc(val)}</td></tr>`).join("")}</tbody></table></div>` : "").join("")}
   ${certsCard(r)}
   ${reportCard(r)}
   `;
@@ -3177,6 +3551,17 @@ function renderExamples() {
   $("#examples").innerHTML = all.map(x => `<button class="chip" type="button" data-ex="${esc(x.t)}"${x.r ? ` title="${esc(tx("recent"))}"` : ""}>${x.r ? clock : ""}${esc(x.t)}</button>`).join("");
 }
 document.addEventListener("click", ev => {
+  /* full screen pictures */
+  if (S.lbx && ev.target.closest("#lbx")) {
+    const b = ev.target.closest("[data-lbxzoom],[data-lbxclose],[data-lbxgo]");
+    if (!b) { if (ev.target.classList.contains("lbx-body")) closeLbx(); return; }
+    if (b.dataset.lbxclose) { closeLbx(); return; }
+    if (b.dataset.lbxgo) { const st = PICS.get(S.lbx.id); const n = st && st.figs ? st.figs.length : 1; S.lbx.i = (S.lbx.i + Number(b.dataset.lbxgo) + n) % n; S.lbx.zoom = false; drawLbx(); return; }
+    S.lbx.zoom = !S.lbx.zoom; drawLbx(); return;
+  }
+  /* "2 weights on the TDS" (also inside a list item, which is itself a button) */
+  const wv = ev.target.closest("[data-wview]");
+  if (wv) { ev.preventDefault(); ev.stopPropagation(); showWeights(wv.dataset.wview, wv); return; }
   const t = ev.target.closest("button, a"); if (!t) return;
   const d = t.dataset;
   if (NATIVE && d.copilotSignin) { ev.preventDefault(); signInCopilot(t.closest("[data-cpout]") || t.closest("#claudeOut") || t.closest(".card") || $("#claudeOut")); return; }
@@ -3251,6 +3636,10 @@ document.addEventListener("click", ev => {
   if (NATIVE && d.applock) { if (!t.dataset.armed) { t.dataset.armed = "1"; t.textContent = tx("appLockConfirm"); return; } Native.post({ type: "forget", reload: true }); return; }
   if (t.id === "jumpQ") { window.scrollTo({ top: 0, behavior: "smooth" }); $("#q").focus({ preventScroll: true }); return; }
   if (d.rng) { S.rOpen = S.rOpen === d.rng ? null : d.rng; renderRangePanel(); renderFilters(); return; }
+  if (d.focus) { S.focusOpen = !S.focusOpen; renderFilters(); return; }
+  if (d.view !== undefined) { setView(d.view); return; }
+  if (d.pic) { S.lbx = { id: d.pic, i: Number(d.i) || 0, zoom: false }; drawLbx(); return; }
+  if (d.picsretry) { PICS.delete(d.picsretry); loadPics(d.picsretry); return; }
   if (d.rclear) { setRange(d.rclear, -Infinity, Infinity); syncRangePanel(d.rclear, true); listLimit = 60; render(); return; }
   if (d.rdone) { S.rOpen = null; renderRangePanel(); renderFilters(); return; }
   if (d.calcpage) { go("c-" + d.calcpage); return; }
@@ -3311,7 +3700,10 @@ function resetClaude() {
 }
 $("#q").addEventListener("input", ev => { clearTimeout(typeT); const v = ev.target.value; $("#clearQ").hidden = !v; typeT = setTimeout(() => { if (v.trim() !== S.q.trim()) resetClaude(); S.q = v; listLimit = 60; render(); }, 140); });
 window.addEventListener("hashchange", route);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#sheet").hidden) goBack(); if (ev.key === "/" && document.activeElement.tagName !== "INPUT") { ev.preventDefault(); $("#q").focus(); } });
+document.addEventListener("keydown", ev => {
+  if (S.lbx) { if (ev.key === "Escape") closeLbx(); else if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { const st = PICS.get(S.lbx.id); const n = st && st.figs ? st.figs.length : 1; S.lbx.i = (S.lbx.i + (ev.key === "ArrowRight" ? 1 : -1) + n) % n; S.lbx.zoom = false; drawLbx(); } return; }
+  if (ev.key === "Enter" && ev.target && ev.target.dataset && ev.target.dataset.wview) { ev.preventDefault(); showWeights(ev.target.dataset.wview, ev.target); return; }
+  if (ev.key === "Escape" && !$("#sheet").hidden) goBack(); if (ev.key === "/" && document.activeElement.tagName !== "INPUT") { ev.preventDefault(); $("#q").focus(); } });
 
 /* ---------------- capabilities ---------------- */
 /* whether Claude can answer inside the page settles a moment after the page opens */
@@ -3365,7 +3757,7 @@ async function appBoot() {
 function appOpenBundle(b) {
   if (!b || typeof b !== "object") return null;
   const open = env => { try { return env ? TDSCrypto.unseal(S.app.sk, env) : null; } catch (e) { return null; } };
-  const out = { published: "", records: {}, sync: null, files: 0, sheetFiles: 0, certs: null, config: null };
+  const out = { published: "", records: {}, sync: null, files: 0, sheetFiles: 0, certs: null, config: null, pics: null };
   for (const f of Array.isArray(b.files) ? b.files : []) {
     const d = open(f && f.env);
     if (!d) continue;
@@ -3375,6 +3767,8 @@ function appOpenBundle(b) {
     /* the plant certificates and the app's settings (who gets problem reports) travel in the same sealed files; the latest wins */
     if (d.certs && typeof d.certs === "object") out.certs = d.certs;
     if (d.config && typeof d.config === "object") out.config = d.config;
+    /* the photos and drawings cut from the TDS PDFs: which data sheets have them, and their file */
+    if (d.pics && typeof d.pics === "object" && d.pics.files) out.pics = d.pics;
     if ((d.published || "") > out.published) out.published = d.published;
   }
   const s = open(b.sync);
@@ -3393,6 +3787,7 @@ function appApplyOverlay(bundle, announce) {
   S.syncMeta = ov.sync;
   if (ov.certs) S.certs = ov.certs;
   if (ov.config) S.cfg = ov.config;
+  if (ov.pics) S.pics = ov.pics;
   if (S.loaded) { mergeRecords(); render(); refreshUpdatesView(); refreshSheet(false); if (announce && newSheets) toast(tx("dataUpdated")); }
   return true;
 }
@@ -3452,6 +3847,7 @@ async function boot() {
   S.filter = Object.assign({ plant: "", process: "", category: "", rng: {} }, store.get("filter", {}));
   if (!S.filter.rng || typeof S.filter.rng !== "object" || Array.isArray(S.filter.rng)) S.filter.rng = {};
   for (const k of Object.keys(S.filter.rng)) { const x = S.filter.rng[k]; if (!RANGES.includes(k) || !Array.isArray(x) || x.length !== 2 || !x.every(n => typeof n === "number" && isFinite(n))) delete S.filter.rng[k]; }
+  const sv = store.get("view", ""); S.view = VIEWS.includes(sv) ? sv : "";
   render();
   startCaps();
   if (NATIVE) {

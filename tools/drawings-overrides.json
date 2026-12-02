@@ -1,0 +1,5 @@
+{
+  "_": "Hand corrections for make-drawings.py, per record id: kind {picture index: photo|drawing}, drop [picture indexes]. Checked against the PDFs on 2 Dec 2026.",
+  "01JR6G4FQ2RKC2EZTYKRALOXMV2KP4VDQ6": {"code": "TO350", "why": "the PRODUCT PHOTO box holds a line drawing", "kind": {"0": "drawing"}},
+  "01JR6G4FRFKDFRRXHNRBCKJRDWLYOQW2D5": {"code": "Art 700.1", "why": "the PRODUCT PHOTO box holds a line drawing", "kind": {"0": "drawing"}}
+}

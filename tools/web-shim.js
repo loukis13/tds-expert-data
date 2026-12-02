@@ -4,7 +4,9 @@
    - data updates: manifest.json and changes/ of this repository, sealed and opened by the page with the key; they are
      kept in this browser, so the app opens with the latest data also without a connection;
    - Copilot and Claude open in a window next to the app with the question and the data copied: browsers don't let one
-     site type into another, so the person pastes them there (Ctrl+V, then Enter);
+     site type into another, so the person pastes them there (Ctrl+V, then Enter). Claude gets the question typed in
+     from the link (claude.ai/new?q=) and only the data is pasted. A panel at the bottom left says what to do and can
+     copy again;
    - PDF: the browser's print window, where it can be saved as PDF;
    - the browser can install it as an app (its own window and icon); the page works offline after the first visit.
    Built into docs/app/index.html by tools/build-preview.py. */
@@ -69,17 +71,27 @@
     }
   }
 
-  function copy(t) {
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(fallback); return; } } catch (e) { }
-    fallback();
-    function fallback() {
-      try {
-        var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-      } catch (e) { }
-    }
+  /* Copying has to happen while this window still has the focus: once the Copilot or Claude window opens, the browser
+     refuses to write to the clipboard (that was why nothing was pasted before 2 Dec 2026). So the text is copied at
+     once and synchronously, and only then the other window opens. */
+  function copyNow(t) {
+    var ok = false, ta = null, had = document.activeElement;
+    try {
+      ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (ta) ta.remove();
+    try { if (had && had.focus && had !== document.body) had.focus({ preventScroll: true }); } catch (e) { }
+    return ok;
   }
+  function copyText(t) {
+    if (copyNow(t)) return Promise.resolve(true);
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) { }
+    return Promise.resolve(false);
+  }
+  function copy(t) { copyText(t); }
   /* Copilot and Claude: a window on the right part of the screen, next to the app, reused for the next question */
   function side(url, name) {
     var sw = screen.availWidth || 1440, sh = screen.availHeight || 900;
@@ -87,13 +99,89 @@
     var left = (screen.availLeft || 0) + sw - w, top = screen.availTop || 0;
     var win = null;
     try { win = window.open(url, name, "popup=yes,width=" + w + ",height=" + sh + ",left=" + left + ",top=" + top); } catch (e) { win = null; }
-    if (win) { try { win.focus(); } catch (e) { } return; }
-    window.open(url, "_blank");
+    if (win) { try { win.focus(); } catch (e) { } return true; }
+    try { win = window.open(url, "_blank"); } catch (e) { win = null; }
+    return !!win;
   }
+  /* what was handed over last, per service, so "Open Copilot" / "Copy again" give it again */
+  var last = {};
+  var T = {
+    en: {
+      copilot: "Copilot", claude: "Claude",
+      copied: function (s, n) { return "Copied for " + s + " (" + n + " characters)."; },
+      copiedQ: function (s, n) { return "Claude has your question, and the data sheet data is copied (" + n + " characters)."; },
+      blocked: function (s) { return "The browser did not let the app copy. Click Copy, then go to the " + s + " window."; },
+      steps: function (s) { return "In the " + s + " window: click the message box, press Ctrl+V, then Enter."; },
+      stepsQ: "In the Claude window: click at the end of your question, press Ctrl+V (Claude attaches the data as pasted text), then Enter.",
+      signin: function (s) { return "The first time, sign in to " + s + " in that window."; },
+      again: "Copy again", copyBtn: "Copy", open: function (s) { return "Open " + s; }, shorter: "Copy a shorter version",
+      shorterTip: "If Copilot cuts the text off, paste this shorter version (the best matches and part of the catalogue).",
+      close: "Close", done: "Copied"
+    },
+    el: {
+      copilot: "Copilot", claude: "Claude",
+      copied: function (s, n) { return "Αντιγράφηκε για το " + s + " (" + n + " χαρακτήρες)."; },
+      copiedQ: function (s, n) { return "Το Claude έχει ήδη την ερώτησή σας και τα στοιχεία των δελτίων αντιγράφηκαν (" + n + " χαρακτήρες)."; },
+      blocked: function (s) { return "Ο browser δεν επέτρεψε την αντιγραφή. Πατήστε Αντιγραφή και μετά πηγαίνετε στο παράθυρο του " + s + "."; },
+      steps: function (s) { return "Στο παράθυρο του " + s + ": κάντε κλικ στο πλαίσιο μηνύματος, πατήστε Ctrl+V και μετά Enter."; },
+      stepsQ: "Στο παράθυρο του Claude: κάντε κλικ στο τέλος της ερώτησης, πατήστε Ctrl+V (το Claude επισυνάπτει τα στοιχεία ως κείμενο) και μετά Enter.",
+      signin: function (s) { return "Την πρώτη φορά, συνδεθείτε στο " + s + " σε εκείνο το παράθυρο."; },
+      again: "Αντιγραφή ξανά", copyBtn: "Αντιγραφή", open: function (s) { return "Άνοιγμα " + s; }, shorter: "Αντιγραφή συντομότερης εκδοχής",
+      shorterTip: "Αν το Copilot κόβει το κείμενο, επικολλήστε αυτή τη συντομότερη εκδοχή (οι καλύτερες αντιστοιχίες και μέρος του καταλόγου).",
+      close: "Κλείσιμο", done: "Αντιγράφηκε"
+    }
+  };
+  function tr() { return T[lang()] || T.en; }
+  function num(n) { try { return n.toLocaleString(lang() === "el" ? "el-GR" : "en-GB"); } catch (e) { return String(n); } }
+  function el(tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
+  var BTN = "border:1px solid var(--line,#d8d8d8);background:var(--card,#fff);color:var(--ink,#222);border-radius:999px;padding:7px 13px;font:600 13px/1.2 Commissioner,system-ui,sans-serif;cursor:pointer";
+  var BTN1 = "border:0;background:var(--accent,#b72d2d);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px/1.2 Commissioner,system-ui,sans-serif;cursor:pointer";
+  /* a panel in the app window (left side, so the Copilot / Claude window on the right does not cover it) */
+  function banner(name, ok) {
+    var x = last[name]; if (!x) return;
+    var t = tr(), s = t[name === "tds-claude" ? "claude" : "copilot"];
+    var old = document.getElementById("tdsAiBar"); if (old) old.remove();
+    var b = el("div", "position:fixed;left:16px;bottom:16px;z-index:80;max-width:min(440px,calc(100vw - 32px));background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#d8d8d8);border-left:5px solid " + (ok ? "#2e7d32" : "var(--accent,#b72d2d)") + ";border-radius:14px;padding:14px 16px 12px;box-shadow:0 18px 44px -14px rgba(0,0,0,.45);font:14px/1.45 Commissioner,system-ui,sans-serif");
+    b.id = "tdsAiBar"; b.setAttribute("role", "status");
+    var x1 = el("button", "position:absolute;top:6px;right:8px;border:0;background:none;color:inherit;font:20px/1 system-ui;cursor:pointer;padding:4px 6px", "×");
+    x1.type = "button"; x1.setAttribute("aria-label", t.close); x1.onclick = function () { b.remove(); };
+    var h = el("div", "font-weight:700;margin:0 22px 4px 0", ok ? (x.q ? t.copiedQ(s, num(x.copy.length)) : t.copied(s, num(x.copy.length))) : t.blocked(s));
+    var st = el("div", "font-weight:600;color:var(--accent,#b72d2d);margin:6px 0 2px", x.q ? t.stepsQ : t.steps(s));
+    var si = el("div", "font-size:12.5px;opacity:.75;margin-bottom:10px", t.signin(s));
+    var acts = el("div", "display:flex;flex-wrap:wrap;gap:8px");
+    var c = el("button", ok ? BTN : BTN1, ok ? t.again : t.copyBtn); c.type = "button";
+    c.onclick = function () { copyText(x.copy).then(function (y) { if (y) { c.textContent = t.done + " ✓"; setTimeout(function () { c.textContent = t.again; }, 2500); } }); };
+    var o = el("button", ok ? BTN1 : BTN, t.open(s)); o.type = "button";
+    o.onclick = function () { copyNow(x.copy); side(x.url, name); };
+    acts.appendChild(c); acts.appendChild(o);
+    if (x.short) {
+      var sh = el("button", BTN, t.shorter); sh.type = "button"; sh.title = t.shorterTip;
+      sh.onclick = function () { copyText(x.short).then(function (y) { if (y) { sh.textContent = t.done + " ✓"; setTimeout(function () { sh.textContent = t.shorter; }, 2500); } }); };
+      acts.appendChild(sh);
+    }
+    b.appendChild(x1); b.appendChild(h); b.appendChild(st); b.appendChild(si); b.appendChild(acts);
+    document.body.appendChild(b);
+  }
+  /* Claude: claude.ai fills a new chat from ?q=, so the question is typed for the person and only the data is pasted.
+     Copilot cannot be filled from a link (Microsoft turned that off), so everything is pasted there. */
+  var Q_MAX = 1800;
   function openAi(url, name, m) {
     var text = String(m.text || "");
-    if (text) copy(m.data ? text + "\n\n" + m.data : text);
-    side(url, name);
+    if (text) {
+      var x = { url: url, copy: m.data ? text + "\n\n" + m.data : text, short: m.short ? String(m.short) : "", q: "" };
+      if (name === "tds-claude" && m.data) {
+        var q = String(m.question || text.split("\n\n")[0] || "").trim();
+        var link = url + "?q=" + encodeURIComponent(q + "\n\n" + (lang() === "el" ? "(Τα στοιχεία των δελτίων TDS και οι οδηγίες για την απάντηση είναι στο κείμενο που επικόλλησα.)" : "(The TDS data and how to answer are in the pasted text.)"));
+        if (q && link.length <= Q_MAX * 3) { x.url = link; x.q = q; }
+      }
+      last[name] = x;
+    }
+    var cur = last[name];
+    if (!cur) { side(url, name); return; }
+    var ok = copyNow(cur.copy);
+    if (ok) { side(cur.url, name); banner(name, true); return; }
+    /* the synchronous copy was refused: try the clipboard API before the other window takes the focus */
+    copyText(cur.copy).then(function (y) { side(cur.url, name); banner(name, y); });
   }
   function print(m) {
     var w = window.open("", "_blank");

@@ -19,7 +19,10 @@ TestFlight invitation on that page until the App Store version is out (then set 
 TDS Expert on a computer: **https://tds-expert-app.com/app/** (`docs/app/`). The app's own screens
 full screen, with the same locked data and password box. `tools/web-shim.js` stands in for the app's native side: the
 password is asked once per computer, the data updates of this repository are downloaded and kept in the browser, and
-Copilot and Claude open in a window next to the app with the question copied (Ctrl+V, Enter). The browser can install
+Copilot and Claude open in a window next to the app with the question copied (Ctrl+V, Enter). The copy is made before
+that window opens (a browser refuses it once the focus has moved, which is why nothing was pasted before 2 Dec 2026);
+Claude gets the question typed in through its link (`claude.ai/new?q=`) and only the data is pasted; a panel at the
+bottom left says what to do and can copy again. The browser can install
 it as an app (`manifest.webmanifest`, `sw.js`), which then also opens without a connection.
 
 Phone preview on a computer: **https://tds-expert-app.com/preview/** (`docs/preview/`): the same screens
@@ -34,6 +37,16 @@ Plant certificates and app settings (who gets problem reports): `python tools/pu
 `manifest.json`; phones and computers pick it up with their next data check. Run it again when a certificate is renewed
 or the report address changes, then push. `tools/tdsseal.py` is the same lock in plain Python
 (`python tools/tdsseal.py --selftest` checks it against the published test vectors).
+
+Photos and drawings for the app's **Focus on > Photos & drawings** view: `img/` holds one locked file per data sheet
+with the product photo(s) and drawing(s) cut from its English TDS PDF exactly as printed (rendered at 216 dpi, cropped to
+the box they sit in; nothing redrawn). File names are fingerprints, not record ids. The list of files travels locked in
+a `changes/` file (`pics`), so devices download a data sheet's pictures only when it is shown in that view, and keep
+them. To make them again (for example after many TDS changed): download the English PDFs (named `<SharePoint item
+id>.pdf`), then `python tools/make-drawings.py <pdf folder> ../tds-expert-app/source/data/records.json <out folder>`
+(needs `pip install pymupdf pillow`), check the pictures, and `python tools/publish-drawings.py <out folder>`;
+unchanged pictures keep their fingerprint (`tools/pics-published.json`). The daily sync does not cut pictures: when a
+TDS gets a new version, the app shows its pictures with a note that they come from the older version.
 
 Corrected data sheets outside the daily sync (for example the 1 Dec 2026 fixes from the TDS handover brief, kept in
 `tds-expert-app/source/data/fixes-2026-12-01.json`): `python tools/publish-records.py <file>` seals them into a new
