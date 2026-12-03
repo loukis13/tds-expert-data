@@ -462,6 +462,21 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
   .st-pre{display:none}
   .masthead .jump{width:32px}
 }
+/* phones: a slimmer title strip and question board, so more of the list shows */
+@media (max-width:560px){
+  .masthead-in{min-height:46px;padding-top:5px;padding-bottom:5px}
+  .brand h1{font-size:18.5px}
+  .lang{padding:2px}
+  .lang .thumb{top:2px;bottom:2px;left:2px;width:calc(50% - 2px)}
+  .lang button{padding:4px 9px;font-size:12px}
+  .status{padding:4px 10px;font-size:12px}
+  .masthead .jump{height:30px}
+  .band-in{padding:2px 16px 7px;gap:8px}
+  .band::after{height:6px;background-size:100% 6px,100% 3px}
+  .field input{padding:9px 2px;font-size:16px}
+  .field .ask-btns .btn{padding:8px 8px}
+  .chip{padding:5px 11px;font-size:12.5px}
+}
 /* range filters: weight, height, diameter and capacity, each a from - to range with two handles */
 .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .rbox{display:flex;flex-direction:column;gap:4px;min-width:0;border:0;background:transparent;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
@@ -495,48 +510,42 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
 .rnums .cin input{font-size:16px;padding:8px 2px 8px 10px}
 .rfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;flex-wrap:wrap}
 .rfoot .note{flex:1;min-width:200px}
+/* the four range boxes fill their column (iOS draws a button only as wide as its text unless told otherwise) */
+.rbox{width:100%;-webkit-appearance:none;appearance:none}
+.rbox .rv{width:100%}
 /* phones: the four boxes side by side in one row, as on a computer */
 @media (max-width:560px){
-  .rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .rbox{gap:3px}
-  .rbox .fl{font-size:9.5px;letter-spacing:.01em;padding-left:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rbox .rv{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:7px 3px;font-size:12px;line-height:1.15;border-radius:12px;text-align:center}
-  .rbox .rv svg{width:16px;height:16px}
+  .rbox .fl{font-size:9.5px;letter-spacing:.01em;padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbox .rv{justify-content:center;gap:5px;min-height:42px;padding:6px 5px;font-size:12.5px;line-height:1.15;border-radius:12px;text-align:center}
+  .rbox .rv svg{width:15px;height:15px}
   .rbox .rv span{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+  .rbox.on .rv svg{display:none}
 }
-/* "Focus on": one part of every data sheet (product information, palletising, decoration, photos and drawings) */
-.focus{display:flex;flex-direction:column;gap:4px}
-.focus .fl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-left:4px}
+/* "Focus on:": one dropdown for one part of every data sheet (product information, palletising, decoration, photos and drawings) */
+.focus{display:flex;align-items:center;gap:10px;min-width:0}
+.focus .fl{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-left:4px;cursor:pointer}
 .focus.on .fl{color:var(--accent)}
-.frow{display:flex;gap:6px}
-.fbtn{flex:1;display:flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;font-weight:650;text-align:left;cursor:pointer;box-shadow:var(--raise);transition:border-color .15s,background-color .15s}
-.fbtn:hover{border-color:var(--accent)}
-.fbtn .fi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
-.fbtn .fv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
-.fbtn .fv small{font-size:12px;font-weight:400;color:var(--muted)}
-.fbtn .chev{flex:none;color:var(--muted);transition:transform .2s}
-.fbtn[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--raise)}
-.fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.focus.on .fbtn{background:var(--accent-soft);border-color:var(--accent)}
-.focus.on .fbtn .fi{background:var(--accent);color:var(--accent-ink)}
-.fclr{flex:none;width:48px;border:1.5px solid var(--accent);background:var(--sheet);color:var(--accent);border-radius:14px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--raise)}
+.fbox{position:relative;flex:1;min-width:0;display:flex}
+.fbox select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:8px 36px 8px 46px;font-size:14.5px;font-weight:650;line-height:1.3;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;box-shadow:var(--raise);transition:border-color .15s,background-color .15s}
+.fbox select:hover{border-color:var(--accent)}
+.fbox .fi{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);pointer-events:none;transition:background-color .15s,color .15s}
+.fbox .fi svg{width:16px;height:16px}
+.fbox::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.focus.on .fbox select{background:var(--accent-soft);border-color:var(--accent)}
+.focus.on .fbox .fi{background:var(--accent);color:var(--accent-ink)}
+.focus.on .fbox::after{border-color:var(--accent)}
+.fclr{flex:none;width:36px;height:36px;border:1.5px solid var(--accent);background:var(--sheet);color:var(--accent);border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-appearance:none;appearance:none}
 .fclr:hover{background:var(--accent-soft)}
-.fopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
-.fopt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:14px;padding:12px;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s}
-.fopt:hover{border-color:var(--accent)}
-.fopt:active{transform:scale(.98)}
-.fopt .fi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.fopt b{font-size:14.5px;font-weight:700;line-height:1.2}
-.fopt small{font-size:12px;color:var(--muted);line-height:1.3}
-.fopt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.fopt[aria-pressed="true"] .fi{background:var(--accent);color:var(--accent-ink)}
-.fall{grid-column:1/-1;justify-self:start}
 @media (max-width:560px){
-  .fopts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .fopt{padding:10px}
+  .focus{gap:8px}
   .focus .fl{font-size:10.5px;padding-left:2px}
-  .fbtn{padding:8px 10px;font-size:13.5px;border-radius:12px}
-  .fclr{width:44px;border-radius:12px}
+  .fbox select{font-size:13.5px;padding:7px 30px 7px 41px}
+  .fbox .fi{width:28px;height:28px;left:4px}
+  .fbox .fi svg{width:15px;height:15px}
+  .fbox::after{right:14px;width:6px;height:6px}
+  .fclr{width:34px;height:34px}
 }
 /* a data sheet in a focus view: its usual heading, then only that part */
 .vcard{gap:10px;padding:0 0 16px;scroll-margin-top:90px}
@@ -920,7 +929,7 @@ const I18N = {
     rMin: "Minimum", rMax: "Maximum", rFromL: "From", rToL: "to", rClear: "Clear", rDone: "Done",
     rNote: "Data sheets that don't state this value are hidden while the range is set.", rNoteW: "A product printed in several weights shows if one of them is in the range.",
     moreW: n => n + " weights on the TDS", moreWTip: "See both weights as printed on the TDS",
-    fFocus: "Focus on", fAll: "All information", fAllSub: "Or pick one part of the data sheets", fShowAll: "Show all information again",
+    fFocus: "Focus on", fAll: "Basic information", fAllSub: "Or pick one part of the data sheets", fShowAll: "Show all information again",
     v_info: "Product information", v_pallet: "Palletising", v_deco: "Decoration", v_pics: "Photos & drawings",
     v_infoS: "Capacity, weights and sizes", v_palletS: "Pallet, boxes and quantities", v_decoS: "Printing, labels, print area", v_picsS: "As in the TDS PDF, unchanged",
     vNoInfo: "This TDS has no product information table.", vNoPallet: "This TDS gives no palletising.", vNoDeco: "This TDS gives no decoration.",
@@ -1071,7 +1080,7 @@ const I18N = {
     rMin: "Ελάχιστο", rMax: "Μέγιστο", rFromL: "Από", rToL: "έως", rClear: "Καθαρισμός", rDone: "Τέλος",
     rNote: "Όσο ισχύει το εύρος, τα δελτία που δεν αναφέρουν αυτή την τιμή δεν εμφανίζονται.", rNoteW: "Ένα προϊόν με πολλά βάρη εμφανίζεται αν ένα από αυτά είναι μέσα στο εύρος.",
     moreW: n => n + " βάρη στο TDS", moreWTip: "Δείτε και τα δύο βάρη όπως είναι τυπωμένα στο TDS",
-    fFocus: "Εστίαση σε", fAll: "Όλες οι πληροφορίες", fAllSub: "Ή διαλέξτε ένα μέρος των δελτίων", fShowAll: "Ξανά όλες οι πληροφορίες",
+    fFocus: "Εστίαση σε", fAll: "Βασικές πληροφορίες", fAllSub: "Ή διαλέξτε ένα μέρος των δελτίων", fShowAll: "Ξανά όλες οι πληροφορίες",
     v_info: "Στοιχεία προϊόντος", v_pallet: "Παλετοποίηση", v_deco: "Διακόσμηση", v_pics: "Φωτογραφίες & σχέδια",
     v_infoS: "Χωρητικότητα, βάρη, διαστάσεις", v_palletS: "Παλέτα, κιβώτια, ποσότητες", v_decoS: "Εκτύπωση, ετικέτες, επιφάνεια", v_picsS: "Όπως στο PDF του TDS, αυτούσια",
     vNoInfo: "Αυτό το TDS δεν έχει πίνακα στοιχείων προϊόντος.", vNoPallet: "Αυτό το TDS δεν δίνει παλετοποίηση.", vNoDeco: "Αυτό το TDS δεν δίνει διακόσμηση.",
@@ -2506,10 +2515,10 @@ const V_ICON = {
 };
 const CHEV_D = `<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 function focusHTML() {
-  const v = S.view, open = !!S.focusOpen;
-  const opts = open ? `<div class="fopts" id="fopts" role="group" aria-label="${esc(tx("fFocus"))}">${VIEWS.map(k => `<button type="button" class="fopt" data-view="${k}" aria-pressed="${v === k}"><span class="fi">${V_ICON[k]}</span><b>${esc(tx("v_" + k))}</b><small>${esc(tx("v_" + k + "S"))}</small></button>`).join("")}${v ? `<button type="button" class="btn small ghost fall" data-view="">${esc(tx("fShowAll"))}</button>` : ""}</div>` : "";
-  return `<div class="focus${v ? " on" : ""}"><span class="fl">${esc(tx("fFocus"))}</span>
-    <div class="frow"><button type="button" class="fbtn" data-focus="1" aria-expanded="${open}" aria-controls="fopts"><span class="fi">${V_ICON[v || "all"]}</span><span class="fv">${esc(v ? tx("v_" + v) : tx("fAll"))}<small>${esc(v ? tx("v_" + v + "S") : tx("fAllSub"))}</small></span>${CHEV_D}</button>${v ? `<button type="button" class="fclr" data-view="" aria-label="${esc(tx("fShowAll"))}" title="${esc(tx("fShowAll"))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}</div>${opts}</div>`;
+  const v = S.view;
+  const opts = [["", tx("fAll")]].concat(VIEWS.map(k => [k, tx("v_" + k)]));
+  return `<div class="focus${v ? " on" : ""}"><label class="fl" for="fView">${esc(tx("fFocus"))}:</label>
+    <div class="fbox"><span class="fi" aria-hidden="true">${V_ICON[v || "all"]}</span><select id="fView">${opts.map(([k, l]) => `<option value="${k}"${k === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>${v ? `<button type="button" class="fclr" data-view="" aria-label="${esc(tx("fShowAll"))}" title="${esc(tx("fShowAll"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}</div>`;
 }
 function setView(v) {
   S.view = VIEWS.includes(v) ? v : "";
@@ -3500,7 +3509,6 @@ document.addEventListener("click", ev => {
   if (NATIVE && d.applock) { if (!t.dataset.armed) { t.dataset.armed = "1"; t.textContent = tx("appLockConfirm"); return; } Native.post({ type: "forget", reload: true }); return; }
   if (t.id === "jumpQ") { window.scrollTo({ top: 0, behavior: "smooth" }); $("#q").focus({ preventScroll: true }); return; }
   if (d.rng) { S.rOpen = S.rOpen === d.rng ? null : d.rng; renderRangePanel(); renderFilters(); return; }
-  if (d.focus) { S.focusOpen = !S.focusOpen; renderFilters(); return; }
   if (d.view !== undefined) { setView(d.view); return; }
   if (d.pic) { S.lbx = { id: d.pic, i: Number(d.i) || 0, zoom: false }; drawLbx(); return; }
   if (d.picsretry) { PICS.delete(d.picsretry); loadPics(d.picsretry); return; }
@@ -3547,6 +3555,7 @@ document.addEventListener("submit", ev => {
 document.addEventListener("change", ev => {
   const t = ev.target;
   if (t.dataset && t.dataset.rn) { clearTimeout(rnT); onRangeType(t); return; }
+  if (t.id === "fView") { setView(t.value); return; }
   if (t.id === "fPlant") S.filter.plant = t.value; else if (t.id === "fProc") S.filter.process = t.value; else if (t.id === "fCat") S.filter.category = t.value; else return;
   fixCategory();
   store.set("filter", S.filter); listLimit = 60; render();
