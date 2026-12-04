@@ -776,6 +776,19 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
 .lock-err{min-height:1.5em;font-weight:600;color:#ffe4e4}
 .lock-help{font-size:13.5px!important;color:rgba(255,255,255,.7)!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#filterTools{position:relative;display:flex;align-items:center;margin-bottom:6px}
+#filterToggle{border:1px solid currentColor;background:var(--paper,#fff);color:#ab282d;border-radius:12px;width:44px;height:42px;display:grid;place-items:center;cursor:pointer}
+#main.filters-open #filterTools{height:0;margin:0}
+#main.filters-open #filterToggle{position:absolute;bottom:calc(100% + 4px);right:0;color:white;background:#9c262b;opacity:.82;z-index:3;height:32px}
+body:has(#main.filters-open) .examples{margin-right:52px}
+#main:not(.filters-open) #filters>:is(#fdd,#rgrid,#rpanel){display:none}
+.catalogChooser,.sortChooser{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.catalogChooser select,.sortChooser select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.catalogChooser:focus-within,.sortChooser:focus-within{outline:2px solid currentColor}
+.catalogChooser{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;border-radius:32px;background:#ae282c;color:white;padding:11px 17px;font-weight:700;box-shadow:0 2px 8px #0003}
+.sortChooser{min-width:36px;min-height:36px;color:#a52a30;font-size:20px}
+#results:has(.catalogChooser){padding-bottom:68px}
+body:has(#sheet:not([hidden])) .catalogChooser{display:none}
 </style>
 </head>
 <body>
@@ -826,6 +839,7 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
 </section>
 
 <main class="wrap" id="main">
+  <div id="filterTools"><button id="filterToggle" type="button" aria-expanded="false" aria-controls="fdd rgrid rpanel"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h12m5 0h3M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="10.5" cy="19" r="2.5"/></svg></button></div>
   <div class="filters" id="filters"></div>
   <div id="elNote" role="status"></div>
   <section id="answer" aria-live="polite"></section>
@@ -2426,6 +2440,52 @@ function itemHTML(r) {
   </button>`;
 }
 let listLimit = 60;
+const sectionSort = new Map();
+let promotedSection = "";
+const sectionKey = r => JSON.stringify([r.company,r.plant,r.process]);
+const sectionLabel = r => [r.company,pName(r.plant),procName(r.process)].filter(Boolean).join(" ");
+function catalogueOrder(list) {
+  const groups = new Map();
+  for (const r of list) {
+    const key = sectionKey(r);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  }
+  const base = JSON.stringify(["Thrace Pack","Xanthi","Injection"]);
+  const priority = key => key === promotedSection ? 0 : key === base ? 1 : 2;
+  const keys = [...groups.keys()].sort((a,b) => priority(a)-priority(b));
+  const rows = keys.flatMap(key => {
+    const group = groups.get(key), sort = sectionSort.get(key);
+    if (!sort) return group;
+    const value = r => rangeVals(r,sort[0]).filter(Number.isFinite)[0];
+    return group.sort((a,b) => {
+      const x=value(a), y=value(b);
+      if (x==null || y==null) return Number(x==null)-Number(y==null);
+      return (x-y)*(sort.endsWith("-") ? -1 : 1);
+    });
+  });
+  return {rows, firsts:keys.map(key=>groups.get(key)[0])};
+}
+function productSortMenu(r) {
+  const key=sectionKey(r), current=sectionSort.get(key)||"";
+  const label=S.lang==="el"?"Ταξινόμηση":"Sort";
+  const option=(v,l)=>`<option value="${v}"${v===current?" selected":""}>${esc(l)}</option>`;
+  return `<label class="sortChooser">⋯<select data-section-sort="${esc(key)}" aria-label="${esc(label+" · "+sectionLabel(r))}">${option("",S.lang==="el"?"Αρχική σειρά":"Original order")}${RANGES.map(k=>option(k+"+",tx("r_"+k)+" ↑")+option(k+"-",tx("r_"+k)+" ↓")).join("")}</select></label>`;
+}
+$("#filterToggle").onclick = e => {
+  const open=$("#main").classList.toggle("filters-open");
+  e.currentTarget.setAttribute("aria-expanded",String(open));
+};
+$("#results").addEventListener("change", e=>{
+  if(e.target.id==="jumpSection"){
+    promotedSection=e.target.value;
+    render();
+    $("#results").scrollIntoView({block:"start"});
+  } else if(e.target.hasAttribute("data-section-sort")){
+    sectionSort.set(e.target.dataset.sectionSort,e.target.value);
+    render();
+  }
+});
 function renderResults(list, heading) {
   const el = $("#results");
   if (!S.loaded) {
@@ -2433,7 +2493,8 @@ function renderResults(list, heading) {
     el.innerHTML = S.loadError ? `<div class="empty"><b>${esc(tx("loadErr"))}</b><p class="note">${esc(S.loadError)}. ${esc(tx("loadErrHelp"))}</p></div>` : `<div class="list" aria-busy="true"><p class="note"><span class="spin"></span> ${esc(tx("loadingList"))}</p>${sk.repeat(4)}</div>`;
     return;
   }
-  const shown = list.slice(0, listLimit);
+  const catalogue = !S.q && !heading ? catalogueOrder(list) : null;
+  const shown = (catalogue ? catalogue.rows : list).slice(0, listLimit);
   const card = S.view ? (r => viewCardHTML(r)) : itemHTML;
   let html = S.view === "pics" && shown.length ? `<p class="note vnote">${esc(tp("picsNote"))}</p>` : "";
   if (heading) html += `<div class="group-h"><i class="sw" aria-hidden="true"></i>${esc(heading)}</div>`;
@@ -2441,10 +2502,12 @@ function renderResults(list, heading) {
     let last = "";
     for (const r of shown) {
       const g = plantFull(r) + " · " + procName(r.process);
-      if (g !== last) { html += `<div class="group-h" style="--co:${CO_VAR[r.company]}"><i class="sw" aria-hidden="true"></i>${esc(r.company)}<span>${esc([pName(r.plant), procName(r.process)].filter(Boolean).join(", "))}</span></div>`; last = g; }
+      if (g !== last) { html += `<div class="group-h" style="--co:${CO_VAR[r.company]}"><i class="sw" aria-hidden="true"></i>${esc(r.company)}<span>${esc([pName(r.plant), procName(r.process)].filter(Boolean).join(", "))}</span>${productSortMenu(r)}</div>`; last = g; }
       html += card(r);
     }
-    html = `<div class="list">${html}</div>`;
+    const caption=S.lang==="el"?"Ενότητες":"Sections";
+    const options=catalogue.firsts.map(r=>`<option value="${esc(sectionKey(r))}">${esc(sectionLabel(r))}</option>`).join("");
+    html = `<div class="list">${html}</div>` + (options ? `<label class="catalogChooser">${caption} ▾<select id="jumpSection" aria-label="${caption}">${options}</select></label>` : "");
   } else {
     html += `<div class="list">${shown.map(card).join("")}</div>`;
   }
@@ -2607,6 +2670,7 @@ function fixCategory() {
   if (!facetCount("category", S.filter.category)) { S.filter.category = ""; store.set("filter", S.filter); }
 }
 function renderFilters() {
+  $("#filterToggle").setAttribute("aria-label", S.lang === "el" ? "Φίλτρα" : "Filters");
   if (!$("#fdd")) $("#filters").innerHTML = `<div id="fdd"></div><div class="rgrid" id="rgrid" role="group"></div><div class="rpanel" id="rpanel"></div><div id="focusH"></div><div id="fbarH"></div>`;
   const ld = S.loaded;
   /* on a phone the label above each box already names it, so "All" alone fits */
