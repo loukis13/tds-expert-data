@@ -786,6 +786,8 @@ body:has(#main.filters-open) .examples{margin-right:52px}
 .catalogChooser select,.sortChooser select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .catalogChooser:focus-within,.sortChooser:focus-within{outline:2px solid currentColor}
 .catalogChooser{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;border-radius:32px;background:#ae282c;color:white;padding:11px 17px;font-weight:700;box-shadow:0 2px 8px #0003}
+.catalogChooser{background:#fbe9e9;color:#111;border:1px solid #ae282c}
+.catalogChooser select,.catalogChooser option{color:#111;background:#fff;color-scheme:light}
 .sortChooser{min-width:36px;min-height:36px;color:#a52a30;font-size:20px}
 #results:has(.catalogChooser){padding-bottom:68px}
 body:has(#sheet:not([hidden])) .catalogChooser{display:none}
@@ -2480,7 +2482,12 @@ $("#results").addEventListener("change", e=>{
   if(e.target.id==="jumpSection"){
     promotedSection=e.target.value;
     render();
-    $("#results").scrollIntoView({block:"start"});
+    requestAnimationFrame(() => {
+      const heading = $("#results .group-h");
+      if (!heading) return;
+      const inset = $(".masthead").getBoundingClientRect().height + 8;
+      window.scrollTo({top:window.scrollY + heading.getBoundingClientRect().top - inset, behavior:"instant"});
+    });
   } else if(e.target.hasAttribute("data-section-sort")){
     sectionSort.set(e.target.dataset.sectionSort,e.target.value);
     render();
