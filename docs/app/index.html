@@ -786,12 +786,16 @@ h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.15;let
 .catalogChooser,.sortChooser{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .catalogChooser select,.sortChooser select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .catalogChooser:focus-within,.sortChooser:focus-within{outline:2px solid currentColor}
-.catalogChooser{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;border-radius:32px;background:#ae282c;color:white;padding:11px 17px;font-weight:700;box-shadow:0 2px 8px #0003}
-.catalogChooser{background:#fbe9e9;color:#111;border:1px solid #ae282c}
+.catalogNav{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:stretch;border-radius:32px;background:#fbe9e9;color:#111;border:1px solid #ae282c;box-shadow:0 2px 8px #0003;overflow:hidden}
+.catalogChooser{padding:11px 13px 11px 17px;font-weight:700;color:#111}
+.catalogNav .catalogChooser:focus-within{outline-offset:-3px}
+.toTop{display:flex;align-items:center;justify-content:center;min-width:46px;padding:0 14px 0 12px;border:0;border-left:1px solid #ae282c66;background:transparent;color:#111;cursor:pointer;font:inherit}
+.toTop:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.toTop:active{background:#f3d2d3}
 .catalogChooser select,.catalogChooser option{color:#111;background:#fff;color-scheme:light}
 .sortChooser{min-width:36px;min-height:36px;color:#a52a30;font-size:20px}
-#results:has(.catalogChooser){padding-bottom:68px}
-body:has(#sheet:not([hidden])) .catalogChooser{display:none}
+#results:has(.catalogNav){padding-bottom:68px}
+body:has(#sheet:not([hidden])) .catalogNav{display:none}
 #packHome{position:fixed;inset:0;background:white;z-index:1000;display:grid;grid-template-rows:auto 1fr;padding:clamp(16px,4vw,48px);overflow:auto}#packHome[hidden]{display:none}.packLogo{width:min(360px,85vw);margin:auto}.packChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;max-width:1100px;width:100%;margin:auto;height:85%}.packChoices button{background:white;border:1px solid #ccc;display:grid;grid-template-rows:1fr auto;overflow:hidden;padding:0;cursor:pointer}.packChoices button>img,.packPhotos{width:100%;height:100%;min-height:0;object-fit:cover}.packPhotos{display:flex;align-items:center}.packPhotos img{width:33%;object-fit:contain}.packChoices strong{padding:16px;text-align:left;color:#ab1726;font-size:clamp(18px,3vw,30px)}#packBack{float:left;position:relative;z-index:2;margin:8px;background:white;color:#ae1726;border:1px solid #ccc;font-size:22px}body{--paper:#fff;--sheet:#fff;--accent:#ac1728}.masthead,.band{background:#fff!important;color:#333!important;border-bottom:1px solid #ccc}.masthead h1,.item .code,.card h3,.p-head .code,.group-h{color:#ac1728}.masthead :is(button,.sub),.band :is(label,.ex){color:#333;background:#fff}.item,.card,.field,.btn,.ex,.tag,.status,.catalogChooser,button,select{border-radius:2px!important}.exploring #filterTools,.exploring #filters>:not(#focusH){display:none!important}#examples button{color:#383838!important;background:#f8f6f6!important;border:1px solid #d6cccc}.packLogo{filter:contrast(1.25);mix-blend-mode:multiply;margin:0 auto}.packChoices{width:min(100%,760px);height:auto;margin:8px auto auto;grid-template-columns:1fr}#packHome{align-content:start;grid-template-rows:auto auto}.packChoices button{min-height:180px}.packPhotos{min-height:140px}.band-in{gap:4px;padding-top:2px;padding-bottom:3px}.band::after{height:2px}.band .field{box-shadow:0 1px 3px #0001}#filterTools{margin-bottom:2px}.xp-info h3{border-bottom:1px solid #ad1b2b}.xp-own{padding:10px 0}.xp-own summary{cursor:pointer;color:#a7192b;font-weight:700}.xp-product,.card.xp-info{background:white;border:1px solid #ccc;border-radius:2px;color:#333;padding:14px}.xp-product h3,.xp-info h3,.xp-product summary,.xp-product a{color:#a7192b}.xp-product a{display:inline-block;text-decoration:underline;margin-top:8px}.xp-info h3{margin:12px 0 8px;border-bottom:1px solid #a7192b}.xp-info .kv{width:100%;border-collapse:collapse}.xp-info .kv th,.xp-info .kv td{padding:9px 0;text-align:left;border-bottom:1px solid #ddd}.xp-info .kv td{font-weight:650}.xp-product h3,.card.xp-info>h3:first-child{margin-top:0}.band .field,.band .field:focus-within{padding:0;box-shadow:none;background:transparent;border:0}.catalog-search{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid #82767a;border-radius:6px;background:#faf8f8;color:#292526}.catalog-search:focus-within{border-color:#a7192b;box-shadow:0 0 0 2px #a7192b33;background:white}.catalog-search>svg{color:#a7192b}.catalog-search input::placeholder{color:#5d5356}@media(max-width:640px){.catalog-search{flex-basis:100%}}/* Keep the search and its actions together, above the catalog toolbar. */
 .band .field,.band .field:focus-within{display:flex;flex-flow:column nowrap;align-items:stretch;gap:4px;padding:5px;border:1px solid #625b5d;background:#faf8f8;box-shadow:none}.band .field:focus-within{border-color:#a7192b}.field .catalog-search,.field .catalog-search:focus-within{flex:auto;border:0;background:transparent;box-shadow:none;min-height:36px}.field .ask-btns{display:flex;width:100%;gap:5px}.field .ask-btns .btn{flex:1 1 auto;justify-content:center}
 #main #filterTools,#main.filters-open #filterTools{display:flex;align-items:stretch;gap:6px;height:auto;margin:8px 0}#main #filterToggle,#main.filters-open #filterToggle{position:static;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;width:auto;height:auto;min-height:38px;padding:4px 10px;border:1px solid #625b5d;color:#232323;background:white;opacity:1;font-weight:650}#filterToggle svg{color:#ae192c}#main #filterToggle[aria-expanded=true]{border-color:#ab192b;color:#ab192b;background:#fae6e8}
@@ -1010,9 +1014,10 @@ const I18N = {
     xpOwnSentT: "Opening Copilot.", xpOwnSent: "Copilot opens with your label PDF and the product photo attached and sends the request for you. The mock-up comes back in that chat as a PDF. The first time, sign in with your Thrace Microsoft 365 account.",
     xpOwnPcWhy: "On a computer the browser does not let the app fill in Copilot for you (the phone app does it all by itself). Three quick steps:",
     xpOwnPc1: "Click Open Copilot: the request is copied and the product photo is saved to your Downloads.",
-    xpOwnPc2: "In Copilot, click the message box and press Ctrl+V.",
+    xpOwnPc2: "In Copilot, choose the newest GPT model at the top (Auto ▾ → GPT), then click the message box and press Ctrl+V.",
     xpOwnPc3: (ref, pdf) => `Drag "${ref}" (Downloads) and your label "${pdf}" into Copilot, then press Enter. Copilot gives back the mock-up as a PDF.`,
     xpOwnOpen: "Open Copilot", xpOwnCopy: "Copy request again", xpOwnPhoto: "Save product photo again", xpOwnDone: "Done ✓",
+    toTop: "Back to the first product",
     xpOwnCowork: "If Copilot shows \"Remove attachments to send\", it is refusing attachments for your account, most likely because Copilot Cowork isn't enabled for you (Copilot → Cowork shows \"Request access\").",
     examplesAria: "Example questions", recent: "Recent search",     examples: ["Diameter of TRM036", "1000 pcs TB1020 at 2.5 €/kg", "TB1020 pallet", "art500 weight", "Lids for TB510", "Height of TB100", "Paper cup 8oz DW", "500 ml round", "EVOH"],
     allProc: "All processes", allCat: "All categories", countOf: (a, b) => a + " of " + b, countLine: (a, b) => a + " of " + b + " data sheets", allPlantS: "All", allProcS: "All", allCatS: "All",
@@ -1173,9 +1178,10 @@ const I18N = {
     xpOwnSentT: "Άνοιγμα Copilot.", xpOwnSent: "Το Copilot ανοίγει με επισυναπτόμενα το PDF της ετικέτας και τη φωτογραφία του προϊόντος και στέλνει το αίτημα για εσάς. Το mock-up επιστρέφει σε εκείνη τη συνομιλία ως PDF. Την πρώτη φορά, συνδεθείτε με τον λογαριασμό Microsoft 365 της Thrace.",
     xpOwnPcWhy: "Στον υπολογιστή ο browser δεν επιτρέπει στην εφαρμογή να συμπληρώσει το Copilot για εσάς (η εφαρμογή στο κινητό τα κάνει όλα μόνη της). Τρία γρήγορα βήματα:",
     xpOwnPc1: "Πατήστε Άνοιγμα Copilot: το αίτημα αντιγράφεται και η φωτογραφία του προϊόντος αποθηκεύεται στις Λήψεις.",
-    xpOwnPc2: "Στο Copilot, κάντε κλικ στο πλαίσιο μηνύματος και πατήστε Ctrl+V.",
+    xpOwnPc2: "Στο Copilot, επιλέξτε επάνω το νεότερο μοντέλο GPT (Auto ▾ → GPT), κάντε κλικ στο πλαίσιο μηνύματος και πατήστε Ctrl+V.",
     xpOwnPc3: (ref, pdf) => `Σύρετε το "${ref}" (Λήψεις) και την ετικέτα σας "${pdf}" μέσα στο Copilot και πατήστε Enter. Το Copilot σας δίνει το mock-up σε PDF.`,
     xpOwnOpen: "Άνοιγμα Copilot", xpOwnCopy: "Αντιγραφή αιτήματος ξανά", xpOwnPhoto: "Αποθήκευση φωτογραφίας ξανά", xpOwnDone: "Έγινε ✓",
+    toTop: "Πίσω στο πρώτο προϊόν",
     xpOwnCowork: "Αν το Copilot δείξει «Remove attachments to send», δεν δέχεται συνημμένα στον λογαριασμό σας, πιθανότατα επειδή το Copilot Cowork δεν είναι ενεργό για εσάς (Copilot → Cowork δείχνει «Request access»).",
     examplesAria: "Παραδείγματα ερωτήσεων", recent: "Πρόσφατη αναζήτηση",     examples: ["Διάμετρος TRM036", "1000 τεμάχια TB1020 με 2,5 €/κιλό", "Παλέτα TB1020", "Βάρος art500", "Καπάκια για TB510", "Ύψος TB100", "Χάρτινο ποτήρι 8oz DW", "500 ml στρογγυλό", "EVOH"],
     allProc: "Όλες οι διεργασίες", allCat: "Όλες οι κατηγορίες", countOf: (a, b) => a + " από " + b, countLine: (a, b) => a + " από " + b + " τεχνικά δελτία", allPlantS: "Όλα", allProcS: "Όλες", allCatS: "Όλες",
@@ -1469,6 +1475,8 @@ function isLidRec(r) {
   return /\blids?\b/.test(t) && !/\bwith\b/.test(t);
 }
 function shapeOf(r) {
+  /* the SharePoint folder decides first: a product filed under Special is a special product, whatever its outline */
+  if (r.category === "Special products") return "";
   const t = (String(r.title || "") + " " + String(r.category || "")).toLowerCase();
   for (const [k, v] of [["rectangular", "Rectangular"], ["square", "Square"], ["oval", "Oval"], ["round", "Round"]]) if (t.includes(k)) return v;
   if (r.process === "Thermoforming" || r.process === "Paper") return "Round";
@@ -2720,23 +2728,41 @@ async function xpReference(r){
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
   return{blob:await xpBlob(c),name:String(r.code).replace(/[^\w.-]+/g,"-")+"-product-photo.png",showroom:!!showroomMatch(r)&&!XP_EMBED[alnum(r.code)]};
 }
+/* the product's sizes and label sizes from its own TDS, so Copilot knows how big the label is on this container */
+function ownLabelFacts(r){
+  const f=r.facts||{},n=v=>String(Math.round(v*10)/10),parts=[];
+  if(f.top_diameter_mm)parts.push("top diameter "+n(f.top_diameter_mm)+" mm");
+  else if(f.length_mm&&f.width_mm)parts.push("top "+n(f.length_mm)+" x "+n(f.width_mm)+" mm");
+  if(f.bottom_diameter_mm)parts.push("bottom diameter "+n(f.bottom_diameter_mm)+" mm");
+  if(f.height_mm)parts.push("height "+n(f.height_mm)+" mm");
+  if(f.capacity_ml)parts.push(n(f.capacity_ml)+" ml");
+  const deco=[];
+  for(const s of r.sections||[])if(/decoration|label|print/i.test(s.title))for(const[l,v]of s.rows||[])if(/label|print|iml/i.test(l)&&/\d/.test(v)&&deco.length<6)deco.push(l+": "+v);
+  return{sizes:parts.join(", "),deco:deco.join("; ")};
+}
 function ownLabelPrompt(r,ref,pdf){
-  return `Create a product mock-up of the Thrace packaging ${r.code} with my own label.
+  const{sizes,deco}=ownLabelFacts(r);
+  return `Edit the attached product photo into a photorealistic mock-up of the Thrace packaging ${r.code} printed with my own label. Work on the photo itself as an image edit: do not draw a new product.
 
-Two files are attached:
-1. "${ref.name}": the product photo, exactly as it is shown ${ref.showroom?"on the Thrace Group Virtual Showroom":"in our TDS Expert app"}. This is the base image.
-2. "${pdf}": my new label artwork (PDF).
+Attached:
+1. "${ref.name}": the product exactly as it is shown ${ref.showroom?"on the Thrace Group Virtual Showroom":"in our TDS Expert app"}. This is the base image.
+2. "${pdf}": my label artwork (PDF).
 
-How:
-- Start from the attached product photo and keep it exactly as it is: the same container, shape, proportions, lid, colours, camera angle, position, size, lighting and white background. Do not rotate, flip, tilt, crop, stretch, redraw or restyle the product, and do not add a scene, props or text.
-- Replace only the printed decoration that is on the product now with my label artwork, on the same area. Wrap the artwork around the container following its own curve and perspective, so it looks printed (or in-mould labelled) on this exact container. If the artwork has several panels (front, back, lid), put the front panel on the visible side, and the lid design on the lid when the lid is visible.
-- Use the artwork exactly as designed: the same text, logos, colours and layout. Do not translate, retype, add or remove anything. Leave out die-lines, bleed and crop marks, colour bars and technical notes.
-- Everything outside the label area stays untouched.
+The product: ${r.code}, ${r.title}${sizes?" ("+sizes+")":""}.${deco?"\nLabel sizes from its technical data sheet: "+deco+".":""}
 
-Output: show the finished mock-up image here, and give me the same image as a one-page PDF file to download, named "${r.code} own label mock-up.pdf".${S.lang==="el"?"\nWrite your short reply in Greek.":""}`;
+How the label must look:
+- It is printed on the container itself (in-mould label), never floating in front of it or pasted on as a flat sticker. Wrap the artwork onto the walls that the camera sees: follow their curve, taper and perspective, bend it around corners and rounded edges and let it continue onto the sides that turn away, and give it the same light, shading and gloss as the plastic, so it looks printed.
+- Put the front panel of the artwork on the side facing the camera, centred and upright, at its true proportions (scale it evenly to fit the label area between rim and base; never stretch it). Continue the other panels of a wrap-around design around the corners in their order. If the PDF has a lid design and the lid is visible, put it on the lid, following the lid's perspective.
+- Use the artwork exactly as designed: the same text, logos, colours and layout. Do not translate, retype, add or remove anything. Leave out die-lines, bleed, crop marks, colour bars, dimensions and technical notes.
+- Keep everything else exactly as in the photo: the same container, shape, proportions, lid, colour, camera angle, position, size, lighting and white background. Do not rotate, flip, tilt, crop or restyle the product, and add no scene, props or text.
+
+Output:
+- The finished image, sharp, at least 2048 pixels on its long side, shown here.
+- The same image as a one-page PDF to download, named "${r.code} own label mock-up.pdf".${S.lang==="el"?"\nWrite your short reply in Greek.":""}`;
 }
 function ownLabelShort(r,ref,pdf){
-  return `Mock-up of Thrace packaging ${r.code} with my label. Base image: "${ref.name}" (keep the product exactly as it is: same shape, angle, position, size, lighting, white background; no rotating, cropping or redrawing). Put my artwork "${pdf}" only on the printed label area, following the container's curve, exactly as designed (no die-lines or crop marks). Show the image and give it to me as a one-page PDF "${r.code} own label mock-up.pdf".`;
+  const{sizes}=ownLabelFacts(r);
+  return `Photorealistic mock-up of Thrace packaging ${r.code}${sizes?" ("+sizes+")":""} with my label: edit the attached photo "${ref.name}" (keep the product exactly as it is: same shape, angle, position, size, lighting, white background). Print my artwork "${pdf}" onto the container's walls as an in-mould label, wrapped around its curve and corners in perspective, front panel facing the camera, exactly as designed, never flat in front of it; no die-lines or crop marks. Show the image (at least 2048 px) and give it as a one-page PDF "${r.code} own label mock-up.pdf".`;
 }
 function xpCopyNow(t){let ok=false;const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:2px;height:2px;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy");}catch(_){}ta.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});return true;}
 function xpSave(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
@@ -2755,7 +2781,7 @@ document.addEventListener("change",async e=>{
     if(file.size>25e6)throw Error(tx("xpOwnTooBig"));
     const ref=await xpReference(r),prompt=ownLabelPrompt(r,ref,file.name);
     if(phoneHost()){
-      Native.post({type:"copilotWeb",text:prompt,short:ownLabelShort(r,ref,file.name),lang:S.lang,artwork:[{name:file.name,url:await fileDataUrl(file)},{name:ref.name,url:await fileDataUrl(ref.blob)}]});
+      Native.post({type:"copilotWeb",text:prompt,short:ownLabelShort(r,ref,file.name),lang:S.lang,model:"gpt",fresh:true,artwork:[{name:file.name,url:await fileDataUrl(file)},{name:ref.name,url:await fileDataUrl(ref.blob)}]});
       status.innerHTML=`<p><b>${esc(tx("xpOwnSentT"))}</b> ${esc(tx("xpOwnSent"))}</p>`;
     }else{
       S.ownLabel={prompt,ref};
@@ -2820,6 +2846,14 @@ $("#filterToggle").onclick = e => {
   const open=$("#main").classList.toggle("filters-open");
   e.currentTarget.setAttribute("aria-expanded",String(open));
 };
+/* the arrow beside Sections: back to the first product of the list (the list keeps its order and section) */
+$("#results").addEventListener("click", e=>{
+  if(!e.target.closest("[data-totop]")) return;
+  const first = $("#results .group-h") || $("#results .list > *");
+  if (!first) return;
+  const inset = $(".masthead").getBoundingClientRect().height + 8;
+  window.scrollTo({top:Math.max(0, window.scrollY + first.getBoundingClientRect().top - inset), behavior:"smooth"});
+});
 $("#results").addEventListener("change", e=>{
   if(e.target.id==="jumpSection"){
     promotedSection=e.target.value;
@@ -2856,7 +2890,9 @@ function renderResults(list, heading) {
     }
     const caption=S.lang==="el"?"Ενότητες":"Sections";
     const options=catalogue.firsts.map(r=>`<option value="${esc(sectionKey(r))}">${esc(sectionLabel(r))}</option>`).join("");
-    html = `<div class="list">${html}</div>` + (options ? `<label class="catalogChooser">${caption} ▾<select id="jumpSection" aria-label="${caption}">${options}</select></label>` : "");
+    /* Sections jumps to a section; the arrow beside it goes back to the first product of the list */
+    const up=esc(tx("toTop"));
+    html = `<div class="list">${html}</div>` + (options ? `<div class="catalogNav"><label class="catalogChooser">${caption} ▾<select id="jumpSection" aria-label="${caption}">${options}</select></label><button type="button" class="toTop" data-totop aria-label="${up}" title="${up}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>` : "");
   } else {
     html += `<div class="list">${shown.map(card).join("")}</div>`;
   }
