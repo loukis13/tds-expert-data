@@ -1,6 +1,6 @@
 # TDS Expert: privacy policy
 
-Effective 19 November 2026. [Ελληνικά παρακάτω](#tds-expert-πολιτική-απορρήτου)
+Effective 7 December 2026. [Ελληνικά παρακάτω](#tds-expert-πολιτική-απορρήτου)
 
 TDS Expert ("the app") is a reference app for the technical data sheets of Thrace Group's rigid packaging companies
 (Thrace Pack, Thrace Ipoma, Thrace Greiner and Thrace Synthetic). It is made by Thanasis Loukakos for internal use by
@@ -8,8 +8,8 @@ Thrace Group staff, and it opens only with a password that he gives.
 
 ## What the app collects
 
-Nothing. The app has no user accounts, no analytics, no advertising, no tracking and no crash reporting.
-It does not ask for your location, contacts, photos, camera or microphone.
+Nothing is sent to the app's maker. The app has no user accounts, no analytics, no advertising, no tracking and no
+crash reporting. It does not ask for your location, contacts, photos, camera or microphone.
 
 ## What stays on your phone
 
@@ -26,8 +26,16 @@ removes everything.
 - When it opens, at most every 3 hours, the app downloads the latest locked data sheet update from GitHub
   (raw.githubusercontent.com). The request carries no information about you. Like any website, GitHub sees the
   phone's IP address: see the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
-- Links to the original PDFs (Thrace Group SharePoint) and to TDS Expert on claude.ai open in your phone's browser,
-  outside the app. The privacy terms of those services apply there.
+- Product photos in the Thrace Packaging Explorer are loaded from the Thrace Group website (www.thracegroup.com),
+  which, like any website, sees the phone's IP address.
+- **Ask Copilot**, **Ask Claude** and **View with own label** open Microsoft 365 Copilot or Claude (claude.ai) in a
+  window inside the app. You sign in there with your own account, and the sign-in stays in that window. The app types
+  your question into the chat for you; for View with own label it also attaches the label PDF that you chose and the
+  product photo, and sends the request. What you send goes to Microsoft or Anthropic, not to the app's maker, and their
+  privacy terms apply: [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement),
+  [Anthropic privacy policy](https://www.anthropic.com/legal/privacy).
+- Links to the original PDFs (Thrace Group SharePoint) open in your phone's browser, outside the app. The privacy
+  terms of that service apply there.
 
 ## PDFs
 
@@ -47,7 +55,7 @@ Thanasis Loukakos at Thrace Group.
 
 # TDS Expert: Πολιτική απορρήτου
 
-Ισχύει από 19 Νοεμβρίου 2026.
+Ισχύει από 7 Δεκεμβρίου 2026.
 
 Το TDS Expert («η εφαρμογή») είναι εφαρμογή αναφοράς για τα τεχνικά δελτία (TDS) των εταιρειών άκαμπτης συσκευασίας
 του Ομίλου Thrace (Thrace Pack, Thrace Ipoma, Thrace Greiner και Thrace Synthetic). Τη δημιούργησε ο Θανάσης Λουκάκος
@@ -55,8 +63,8 @@ Thanasis Loukakos at Thrace Group.
 
 ## Τι συλλέγει η εφαρμογή
 
-Τίποτα. Η εφαρμογή δεν έχει λογαριασμούς χρηστών, στατιστικά χρήσης, διαφημίσεις, παρακολούθηση ή αναφορές σφαλμάτων.
-Δεν ζητά τοποθεσία, επαφές, φωτογραφίες, κάμερα ή μικρόφωνο.
+Τίποτα δεν αποστέλλεται στον δημιουργό της εφαρμογής. Η εφαρμογή δεν έχει λογαριασμούς χρηστών, στατιστικά χρήσης,
+διαφημίσεις, παρακολούθηση ή αναφορές σφαλμάτων. Δεν ζητά τοποθεσία, επαφές, φωτογραφίες, κάμερα ή μικρόφωνο.
 
 ## Τι μένει στο κινητό σας
 
@@ -73,8 +81,17 @@ Thanasis Loukakos at Thrace Group.
 - Όταν ανοίγει, το πολύ κάθε 3 ώρες, η εφαρμογή κατεβάζει την τελευταία κλειδωμένη ενημέρωση δελτίων από το GitHub
   (raw.githubusercontent.com). Το αίτημα δεν περιέχει πληροφορίες για εσάς. Όπως κάθε ιστότοπος, το GitHub βλέπει τη
   διεύθυνση IP του κινητού.
-- Οι σύνδεσμοι προς τα πρωτότυπα PDF (SharePoint του Ομίλου Thrace) και προς το TDS Expert στο claude.ai ανοίγουν
-  στον browser του κινητού, εκτός εφαρμογής. Εκεί ισχύουν οι όροι απορρήτου αυτών των υπηρεσιών.
+- Οι φωτογραφίες προϊόντων στο Thrace Packaging Explorer φορτώνονται από τον ιστότοπο του Ομίλου Thrace
+  (www.thracegroup.com), ο οποίος, όπως κάθε ιστότοπος, βλέπει τη διεύθυνση IP του κινητού.
+- Τα **Ρώτα το Copilot**, **Ρώτα το Claude** και **Δείτε το με τη δική σας ετικέτα** ανοίγουν το Microsoft 365
+  Copilot ή το Claude (claude.ai) σε παράθυρο μέσα στην εφαρμογή. Συνδέεστε εκεί με τον δικό σας λογαριασμό και η
+  σύνδεση μένει σε εκείνο το παράθυρο. Η εφαρμογή πληκτρολογεί για εσάς την ερώτησή σας στη συνομιλία· για το «Δείτε
+  το με τη δική σας ετικέτα» επισυνάπτει επίσης το PDF ετικέτας που επιλέξατε και τη φωτογραφία του προϊόντος και
+  στέλνει το αίτημα. Ό,τι στέλνετε πηγαίνει στη Microsoft ή στην Anthropic, όχι στον δημιουργό της εφαρμογής, και
+  ισχύουν οι όροι απορρήτου τους: [δήλωση απορρήτου Microsoft](https://privacy.microsoft.com/privacystatement),
+  [πολιτική απορρήτου Anthropic](https://www.anthropic.com/legal/privacy).
+- Οι σύνδεσμοι προς τα πρωτότυπα PDF (SharePoint του Ομίλου Thrace) ανοίγουν στον browser του κινητού, εκτός
+  εφαρμογής. Εκεί ισχύουν οι όροι απορρήτου αυτής της υπηρεσίας.
 
 ## PDF
 
