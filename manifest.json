@@ -1,7 +1,7 @@
 {
  "v": 2,
- "version": "2026-12-02T18:57:55Z",
- "published": "2026-12-02T18:57:55Z",
+ "version": "2026-12-07T15:35:38Z",
+ "published": "2026-12-07T15:35:38Z",
  "sync": {
   "v": 1,
   "kind": "sync",
@@ -36,6 +36,11 @@
    "file": "changes/2026-12-02T18-57-55Z.json",
    "version": "2026-12-02T18:57:55Z",
    "records": 0
+  },
+  {
+   "file": "changes/2026-12-07T15-35-38Z.json",
+   "version": "2026-12-07T15:35:38Z",
+   "records": 15
   }
  ]
 }
