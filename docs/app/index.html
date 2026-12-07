@@ -1015,10 +1015,10 @@ const I18N = {
     xpOwnPcWhy: "On a computer the browser does not let the app fill in Copilot for you (the phone app does it all by itself). Three quick steps:",
     xpOwnPc1: "Click Open Copilot: the request is copied and the product photo is saved to your Downloads.",
     xpOwnPc2: "In Copilot, choose the newest GPT model at the top (Auto ▾ → GPT), then click the message box and press Ctrl+V.",
-    xpOwnPc3: (ref, pdf) => `Drag "${ref}" (Downloads) and your label "${pdf}" into Copilot, then press Enter. Copilot gives back the mock-up as a PDF.`,
+    xpOwnPc3: (ref, pdf) => `In Copilot click + → "Upload images and files", choose "${ref}" (Downloads) and your label "${pdf}", then press Enter. Copilot gives back the mock-up as a PDF.`,
     xpOwnOpen: "Open Copilot", xpOwnCopy: "Copy request again", xpOwnPhoto: "Save product photo again", xpOwnDone: "Done ✓",
     toTop: "Back to the first product",
-    xpOwnCowork: "If Copilot shows \"Remove attachments to send\", it is refusing attachments for your account, most likely because Copilot Cowork isn't enabled for you (Copilot → Cowork shows \"Request access\").",
+    xpOwnCowork: "Add the files with + → \"Upload images and files\": that way they go to Copilot Chat. If Copilot shows \"Remove attachments to send\", remove them and add them again that way.",
     examplesAria: "Example questions", recent: "Recent search",     examples: ["Diameter of TRM036", "1000 pcs TB1020 at 2.5 €/kg", "TB1020 pallet", "art500 weight", "Lids for TB510", "Height of TB100", "Paper cup 8oz DW", "500 ml round", "EVOH"],
     allProc: "All processes", allCat: "All categories", countOf: (a, b) => a + " of " + b, countLine: (a, b) => a + " of " + b + " data sheets", allPlantS: "All", allProcS: "All", allCatS: "All",
     loadErr: "The data sheets could not be loaded.", loadErrHelp: "Reload the page. If it keeps failing, ask Claude to republish the app.",
@@ -1179,10 +1179,10 @@ const I18N = {
     xpOwnPcWhy: "Στον υπολογιστή ο browser δεν επιτρέπει στην εφαρμογή να συμπληρώσει το Copilot για εσάς (η εφαρμογή στο κινητό τα κάνει όλα μόνη της). Τρία γρήγορα βήματα:",
     xpOwnPc1: "Πατήστε Άνοιγμα Copilot: το αίτημα αντιγράφεται και η φωτογραφία του προϊόντος αποθηκεύεται στις Λήψεις.",
     xpOwnPc2: "Στο Copilot, επιλέξτε επάνω το νεότερο μοντέλο GPT (Auto ▾ → GPT), κάντε κλικ στο πλαίσιο μηνύματος και πατήστε Ctrl+V.",
-    xpOwnPc3: (ref, pdf) => `Σύρετε το "${ref}" (Λήψεις) και την ετικέτα σας "${pdf}" μέσα στο Copilot και πατήστε Enter. Το Copilot σας δίνει το mock-up σε PDF.`,
+    xpOwnPc3: (ref, pdf) => `Στο Copilot πατήστε + → «Upload images and files», επιλέξτε το "${ref}" (Λήψεις) και την ετικέτα σας "${pdf}" και πατήστε Enter. Το Copilot σας δίνει το mock-up σε PDF.`,
     xpOwnOpen: "Άνοιγμα Copilot", xpOwnCopy: "Αντιγραφή αιτήματος ξανά", xpOwnPhoto: "Αποθήκευση φωτογραφίας ξανά", xpOwnDone: "Έγινε ✓",
     toTop: "Πίσω στο πρώτο προϊόν",
-    xpOwnCowork: "Αν το Copilot δείξει «Remove attachments to send», δεν δέχεται συνημμένα στον λογαριασμό σας, πιθανότατα επειδή το Copilot Cowork δεν είναι ενεργό για εσάς (Copilot → Cowork δείχνει «Request access»).",
+    xpOwnCowork: "Προσθέστε τα αρχεία με + → «Upload images and files»: έτσι πηγαίνουν στο Copilot Chat. Αν το Copilot δείξει «Remove attachments to send», αφαιρέστε τα και προσθέστε τα ξανά με αυτόν τον τρόπο.",
     examplesAria: "Παραδείγματα ερωτήσεων", recent: "Πρόσφατη αναζήτηση",     examples: ["Διάμετρος TRM036", "1000 τεμάχια TB1020 με 2,5 €/κιλό", "Παλέτα TB1020", "Βάρος art500", "Καπάκια για TB510", "Ύψος TB100", "Χάρτινο ποτήρι 8oz DW", "500 ml στρογγυλό", "EVOH"],
     allProc: "Όλες οι διεργασίες", allCat: "Όλες οι κατηγορίες", countOf: (a, b) => a + " από " + b, countLine: (a, b) => a + " από " + b + " τεχνικά δελτία", allPlantS: "Όλα", allProcS: "Όλες", allCatS: "Όλες",
     loadErr: "Δεν ήταν δυνατή η φόρτωση των τεχνικών δελτίων.", loadErrHelp: "Φορτώστε ξανά τη σελίδα. Αν συνεχίζει, ζητήστε από το Claude να δημοσιεύσει ξανά την εφαρμογή.",
@@ -2740,19 +2740,40 @@ function ownLabelFacts(r){
   for(const s of r.sections||[])if(/decoration|label|print/i.test(s.title))for(const[l,v]of s.rows||[])if(/label|print|iml/i.test(l)&&/\d/.test(v)&&deco.length<6)deco.push(l+": "+v);
   return{sizes:parts.join(", "),deco:deco.join("; ")};
 }
-function ownLabelPrompt(r,ref,pdf){
+/* the label as a picture for Copilot: WebKit (the iPhone app) draws a PDF's first page as an image, so it becomes a PNG at
+   300 dpi (the long side at most 3000 px), with its own colours and transparency. Where a browser cannot draw a PDF
+   (Android, Chrome, Edge) or the result is empty, the PDF itself is attached instead. */
+async function pdfToPng(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();
+    await new Promise((ok,bad)=>{im.onload=ok;im.onerror=()=>bad(Error("this browser cannot draw a PDF"));setTimeout(()=>bad(Error("timeout")),10000);im.src=url;});
+    const w0=im.naturalWidth,h0=im.naturalHeight;
+    if(!w0||!h0)throw Error("empty PDF page");
+    let k=300/72;if(Math.max(w0,h0)*k>3000)k=3000/Math.max(w0,h0);
+    const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w0*k));c.height=Math.max(1,Math.round(h0*k));
+    const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height).data;let ink=0;
+    for(let i=0;i<d.length&&ink<=40;i+=4*97)if(d[i+3]>16&&(d[i]<240||d[i+1]<240||d[i+2]<240))ink++;
+    if(ink<=40)throw Error("the PDF page came out blank");
+    const blob=await new Promise(res=>c.toBlob(res,"image/png"));
+    if(!blob||blob.size<2000)throw Error("no picture");
+    return{blob,name:String(file.name).replace(/\.pdf$/i,"").replace(/[^\w.-]+/g,"-")+"-label-300dpi.png",pdf:file.name,png:true,w:c.width,h:c.height};
+  }finally{URL.revokeObjectURL(url);}
+}
+function ownLabelPrompt(r,ref,label){
   const{sizes,deco}=ownLabelFacts(r);
   return `Edit the attached product photo into a photorealistic mock-up of the Thrace packaging ${r.code} printed with my own label. Work on the photo itself as an image edit: do not draw a new product.
 
 Attached:
 1. "${ref.name}": the product exactly as it is shown ${ref.showroom?"on the Thrace Group Virtual Showroom":"in our TDS Expert app"}. This is the base image.
-2. "${pdf}": my label artwork (PDF).
+2. "${label.name}": my label artwork${label.png?`, my PDF "${label.pdf}" as a picture at 300 dpi`:" (PDF)"}.
 
 The product: ${r.code}, ${r.title}${sizes?" ("+sizes+")":""}.${deco?"\nLabel sizes from its technical data sheet: "+deco+".":""}
 
 How the label must look:
 - It is printed on the container itself (in-mould label), never floating in front of it or pasted on as a flat sticker. Wrap the artwork onto the walls that the camera sees: follow their curve, taper and perspective, bend it around corners and rounded edges and let it continue onto the sides that turn away, and give it the same light, shading and gloss as the plastic, so it looks printed.
-- Put the front panel of the artwork on the side facing the camera, centred and upright, at its true proportions (scale it evenly to fit the label area between rim and base; never stretch it). Continue the other panels of a wrap-around design around the corners in their order. If the PDF has a lid design and the lid is visible, put it on the lid, following the lid's perspective.
+- Put the front panel of the artwork on the side facing the camera, centred and upright, at its true proportions (scale it evenly to fit the label area between rim and base; never stretch it). Continue the other panels of a wrap-around design around the corners in their order. If the artwork has a lid design and the lid is visible, put it on the lid, following the lid's perspective.
 - Use the artwork exactly as designed: the same text, logos, colours and layout. Do not translate, retype, add or remove anything. Leave out die-lines, bleed, crop marks, colour bars, dimensions and technical notes.
 - Keep everything else exactly as in the photo: the same container, shape, proportions, lid, colour, camera angle, position, size, lighting and white background. Do not rotate, flip, tilt, crop or restyle the product, and add no scene, props or text.
 
@@ -2760,9 +2781,9 @@ Output:
 - The finished image, sharp, at least 2048 pixels on its long side, shown here.
 - The same image as a one-page PDF to download, named "${r.code} own label mock-up.pdf".${S.lang==="el"?"\nWrite your short reply in Greek.":""}`;
 }
-function ownLabelShort(r,ref,pdf){
+function ownLabelShort(r,ref,label){
   const{sizes}=ownLabelFacts(r);
-  return `Photorealistic mock-up of Thrace packaging ${r.code}${sizes?" ("+sizes+")":""} with my label: edit the attached photo "${ref.name}" (keep the product exactly as it is: same shape, angle, position, size, lighting, white background). Print my artwork "${pdf}" onto the container's walls as an in-mould label, wrapped around its curve and corners in perspective, front panel facing the camera, exactly as designed, never flat in front of it; no die-lines or crop marks. Show the image (at least 2048 px) and give it as a one-page PDF "${r.code} own label mock-up.pdf".`;
+  return `Photorealistic mock-up of Thrace packaging ${r.code}${sizes?" ("+sizes+")":""} with my label: edit the attached photo "${ref.name}" (keep the product exactly as it is: same shape, angle, position, size, lighting, white background). Print my artwork "${label.name}" onto the container's walls as an in-mould label, wrapped around its curve and corners in perspective, front panel facing the camera, exactly as designed, never flat in front of it; no die-lines or crop marks. Show the image (at least 2048 px) and give it as a one-page PDF "${r.code} own label mock-up.pdf".`;
 }
 function xpCopyNow(t){let ok=false;const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:2px;height:2px;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy");}catch(_){}ta.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});return true;}
 function xpSave(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
@@ -2779,11 +2800,15 @@ document.addEventListener("change",async e=>{
   try{
     if(await file.slice(0,5).text()!=="%PDF-")throw Error(tx("xpOwnNotPdf"));
     if(file.size>25e6)throw Error(tx("xpOwnTooBig"));
-    const ref=await xpReference(r),prompt=ownLabelPrompt(r,ref,file.name);
+    const ref=await xpReference(r);
     if(phoneHost()){
-      Native.post({type:"copilotWeb",text:prompt,short:ownLabelShort(r,ref,file.name),lang:S.lang,model:"gpt",fresh:true,artwork:[{name:file.name,url:await fileDataUrl(file)},{name:ref.name,url:await fileDataUrl(ref.blob)}]});
+      /* the phone app: the product photo first, then the label as a 300 dpi PNG (or the PDF where it cannot be drawn) */
+      const png=await pdfToPng(file).catch(err=>{console.warn("TDS Expert: label stays a PDF:",err.message);return null;});
+      const label=png||{name:file.name,blob:file,pdf:file.name,png:false},prompt=ownLabelPrompt(r,ref,label);
+      Native.post({type:"copilotWeb",text:prompt,short:ownLabelShort(r,ref,label),lang:S.lang,model:"gpt",fresh:true,artwork:[{name:ref.name,url:await fileDataUrl(ref.blob)},{name:label.name,url:await fileDataUrl(label.blob)}]});
       status.innerHTML=`<p><b>${esc(tx("xpOwnSentT"))}</b> ${esc(tx("xpOwnSent"))}</p>`;
     }else{
+      const prompt=ownLabelPrompt(r,ref,{name:file.name,pdf:file.name,png:false});
       S.ownLabel={prompt,ref};
       status.innerHTML=`<p>${esc(tx("xpOwnPcWhy"))}</p><ol class="xp-steps"><li>${esc(tx("xpOwnPc1"))}</li><li>${esc(tx("xpOwnPc2"))}</li><li>${esc(tx("xpOwnPc3",ref.name,file.name))}</li></ol><p class="xp-why">${esc(tx("xpOwnCowork"))}</p><div class="acts"><button class="btn small primary" type="button" data-own="open">${esc(tx("xpOwnOpen"))}</button><button class="btn small" type="button" data-own="copy">${esc(tx("xpOwnCopy"))}</button><button class="btn small" type="button" data-own="photo">${esc(tx("xpOwnPhoto"))}</button></div>`;
     }
