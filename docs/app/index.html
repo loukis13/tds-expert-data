@@ -849,6 +849,82 @@ body{background:#faf8f6}
 #examples .chip{border-color:#d2d0cc}
 .item .f span{background:var(--sheet)}
 #main #filterToggle,#filterTools .focus{border-color:#5b5b5b}
+/* 3D studio on the Explorer product page (from the user's mock-ups of 8 Dec 2026): a white box with the Thrace Group
+   logo, the product in 3D, "Drag to rotate" and two buttons; the red VIEW WITH LABEL bar opens the example labels with
+   the 3D Studio's scene colours, and the person's own label (a card with a burgundy tick when it is on the product) */
+.st-box{position:relative;background:#fff;border:1px solid #d6d6d6;border-radius:4px;aspect-ratio:4/3;max-height:min(62vh,560px);width:100%;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.st-stage{position:absolute;inset:0}
+.st-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:0;-webkit-tap-highlight-color:transparent}
+.st-canvas:active{cursor:grabbing}
+.st-logo{position:absolute;left:14px;top:13px;width:clamp(118px,34%,172px);height:auto;z-index:1;pointer-events:none}
+.st-hint{position:absolute;left:12px;bottom:13px;z-index:1;display:flex;align-items:center;gap:6px;font-size:14px;color:#2e2e2e;pointer-events:none}
+.st-tools{position:absolute;right:12px;bottom:10px;z-index:1;display:flex;gap:10px}
+.st-btn{width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #d4d4d4;border-radius:10px;background:rgba(255,255,255,.94);color:#2e2e2e;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer}
+.st-btn svg{width:24px;height:24px}
+.st-btn:active{background:#f1f1f1}
+.st-wait{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#a4142c}
+.st-box.st-ready .st-wait{display:none}
+.st-box.st-flat{aspect-ratio:auto;max-height:none}
+.st-box.st-flat .st-hint,.st-box.st-flat .st-tools{display:none}
+.st-box.st-flat .st-stage{position:static;display:flex;align-items:center;justify-content:center;padding:46px 12px 12px}
+.st-box.st-flat .xp-frame img{display:block;max-width:100%;height:auto}
+.st-lab>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ab1630;color:#fff;font-weight:800;font-size:17px;letter-spacing:.01em;text-transform:uppercase;padding:13px 16px;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-lab>summary::-webkit-details-marker,.st-opt>summary::-webkit-details-marker{display:none}
+.st-chev{flex:none;transition:transform .2s}
+.st-lab[open]>summary .st-chev{transform:rotate(180deg)}
+.st-lab-b{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.st-opt{background:#fff;border:1px solid #d6d6d6;border-radius:3px}
+.st-opt>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;color:#b0102c;font-weight:750;font-size:16.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-opt>summary .st-chev{color:#333}
+.st-opt[open]>summary .st-chev{transform:rotate(-90deg)}
+.st-opt-b{padding:0 14px 14px}
+.st-arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}
+.st-art{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid #d4d4d4;border-radius:6px;background:#fff;overflow:hidden;text-align:left;cursor:pointer;color:#2e2e2e;font:inherit}
+.st-art-img{display:block;aspect-ratio:7/4;background:#f4f4f4;overflow:hidden}
+.st-art-img img{display:block;width:100%;height:100%;object-fit:cover}
+.st-art-img.st-none{background:#f5f5f5;background-image:linear-gradient(135deg,transparent 47%,#d9d9d9 47%,#d9d9d9 53%,transparent 53%)}
+.st-art-n{display:block;padding:5px 8px 6px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-art.on,.st-own.on{border:2px solid #a4142c;box-shadow:0 0 0 1px rgba(164,20,44,.12)}
+.st-check{position:absolute;top:5px;right:5px;width:24px;height:24px;pointer-events:none}
+.st-scene{margin-top:14px}
+.st-sh{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#555;margin-bottom:7px}
+.st-mats{display:flex;gap:6px;margin-bottom:10px}
+.st-mat{flex:1;border:1px solid #bdbdbd;border-radius:3px;background:#fff;color:#333;padding:7px 8px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.st-mat.on{background:#4a4a4a;border-color:#4a4a4a;color:#fff}
+.st-sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:7px}
+.st-sw{position:relative;aspect-ratio:1;min-height:30px;border:1px solid rgba(0,0,0,.22);border-radius:5px;padding:0;cursor:pointer}
+.st-sw.on{outline:2.5px solid #a4142c;outline-offset:2px}
+.st-pick{display:grid;place-items:center;background:#fff;font-size:20px;line-height:1;color:#777;overflow:hidden}
+.st-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.st-owns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:2px 0 12px}
+.st-owns:empty{display:none}
+.st-own{position:relative;border:1px solid #d4d4d4;border-radius:6px;background:#fff}
+.st-own-pick{display:flex;flex-direction:column;width:100%;padding:8px 8px 9px;border:0;background:none;text-align:left;cursor:pointer;color:#262626;font:inherit}
+.st-own-img{position:relative;display:grid;place-items:center;aspect-ratio:7/3;border-radius:3px;background:#f3f3f3;overflow:hidden;margin-bottom:6px;color:#a4142c}
+.st-own-img img{display:block;width:100%;height:100%;object-fit:cover}
+.st-own-img .spin{position:absolute}
+.st-own b{font-size:15px;line-height:1.2;padding-right:24px}
+.st-own-sub{font-size:12.5px;color:#555;line-height:1.3;margin-top:2px;padding-right:24px}
+.st-own.st-off .st-own-pick{cursor:default}
+.st-own-del{position:absolute;right:3px;bottom:3px;width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:#888;cursor:pointer;border-radius:6px;padding:0}
+.st-own-del:hover{color:#a4142c;background:#f6e8ea}
+.st-why{margin:0 0 10px;font-size:15px;line-height:1.4;color:#2e2e2e}
+.st-ups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-up{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 10px;border:2px solid #b0102c;border-radius:7px;background:#fff;color:#b0102c;font-weight:750;font-size:16px;cursor:pointer;overflow:hidden;text-align:center;line-height:1.2}
+.st-up svg{flex:none}
+.st-up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.st-msg:not(:empty){margin-top:10px;padding:9px 11px;border-radius:4px;background:#faf3f4;border:1px solid #ecd3d7;font-size:14px;line-height:1.45;color:#3a2a2c}
+.st-msg p{margin:0 0 8px}
+/* the information card under it, like the mock-up: red headings with a red rule */
+.card.xp-info>h3{text-transform:uppercase;font-size:17px;font-weight:800;color:#c01530;border-bottom:1.5px solid #d32a3f;padding-bottom:3px;margin:16px 0 8px}
+.card.xp-info>h3:first-child{margin-top:2px}
+.card.xp-info>p{margin:0 0 4px;font-size:16px;color:#222}
+.card.xp-info section>h3{font-size:17px;font-weight:800;color:#c01530;border-bottom:1.5px solid #d32a3f;padding-bottom:3px}
+.xp-sr{margin:14px 0 0}
+.xp-sr a{color:#a7192b;text-decoration:underline}
+@media (max-width:420px){.st-up{font-size:15px;gap:7px}.st-up svg{width:24px;height:24px}.st-lab>summary{font-size:16px}.st-hint{font-size:13px}}
+/* while the label options are open, the product stays in view above them (the sheet's own title bar stays above it) */
+.sheet-body:has(.st-lab[open]) .st-box:not(.st-flat){position:sticky;top:var(--st-top,52px);z-index:3;box-shadow:0 8px 16px -12px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -991,6 +1067,7 @@ const Native = {
     if (m.type === "init") { appSettings(m); this.init = m; if (this.onInit) this.onInit(m); refreshCopilotStatus(); return; }
     if (m.type === "update") { appApplyUpdate(m.overlay, m.checkedAt, true); return; }
     if (m.type === "updateStatus") { S.app.check = { state: m.state, at: m.checkedAt || S.app.check.at }; renderStatus(); refreshUpdatesView(); return; }
+    if (m.type === "ownLabel") { stOwnArrived(m); return; }
     if (m.type === "back") { if (S.lbx) { closeLbx(); return; } if (!$("#sheet").hidden) goBack(); }
   }
 };
@@ -1027,6 +1104,18 @@ const I18N = {
     loading: "Loading data sheets", notLoaded: "Data not loaded", index: d => "Index " + d, checking: "Checking SharePoint",
     changedN: n => n + (n === 1 ? " PDF changed" : " PDFs changed"), upToDate: "Up to date",
     qLabel: "Ask a question or type a product code", placeholder: "Search products or ask a question…", clear: "Clear the search", ask: "Ask",
+    stAria: c => "3D model of " + c + ". Drag to turn it.", stHint: "Drag to rotate", stReset: "Back to the start view", stShot: "Save a picture of this view",
+    stShotSaved: "Picture saved", stShotFail: "The picture could not be shared", stLabel: "View with label", stExample: "View Example Label", stOwn: "View with Own Label",
+    stArtwork: "Artwork", stDefault: "Default", stColour: "Colour", stOpaque: "Plastic Opaque", stTransl: "Plastic Translucent", stCustom: "Your own colour",
+    stOwnChoose: "Choose a photo or PDF of your label.", stUpPhoto: "Upload Photo", stUpPdf: "Upload PDF", stOwnName: n => "Own Label " + n,
+    stOwnJust: "Just created with Copilot", stOwnCopilot: "Created with Copilot", stOwnFile: "Made from your file", stOwnWait: "Copilot is preparing it…", stOwnFailed: "Copilot did not return a picture",
+    stOwnDel: "Remove this label", stNotPdf: "This file is not a PDF.", stNotImage: "This device cannot open this picture. Choose a PNG or JPG.", stTooBig: "This file is larger than 25 MB. Choose a lighter one.",
+    stNoArea: "This product has no area for a label.", stPreparing: "Preparing your label…",
+    stSentCopilot: "Copilot is turning your file into the label for this product. When it is ready you come back here by yourself, with the label on the product.",
+    stPdfHere: "This browser cannot open PDFs. Open Copilot (the request is copied), attach your PDF and paste, then save Copilot's picture and choose it here with Upload Photo.",
+    stOpenCopilot: "Open Copilot", stOwnReady: (n, c) => "Own Label " + n + " for " + c + " is ready.",
+    stOwnFromFile: (n, c) => "Copilot did not return a picture, so Own Label " + n + " for " + c + " was made from your file.",
+    stOwnNone: c => "Copilot did not return a picture for " + c + ". Choose a photo of the label (PNG or JPG) instead.",
     xpApp: "APPLICATION", xpFor: "PERFECT FOR", xpOwn: "VIEW WITH OWN LABEL", xpShowroom: "Virtual Showroom link",
     xpOwnWhy: "To see this product with your own label, new label artwork is needed, as a PDF. Choose it below: Copilot puts it on this exact product photo, without turning or changing the product, and gives you back the mock-up as a PDF.",
     xpOwnPick: "Choose label PDF", xpOwnWorking: "Preparing the product photo and your label…",
@@ -1191,6 +1280,18 @@ const I18N = {
     loading: "Φόρτωση τεχνικών δελτίων", notLoaded: "Τα δεδομένα δεν φορτώθηκαν", index: d => "Ευρετήριο " + d, checking: "Έλεγχος SharePoint",
     changedN: n => n + (n === 1 ? " PDF άλλαξε" : " PDF άλλαξαν"), upToDate: "Ενημερωμένο",
     qLabel: "Κάντε μια ερώτηση ή γράψτε έναν κωδικό προϊόντος", placeholder: "Αναζήτηση προϊόντων ή ερώτηση…", clear: "Καθαρισμός αναζήτησης", ask: "Ρώτα",
+    stAria: c => "Τρισδιάστατο μοντέλο του " + c + ". Σύρετε για να το περιστρέψετε.", stHint: "Σύρετε για περιστροφή", stReset: "Επιστροφή στην αρχική όψη", stShot: "Αποθήκευση εικόνας αυτής της όψης",
+    stShotSaved: "Η εικόνα αποθηκεύτηκε", stShotFail: "Η εικόνα δεν μπόρεσε να κοινοποιηθεί", stLabel: "Προβολή με ετικέτα", stExample: "Ετικέτα παράδειγμα", stOwn: "Με τη δική σας ετικέτα",
+    stArtwork: "Γραφικά", stDefault: "Χωρίς ετικέτα", stColour: "Χρώμα", stOpaque: "Αδιαφανές πλαστικό", stTransl: "Ημιδιαφανές πλαστικό", stCustom: "Δικό σας χρώμα",
+    stOwnChoose: "Επιλέξτε φωτογραφία ή PDF της ετικέτας σας.", stUpPhoto: "Ανέβασμα φωτογραφίας", stUpPdf: "Ανέβασμα PDF", stOwnName: n => "Δική μου ετικέτα " + n,
+    stOwnJust: "Μόλις φτιάχτηκε με το Copilot", stOwnCopilot: "Φτιάχτηκε με το Copilot", stOwnFile: "Από το αρχείο σας", stOwnWait: "Το Copilot την ετοιμάζει…", stOwnFailed: "Το Copilot δεν έδωσε εικόνα",
+    stOwnDel: "Αφαίρεση ετικέτας", stNotPdf: "Το αρχείο δεν είναι PDF.", stNotImage: "Η συσκευή δεν ανοίγει αυτή την εικόνα. Επιλέξτε PNG ή JPG.", stTooBig: "Το αρχείο είναι μεγαλύτερο από 25 MB. Επιλέξτε ένα μικρότερο.",
+    stNoArea: "Αυτό το προϊόν δεν έχει επιφάνεια για ετικέτα.", stPreparing: "Ετοιμάζεται η ετικέτα σας…",
+    stSentCopilot: "Το Copilot μετατρέπει το αρχείο σας σε ετικέτα για αυτό το προϊόν. Όταν είναι έτοιμη, επιστρέφετε εδώ αυτόματα, με την ετικέτα πάνω στο προϊόν.",
+    stPdfHere: "Αυτός ο browser δεν ανοίγει PDF. Ανοίξτε το Copilot (το αίτημα αντιγράφεται), επισυνάψτε το PDF και κάντε επικόλληση, μετά αποθηκεύστε την εικόνα του Copilot και επιλέξτε την εδώ με «Ανέβασμα φωτογραφίας».",
+    stOpenCopilot: "Άνοιγμα Copilot", stOwnReady: (n, c) => "Η δική σας ετικέτα " + n + " για το " + c + " είναι έτοιμη.",
+    stOwnFromFile: (n, c) => "Το Copilot δεν έδωσε εικόνα, οπότε η ετικέτα " + n + " για το " + c + " φτιάχτηκε από το αρχείο σας.",
+    stOwnNone: c => "Το Copilot δεν έδωσε εικόνα για το " + c + ". Επιλέξτε φωτογραφία της ετικέτας (PNG ή JPG).",
     xpApp: "ΕΦΑΡΜΟΓΗ", xpFor: "ΙΔΑΝΙΚΟ ΓΙΑ", xpOwn: "ΔΕΙΤΕ ΤΟ ΜΕ ΤΗ ΔΙΚΗ ΣΑΣ ΕΤΙΚΕΤΑ", xpShowroom: "Σύνδεσμος Virtual Showroom",
     xpOwnWhy: "Για να δείτε το προϊόν με τη δική σας ετικέτα, χρειάζεται νέο artwork ετικέτας σε PDF. Επιλέξτε το παρακάτω: το Copilot το τοποθετεί πάνω σε αυτή ακριβώς τη φωτογραφία του προϊόντος, χωρίς να το περιστρέψει ή να το αλλάξει, και σας δίνει το mock-up σε PDF.",
     xpOwnPick: "Επιλογή PDF ετικέτας", xpOwnWorking: "Ετοιμάζονται η φωτογραφία του προϊόντος και η ετικέτα σας…",
@@ -2731,24 +2832,12 @@ function explorerItem(r){
   return `<button class="item exploreRow" type="button" data-open="${esc(r.id)}"><span class="xp-name"><strong class="code">${esc(r.code)}</strong><span class="xp-app">${esc(xpUse(r)[0])}</span></span><span class="xp-thumb"${src?"":` data-thumb data-pics="${esc(r.id)}"`}>${src?xpImg(src,false,""):explorerThumbnail(r)}</span></button>`;
 }
 function showExplorerProduct(r){
-  const m=showroomMatch(r),src=xpPhotoSrc(r),[app,perfect]=xpUse(r);
+  const m=showroomMatch(r),[app,perfect]=xpUse(r);
   const specs=vw(r).sections.filter(s=>s.rows.length).map(s=>'<section class="xp-info"><h3>'+esc(s.title)+'</h3><table class="kv">'+s.rows.map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</table></section>').join("");
-  const photo=src?`<div class="xp-frame xp-wait">${xpImg(src,true,r.code)}</div>`:`<div class="xp-frame xp-fallback" data-thumb="big" data-pics="${esc(r.id)}">${explorerThumbnail(r,true)}</div>`;
-  openSheet(`<div class="p-head"><h2>${esc(r.code)}</h2></div><div class="card xp-product"><h3>${esc(tx("xpApp"))}</h3><p>${esc(app)}</p>${photo}<details class="xp-own"><summary>${esc(tx("xpOwn"))}</summary><p class="xp-why">${esc(tx("xpOwnWhy"))}</p><label class="btn small primary xp-pick">${esc(tx("xpOwnPick"))}<input type="file" accept=".pdf,application/pdf" data-artwork="${esc(r.id)}"></label><div class="xp-status" data-art-status role="status"></div></details><a target="_blank" rel="noopener" href="${esc(m?.url||"https://www.thracegroup.com/gr/en/showrooms/")}">${esc(tx("xpShowroom"))}</a></div><div class="card xp-info"><h3>${esc(tx("xpFor"))}</h3><p>${esc(perfect)}</p>${specs}${certsCard(r)}</div>`,esc(r.code));
-  watchPics();xpWatch();
+  openSheet(`<div class="p-head"><h2>${esc(r.code)}</h2></div>${stBoxHTML(r)}${stLabelHTML(r)}<div class="card xp-info"><h3>${esc(tx("xpApp"))}</h3><p>${esc(app)}</p><h3>${esc(tx("xpFor"))}</h3><p>${esc(perfect)}</p>${specs}${certsCard(r)}<p class="xp-sr"><a target="_blank" rel="noopener" href="${esc(m?.url||"https://www.thracegroup.com/gr/en/showrooms/")}">${esc(tx("xpShowroom"))}</a></p></div>`,esc(r.code));
+  stMount(r);
 }
 
-/* View with own label: Copilot puts the person's label artwork (a PDF) on this exact product photo and gives back a PDF.
-   The phone app attaches both files in Copilot and sends the request itself; on a computer the browser does not let one
-   site fill in another, so the request is copied, the photo is saved and Copilot opens beside the app. */
-async function xpReference(r){
-  let src=xpPhotoSrc(r);
-  if(!src){await loadPics(r.id);src=PICS.get(r.id)?.figs?.find(f=>f.kind==="photo")?.url||"";}
-  if(!src)throw Error(tx("xpOwnNoPhoto"));
-  const im=await xpImage(src),c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;
-  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
-  return{blob:await xpBlob(c),name:String(r.code).replace(/[^\w.-]+/g,"-")+"-product-photo.png",showroom:!!showroomMatch(r)&&!XP_EMBED[alnum(r.code)]};
-}
 /* the product's sizes and label sizes from its own TDS, so Copilot knows how big the label is on this container */
 function ownLabelFacts(r){
   const f=r.facts||{},n=v=>String(Math.round(v*10)/10),parts=[];
@@ -2782,30 +2871,6 @@ async function pdfToPng(file){
     return{blob,name:String(file.name).replace(/\.pdf$/i,"").replace(/[^\w.-]+/g,"-")+"-label-300dpi.png",pdf:file.name,png:true,w:c.width,h:c.height};
   }finally{URL.revokeObjectURL(url);}
 }
-function ownLabelPrompt(r,ref,label){
-  const{sizes,deco}=ownLabelFacts(r);
-  return `Edit the attached product photo into a photorealistic mock-up of the Thrace packaging ${r.code} printed with my own label. Work on the photo itself as an image edit: do not draw a new product.
-
-Attached:
-1. "${ref.name}": the product exactly as it is shown ${ref.showroom?"on the Thrace Group Virtual Showroom":"in our TDS Expert app"}. This is the base image.
-2. "${label.name}": my label artwork${label.png?`, my PDF "${label.pdf}" as a picture at 300 dpi`:" (PDF)"}.
-
-The product: ${r.code}, ${r.title}${sizes?" ("+sizes+")":""}.${deco?"\nLabel sizes from its technical data sheet: "+deco+".":""}
-
-How the label must look:
-- It is printed on the container itself (in-mould label), never floating in front of it or pasted on as a flat sticker. Wrap the artwork onto the walls that the camera sees: follow their curve, taper and perspective, bend it around corners and rounded edges and let it continue onto the sides that turn away, and give it the same light, shading and gloss as the plastic, so it looks printed.
-- Put the front panel of the artwork on the side facing the camera, centred and upright, at its true proportions (scale it evenly to fit the label area between rim and base; never stretch it). Continue the other panels of a wrap-around design around the corners in their order. If the artwork has a lid design and the lid is visible, put it on the lid, following the lid's perspective.
-- Use the artwork exactly as designed: the same text, logos, colours and layout. Do not translate, retype, add or remove anything. Leave out die-lines, bleed, crop marks, colour bars, dimensions and technical notes.
-- Keep everything else exactly as in the photo: the same container, shape, proportions, lid, colour, camera angle, position, size, lighting and white background. Do not rotate, flip, tilt, crop or restyle the product, and add no scene, props or text.
-
-Output:
-- The finished image, sharp, at least 2048 pixels on its long side, shown here.
-- The same image as a one-page PDF to download, named "${r.code} own label mock-up.pdf".${S.lang==="el"?"\nWrite your short reply in Greek.":""}`;
-}
-function ownLabelShort(r,ref,label){
-  const{sizes}=ownLabelFacts(r);
-  return `Photorealistic mock-up of Thrace packaging ${r.code}${sizes?" ("+sizes+")":""} with my label: edit the attached photo "${ref.name}" (keep the product exactly as it is: same shape, angle, position, size, lighting, white background). Print my artwork "${label.name}" onto the container's walls as an in-mould label, wrapped around its curve and corners in perspective, front panel facing the camera, exactly as designed, never flat in front of it; no die-lines or crop marks. Show the image (at least 2048 px) and give it as a one-page PDF "${r.code} own label mock-up.pdf".`;
-}
 function xpCopyNow(t){let ok=false;const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:2px;height:2px;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy");}catch(_){}ta.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});return true;}
 function xpSave(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
 function xpOpenCopilot(){
@@ -2813,36 +2878,1033 @@ function xpOpenCopilot(){
   let win=null;try{win=window.open(COPILOT_URL,"tds-copilot","popup=yes,width="+w+",height="+sh+",left="+((screen.availLeft||0)+sw-w)+",top="+(screen.availTop||0));}catch(_){}
   if(!win)window.open(COPILOT_URL,"_blank");else try{win.focus();}catch(_){}
 }
-document.addEventListener("change",async e=>{
-  const id=e.target.dataset?.artwork,file=e.target.files?.[0];if(!id||!file)return;
-  e.target.value="";
-  const r=S.byId.get(id),status=$("#sheet [data-art-status]");if(!r||!status)return;
-  status.textContent=tx("xpOwnWorking");
-  try{
-    if(await file.slice(0,5).text()!=="%PDF-")throw Error(tx("xpOwnNotPdf"));
-    if(file.size>25e6)throw Error(tx("xpOwnTooBig"));
-    const ref=await xpReference(r);
-    if(phoneHost()){
-      /* the phone app: the product photo first, then the label as a 300 dpi PNG (or the PDF where it cannot be drawn) */
-      const png=await pdfToPng(file).catch(err=>{console.warn("TDS Expert: label stays a PDF:",err.message);return null;});
-      const label=png||{name:file.name,blob:file,pdf:file.name,png:false},prompt=ownLabelPrompt(r,ref,label);
-      Native.post({type:"copilotWeb",text:prompt,short:ownLabelShort(r,ref,label),lang:S.lang,model:"gpt",fresh:true,artwork:[{name:ref.name,url:await fileDataUrl(ref.blob)},{name:label.name,url:await fileDataUrl(label.blob)}]});
-      status.innerHTML=`<p><b>${esc(tx("xpOwnSentT"))}</b> ${esc(tx("xpOwnSent"))}</p>`;
-    }else{
-      const prompt=ownLabelPrompt(r,ref,{name:file.name,pdf:file.name,png:false});
-      S.ownLabel={prompt,ref};
-      status.innerHTML=`<p>${esc(tx("xpOwnPcWhy"))}</p><ol class="xp-steps"><li>${esc(tx("xpOwnPc1"))}</li><li>${esc(tx("xpOwnPc2"))}</li><li>${esc(tx("xpOwnPc3",ref.name,file.name))}</li></ol><p class="xp-why">${esc(tx("xpOwnCowork"))}</p><div class="acts"><button class="btn small primary" type="button" data-own="open">${esc(tx("xpOwnOpen"))}</button><button class="btn small" type="button" data-own="copy">${esc(tx("xpOwnCopy"))}</button><button class="btn small" type="button" data-own="photo">${esc(tx("xpOwnPhoto"))}</button></div>`;
+/* ---------------- 3D studio ----------------
+   The Explorer product page shows the product in 3D, like the Thrace Group 3D Studio: drag to turn it, pinch or
+   scroll to zoom, the round arrow puts it back and the camera saves a picture. Every product is built here from its
+   own data sheet (heights, diameters, lengths and widths as printed) in the shape of its family: injection cup or
+   container, bucket, rectangular, square or oval tub, thermoformed cup, drinking glass, paper cup, lid, crate, net.
+   Labels are pictures wrapped round the walls between base and rim, like an in-mould label; the colours are the
+   3D Studio's scene colours. Plain WebGL with one small shader, no library. Sizes are in millimetres, y is up and
+   the front of the product faces +z. */
+const ST_SCENE=["#ffffff","#F5E1A3","#FFDD0B","#FAC518","#E0140A","#CC343C","#84754E","#31271D","#1EA55A","#044639","#2666AC","#08378D","#201A51","#D0D3D4","#8A8D8F","#425663"];
+const stHex=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(h||"").trim());const n=m?parseInt(m[1],16):0xffffff;return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];};
+const stClamp=(v,a,b)=>v<a?a:v>b?b:v;
+const M4={
+  persp(f,a,n,fa){const t=1/Math.tan(f/2),o=new Float32Array(16);o[0]=t/a;o[5]=t;o[10]=(fa+n)/(n-fa);o[11]=-1;o[14]=2*fa*n/(n-fa);return o;},
+  look(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2],l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;
+    let xx=zz,xy=0,xz=-zx;l=Math.hypot(xx,xz)||1;xx/=l;xz/=l;
+    const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+    return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]);},
+  mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
+};
+
+/* ---- meshes: interleaved x y z, nx ny nz, u v, ao (9 floats); v < 0 means "no label here" ---- */
+function stMesh(){return{v:[],i:[]};}
+function stPush(m,x,y,z,nx,ny,nz,u,v,ao){m.v.push(x,y,z,nx,ny,nz,u,v,ao);return m.v.length/9-1;}
+/* A horizontal section of a product: a circle, an ellipse or a rounded rectangle, sampled at N points that start at
+   the back (-z) and turn past the left (-x) to the front (+z) and the right. The same point index sits at the same
+   place on every section (corners stay corners), and u is its share of the way round, so a label never twists. */
+function stShape(kind,bot,top,y0,y1,N){
+  const sh={kind,bot,top,y0,y1,N:N||(kind==="rect"?136:144)};
+  const mid={L:(bot.L+top.L)/2,W:(bot.W+top.W)/2,rc:(bot.rc+top.rc)/2};
+  if(kind==="rect"){
+    const l=mid.L/2,w=mid.W/2,rc=Math.min(mid.rc,l-.01,w-.01),q=Math.PI*rc/2;
+    const lens=[l-rc,q,mid.W-2*rc,q,mid.L-2*rc,q,mid.W-2*rc,q,l-rc],tot=lens.reduce((a,b)=>a+b,0);
+    let cnt=lens.map((s,k)=>k%2?Math.max(9,Math.round(sh.N*s/tot)):Math.max(2,Math.round(sh.N*s/tot)));
+    cnt[0]=cnt[8]=Math.max(2,Math.round((cnt[0]+cnt[8])/2));if((cnt[4]&1))cnt[4]++;
+    sh.cnt=cnt;sh.N=cnt.reduce((a,b)=>a+b,0);
+  }else if(kind==="oval"){
+    /* angles giving equal steps of arc length on the middle section */
+    const a=mid.L/2,b=mid.W/2,K=2048,acc=[0];
+    for(let k=1;k<=K;k++){const t0=2*Math.PI*(k-1)/K,t1=2*Math.PI*k/K;acc.push(acc[k-1]+Math.hypot(a*(Math.sin(t1)-Math.sin(t0)),b*(Math.cos(t1)-Math.cos(t0))));}
+    const P=acc[K];sh.ang=[];let k=0;
+    for(let i=0;i<sh.N;i++){const s=P*i/sh.N;while(k<K&&acc[k+1]<s)k++;const f=(s-acc[k])/((acc[k+1]-acc[k])||1);sh.ang.push(2*Math.PI*(k+f)/K);}
+  }
+  /* u (share of the way round) on the middle section */
+  const r=stRing(sh,(y0+y1)/2,0),u=[0];let p=0;
+  for(let i=1;i<=sh.N;i++){const a=(i-1)*2,b=(i%sh.N)*2;p+=Math.hypot(r[b]-r[a],r[b+1]-r[a+1]);u.push(p);}
+  sh.P=p;sh.u=u.map(x=>x/p);
+  return sh;
+}
+function stDims(sh,y){
+  const f=sh.y1>sh.y0?stClamp((y-sh.y0)/(sh.y1-sh.y0),0,1):1,b=sh.bot,t=sh.top;
+  return{L:b.L+(t.L-b.L)*f,W:b.W+(t.W-b.W)*f,rc:b.rc+(t.rc-b.rc)*f};
+}
+function stRing(sh,y,g){
+  const d=stDims(sh,y),N=sh.N,o=new Float32Array(N*2);
+  if(sh.kind==="round"){const R=Math.max(0,d.L/2+g);for(let i=0;i<N;i++){const a=2*Math.PI*i/N;o[2*i]=-Math.sin(a)*R;o[2*i+1]=-Math.cos(a)*R;}return o;}
+  if(sh.kind==="oval"){const a=Math.max(0,d.L/2+g),b=Math.max(0,d.W/2+g);for(let i=0;i<N;i++){const t=sh.ang[i];o[2*i]=-Math.sin(t)*a;o[2*i+1]=-Math.cos(t)*b;}return o;}
+  const l=Math.max(.01,d.L/2+g),w=Math.max(.01,d.W/2+g),rc=stClamp(d.rc+g,.3,Math.min(l,w)-.005),c=sh.cnt;let n=0;
+  const put=(x,z)=>{o[2*n]=x;o[2*n+1]=z;n++;};
+  const line=(x0,z0,x1,z1,k)=>{for(let j=0;j<k;j++){const s=j/k;put(x0+(x1-x0)*s,z0+(z1-z0)*s);}};
+  const arc=(cx,cz,p0,p1,k)=>{for(let j=0;j<k;j++){const p=p0+(p1-p0)*j/k;put(cx+rc*Math.cos(p),cz+rc*Math.sin(p));}};
+  line(0,-w,-(l-rc),-w,c[0]);arc(-l+rc,-w+rc,-Math.PI/2,-Math.PI,c[1]);line(-l,-w+rc,-l,w-rc,c[2]);arc(-l+rc,w-rc,Math.PI,Math.PI/2,c[3]);
+  line(-l+rc,w,l-rc,w,c[4]);arc(l-rc,w-rc,Math.PI/2,0,c[5]);line(l,w-rc,l,-w+rc,c[6]);arc(l-rc,-w+rc,0,-Math.PI/2,c[7]);line(l-rc,-w,0,-w,c[8]);
+  return o;
+}
+/* A lathe-like sheet through profile runs. A run is a list of points {y, g (mm out from the section at y), ao,
+   lab (on the label), c (the centre), n (normal at the centre)}; a crease between runs keeps edges sharp. */
+function stSheet(m,sh,runs,lab){
+  const N=sh.N,cols=N+1,span=lab?(lab.y1-lab.y0):1;
+  for(const run of runs){
+    const rings=run.map(p=>p.c?new Float32Array(N*2):stRing(sh,p.y,p.g)),base=m.v.length/9;
+    for(let j=0;j<run.length;j++){
+      const p=run[j],R=rings[j],ja=Math.max(0,j-1),jb=Math.min(run.length-1,j+1);
+      for(let i=0;i<=N;i++){
+        const k=i%N,kp=(k+1)%N,km=(k+N-1)%N;
+        const x=R[2*k],z=R[2*k+1];
+        let nx=0,ny=0,nz=0;
+        if(p.n){[nx,ny,nz]=p.n;}else{
+          const tux=R[2*kp]-R[2*km],tuz=R[2*kp+1]-R[2*km+1];
+          const A=rings[ja],B=rings[jb],tvx=B[2*k]-A[2*k],tvy=run[jb].y-run[ja].y,tvz=B[2*k+1]-A[2*k+1];
+          nx=0*tvz-tuz*tvy;ny=tuz*tvx-tux*tvz;nz=tux*tvy-0*tvx;
+          const l=Math.hypot(nx,ny,nz);if(l>1e-9){nx/=l;ny/=l;nz/=l;}else{ny=p.y>0?1:-1;}
+        }
+        /* the label: u round the wall, v from the label's top edge down; a lid top takes the picture flat (pl) */
+        let u=i===N?1:sh.u[k],v=p.lab&&lab?(lab.y1-p.y)/span:-1;
+        if(p.pl&&lab&&lab.plane){u=.5+x/lab.plane.w;v=.5+z/lab.plane.d;}
+        stPush(m,x,p.y,z,nx,ny,nz,u,v,p.ao==null?1:p.ao);
+      }
     }
-  }catch(err){status.textContent=String(err.message||err);}
+    for(let j=0;j<run.length-1;j++)for(let i=0;i<N;i++){
+      const a=base+j*cols+i,b=a+1,c=a+cols+1,d=a+cols;m.i.push(a,b,c,a,c,d);
+    }
+  }
+  return m;
+}
+/* a tube along a path (handles): parallel-transported rings */
+function stTube(m,path,rad,sides,ao){
+  const base=m.v.length/9;let px=0,py=1,pz=0;
+  for(let j=0;j<path.length;j++){
+    const a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)];
+    let tx=b[0]-a[0],ty=b[1]-a[1],tz=b[2]-a[2];const tl=Math.hypot(tx,ty,tz)||1;tx/=tl;ty/=tl;tz/=tl;
+    /* keep the side vector square to the tangent */
+    let d=px*tx+py*ty+pz*tz;px-=d*tx;py-=d*ty;pz-=d*tz;let pl=Math.hypot(px,py,pz);
+    if(pl<1e-4){px=Math.abs(ty)<.9?0:1;py=Math.abs(ty)<.9?1:0;pz=0;d=px*tx+py*ty+pz*tz;px-=d*tx;py-=d*ty;pz-=d*tz;pl=Math.hypot(px,py,pz);}
+    px/=pl;py/=pl;pz/=pl;
+    const qx=ty*pz-tz*py,qy=tz*px-tx*pz,qz=tx*py-ty*px,r=Array.isArray(rad)?rad[j]:rad;
+    for(let i=0;i<=sides;i++){const t=2*Math.PI*i/sides,c=Math.cos(t),s=Math.sin(t),nx=px*c+qx*s,ny=py*c+qy*s,nz=pz*c+qz*s;
+      stPush(m,path[j][0]+nx*r,path[j][1]+ny*r,path[j][2]+nz*r,nx,ny,nz,0,-1,ao==null?1:ao);}
+  }
+  const cols=sides+1;
+  for(let j=0;j<path.length-1;j++)for(let i=0;i<sides;i++){const a=base+j*cols+i,b=a+1,c=a+cols+1,d=a+cols;m.i.push(a,b,c,a,c,d);}
+  return m;
+}
+/* a box turned by ry about y (ears, partitions) */
+function stBox(m,cx,cy,cz,sx,sy,sz,ry,ao){
+  const c=Math.cos(ry||0),s=Math.sin(ry||0),hx=sx/2,hy=sy/2,hz=sz/2;
+  const F=[[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]];
+  for(const[n,uu,vv]of F){
+    const base=m.v.length/9,h=[hx,hy,hz];
+    const ctr=[n[0]*hx,n[1]*hy,n[2]*hz],eu=uu.map((q,k)=>q*h[k]),ev=vv.map((q,k)=>q*h[k]);
+    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){
+      const lx=ctr[0]+a*eu[0]+b*ev[0],ly=ctr[1]+a*eu[1]+b*ev[1],lz=ctr[2]+a*eu[2]+b*ev[2];
+      stPush(m,cx+lx*c+lz*s,cy+ly,cz-lx*s+lz*c,n[0]*c+n[2]*s,n[1],-n[0]*s+n[2]*c,0,-1,ao==null?1:ao);
+    }
+    m.i.push(base,base+1,base+2,base,base+2,base+3);
+  }
+  return m;
+}
+
+/* ---- the renderer: one WebGL canvas, moved into whichever product page is open ---- */
+const ST_VS=`attribute vec3 aP;attribute vec3 aN;attribute vec2 aT;attribute float aA;
+uniform mat4 uVP;varying vec3 vP;varying vec3 vN;varying vec2 vT;varying float vA;
+void main(){vP=aP;vN=aN;vT=aT;vA=aA;gl_Position=uVP*vec4(aP,1.0);}`;
+const ST_FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec3 vP;varying vec3 vN;varying vec2 vT;varying float vA;
+uniform vec3 uCam;uniform vec3 uCol;uniform float uAlpha;uniform float uShine;uniform float uSpec;uniform float uRefl;
+uniform sampler2D uTex;uniform float uUseTex;uniform float uMode;uniform vec4 uHoles;uniform float uMetal;uniform vec2 uShadow;
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+float box(vec3 r){
+  float top=smoothstep(.05,.95,r.y);
+  float b1=pow(max(dot(r,normalize(vec3(-.8,.28,.55))),0.),20.);
+  float b2=pow(max(dot(r,normalize(vec3(.85,.22,.42))),0.),26.);
+  float b3=pow(max(dot(r,normalize(vec3(.1,.35,-1.))),0.),10.);
+  return .30+.55*top+.95*b1+.65*b2+.25*b3-.2*smoothstep(0.,-.7,r.y);
+}
+void main(){
+  if(uMode>.5){float d=length(vT*2.-1.);float a=smoothstep(1.,.05,d);gl_FragColor=vec4(0.,0.,0.,uShadow.x*a*a+uShadow.y*smoothstep(.55,.0,d));return;}
+  if(uHoles.x>.5&&vT.y>=0.){
+    /* vents and nets: slots in a grid on the labelled band coordinates */
+    vec2 g=vec2(vT.x*uHoles.y,vT.y*uHoles.z);vec2 f=fract(g);
+    if(vT.y>.04&&vT.y<uHoles.w&&f.x>.22&&f.x<.78&&f.y>.18&&f.y<.82)discard;
+  }
+  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
+  vec3 V=normalize(uCam-vP);
+  vec3 base=lin(uCol);float a=uAlpha;float gloss=1.;
+  if(uUseTex>.5&&vT.y>=0.&&vT.y<=1.&&uHoles.x<.5){vec4 t=texture2D(uTex,vT);base=mix(base,lin(t.rgb),t.a);a=mix(a,1.,t.a);}
+  vec3 L1=normalize(vec3(-.45,.85,.65)),L2=normalize(vec3(.75,.35,-.25)),L3=normalize(vec3(.2,.25,1.));
+  float hemi=.5+.5*N.y;
+  vec3 amb=mix(vec3(.24,.238,.235),vec3(.42,.42,.43),hemi);
+  float d1=max(dot(N,L1),0.),d2=max(dot(N,L2),0.),d3=max(dot(N,L3),0.);
+  vec3 col=base*(amb*vA+.40*d1+.15*d2+.13*d3)*mix(.8,1.,vA);
+  vec3 H1=normalize(L1+V),H2=normalize(L3+V);
+  float s=pow(max(dot(N,H1),0.),uShine)+.6*pow(max(dot(N,H2),0.),uShine*.7);
+  vec3 R=reflect(-V,N);
+  float F=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+  vec3 env=vec3(box(R));
+  vec3 spc=mix(vec3(1.),base,uMetal);
+  col+=spc*(uSpec*s+uRefl*(.06+.55*F)*env)*mix(.45,1.,vA);
+  a=clamp(a+F*.35*(1.-a),0.,1.);
+  gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),a);
+}`;
+const STV={gl:null,cv:null,prog:null,loc:{},meshes:[],shadow:null,tex:{},model:null,host:null,
+  az:0,el:0,dist:0,zoom:1,goal:null,vel:0,raf:0,dirty:false,ok:null,lost:false};
+function stInit(){
+  if(STV.ok!==null)return STV.ok;
+  const cv=document.createElement("canvas");cv.className="st-canvas";
+  let gl=null;
+  try{gl=cv.getContext("webgl",{antialias:true,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false})||cv.getContext("experimental-webgl",{antialias:true,alpha:false});}catch(_){}
+  if(!gl){STV.ok=false;return false;}
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o;};
+  try{
+    const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,ST_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,ST_FS));gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+    STV.prog=p;gl.useProgram(p);
+    for(const n of["aP","aN","aT","aA"])STV.loc[n]=gl.getAttribLocation(p,n);
+    for(const n of["uVP","uCam","uCol","uAlpha","uShine","uSpec","uRefl","uTex","uUseTex","uMode","uHoles","uMetal","uShadow"])STV.loc[n]=gl.getUniformLocation(p,n);
+  }catch(e){console.warn("3D studio:",e.message);STV.ok=false;return false;}
+  STV.aniso=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+  STV.u32=gl.getExtension("OES_element_index_uint");
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();STV.lost=true;},false);
+  cv.addEventListener("webglcontextrestored",()=>{STV.lost=false;STV.ok=null;STV.gl=null;const h=STV.host,mo=STV.model;STV.host=null;if(h&&mo)stShow(h,mo.spec);},false);
+  STV.gl=gl;STV.cv=cv;STV.ok=true;stControls(cv);
+  return true;
+}
+function stUpload(m){
+  const gl=STV.gl,vb=gl.createBuffer(),ib=gl.createBuffer(),big=m.v.length/9>65535;
+  if(big&&!STV.u32)return null;
+  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.v),gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(m.i):new Uint16Array(m.i),gl.STATIC_DRAW);
+  return{vb,ib,n:m.i.length,type:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT};
+}
+function stFree(){
+  const gl=STV.gl;if(!gl)return;
+  for(const x of STV.meshes){gl.deleteBuffer(x.buf.vb);gl.deleteBuffer(x.buf.ib);}
+  STV.meshes=[];
+  if(STV.shadow){gl.deleteBuffer(STV.shadow.vb);gl.deleteBuffer(STV.shadow.ib);STV.shadow=null;}
+}
+/* a picture as a texture: drawn into a power-of-two canvas so it can have mipmaps (sharp at every zoom) */
+function stTexture(key,src){
+  const gl=STV.gl;if(!gl)return;
+  if(STV.tex[key]){gl.deleteTexture(STV.tex[key]);delete STV.tex[key];}
+  if(!src)return;
+  const max=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048),p2=n=>Math.pow(2,Math.round(Math.log2(Math.max(2,n))));
+  const W=Math.min(max,p2(src.width)),H=Math.min(max,p2(src.height));
+  let c=src;
+  if(src.width!==W||src.height!==H){c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,W,H);}
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  if(STV.aniso)gl.texParameterf(gl.TEXTURE_2D,STV.aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(STV.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)||1));
+  STV.tex[key]=t;
+}
+/* the default view: a little from the right and from above, the whole product in the frame */
+function stHome(){const mo=STV.model;return mo?{az:mo.spec.view?.az??.5,el:mo.spec.view?.el??.42,zoom:1}:{az:.5,el:.42,zoom:1};}
+function stRender(snap){
+  const gl=STV.gl,mo=STV.model,cv=STV.cv;if(!gl||!mo||STV.lost)return;
+  const w=cv.width,h=cv.height;gl.viewport(0,0,w,h);
+  gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const L=STV.loc,b=mo.bbox,ctr=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2];
+  const rad=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2,fov=.36,asp=w/h;
+  /* a long lens, like product photography: the bounding sphere just fits the frame's height (its width on a tall frame) */
+  const fit=rad/Math.tan(fov/2)*.98/Math.min(1,asp);
+  const d=fit/STV.zoom,ce=Math.cos(STV.el);
+  const eye=[ctr[0]+d*ce*Math.sin(STV.az),ctr[1]+d*Math.sin(STV.el),ctr[2]+d*ce*Math.cos(STV.az)];
+  const VP=M4.mul(M4.persp(fov,asp,d*.05,d*4+rad*4),M4.look(eye,ctr));
+  gl.useProgram(STV.prog);
+  gl.uniformMatrix4fv(L.uVP,false,VP);gl.uniform3fv(L.uCam,eye);gl.uniform1i(L.uTex,0);
+  const bind=buf=>{
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.ib);
+    const S9=36;
+    gl.enableVertexAttribArray(L.aP);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,S9,0);
+    gl.enableVertexAttribArray(L.aN);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,S9,12);
+    gl.enableVertexAttribArray(L.aT);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,S9,24);
+    gl.enableVertexAttribArray(L.aA);gl.vertexAttribPointer(L.aA,1,gl.FLOAT,false,S9,32);
+  };
+  /* soft contact shadow under the product */
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.disable(gl.CULL_FACE);
+  if(STV.shadow){bind(STV.shadow);gl.uniform1f(L.uMode,1);gl.uniform2f(L.uShadow,mo.spec.trans?.14:.22,mo.spec.trans?.06:.1);gl.drawElements(gl.TRIANGLES,STV.shadow.n,STV.shadow.type,0);}
+  gl.uniform1f(L.uMode,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);
+  const st=mo.state,trans=st.trans;
+  const draw=(x,cull)=>{
+    const mat=x.mat,label=mat.tex&&STV.tex[mat.tex];
+    let col=mat.fixed||st.colour;
+    if(mat.tex==="lid"&&st.lidColour)col=st.lidColour;
+    const rgb=stHex(col);
+    gl.uniform3f(L.uCol,rgb[0],rgb[1],rgb[2]);
+    const tr=trans&&!mat.fixed&&!mat.solid;
+    gl.uniform1f(L.uAlpha,tr?(mat.alpha??.42):1);
+    gl.uniform1f(L.uShine,mat.shine||70);gl.uniform1f(L.uSpec,mat.spec??.32);gl.uniform1f(L.uRefl,mat.refl??.34);gl.uniform1f(L.uMetal,mat.metal||0);
+    gl.uniform4fv(L.uHoles,mat.holes||[0,0,0,0]);
+    if(label){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,label);gl.uniform1f(L.uUseTex,1);}else gl.uniform1f(L.uUseTex,0);
+    bind(x.buf);
+    if(cull){gl.enable(gl.CULL_FACE);gl.cullFace(cull);}else gl.disable(gl.CULL_FACE);
+    gl.drawElements(gl.TRIANGLES,x.buf.n,x.buf.type,0);
+  };
+  const opaque=STV.meshes.filter(x=>!(trans&&!x.mat.fixed&&!x.mat.solid)),clear=STV.meshes.filter(x=>trans&&!x.mat.fixed&&!x.mat.solid);
+  gl.disable(gl.BLEND);for(const x of opaque)draw(x,0);
+  if(clear.length){gl.enable(gl.BLEND);for(const x of clear)draw(x,gl.FRONT);for(const x of clear)draw(x,gl.BACK);}
+  gl.disable(gl.CULL_FACE);
+  if(snap)return cv.toDataURL("image/png");
+}
+function stFrame(){
+  STV.raf=0;if(!STV.model||!STV.host||!STV.host.isConnected)return;
+  let more=false;
+  if(STV.goal){const g=STV.goal,k=.18;STV.az+=(g.az-STV.az)*k;STV.el+=(g.el-STV.el)*k;STV.zoom+=(g.zoom-STV.zoom)*k;
+    if(Math.abs(g.az-STV.az)+Math.abs(g.el-STV.el)+Math.abs(g.zoom-STV.zoom)<.002){STV.az=g.az;STV.el=g.el;STV.zoom=g.zoom;STV.goal=null;}else more=true;}
+  else if(Math.abs(STV.vel)>.0004&&!STV.dragging){STV.az+=STV.vel;STV.vel*=.93;more=true;}
+  stSize();stRender();
+  if(more)stKick();
+}
+function stKick(){if(!STV.raf)STV.raf=requestAnimationFrame(stFrame);}
+function stSize(){
+  const cv=STV.cv,host=STV.host;if(!cv||!host)return;
+  const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(2,Math.round(r.width*dpr)),h=Math.max(2,Math.round(r.height*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+}
+/* drag to turn (left-right all the way round, up-down to look from above or below), pinch or wheel to zoom.
+   On a phone a mostly vertical swipe still scrolls the page (touch-action: pan-y); two fingers tilt and zoom. */
+function stControls(cv){
+  const pts=new Map();let last=null,pinch=0,tilt=0;
+  const dn=e=>{if(!STV.model)return;cv.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);STV.goal=null;STV.vel=0;STV.dragging=true;
+    if(pts.size===1)last=[e.clientX,e.clientY];
+    if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);tilt=(a[1]+b[1])/2;}
+    STV.host?.classList.add("st-used");};
+  const mv=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    const r=cv.getBoundingClientRect(),k=Math.PI*1.15/Math.max(200,r.width);
+    if(pts.size===1&&last){const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];
+      STV.az-=dx*k;STV.vel=-dx*k;if(e.pointerType!=="touch")STV.el=stClamp(STV.el+dy*k,-.35,1.45);}
+    else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=(a[1]+b[1])/2;
+      if(pinch>0)STV.zoom=stClamp(STV.zoom*d/pinch,.6,3);pinch=d;STV.el=stClamp(STV.el+(m-tilt)*k,-.35,1.45);tilt=m;}
+    stKick();e.preventDefault();};
+  const up=e=>{pts.delete(e.pointerId);if(pts.size===1){last=[...pts.values()][0];pinch=0;}if(!pts.size){STV.dragging=false;last=null;stKick();}};
+  cv.addEventListener("pointerdown",dn);cv.addEventListener("pointermove",mv);
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("lostpointercapture",up);
+  cv.addEventListener("wheel",e=>{if(!STV.model)return;e.preventDefault();STV.goal=null;STV.zoom=stClamp(STV.zoom*Math.exp(-e.deltaY*.0015),.6,3);stKick();},{passive:false});
+  cv.addEventListener("dblclick",()=>stReset());
+}
+function stReset(){STV.vel=0;STV.goal=stHome();STV.host?.classList.remove("st-used");stKick();}
+/* ---- the product's own sizes, read from its data sheet ---- */
+const stSm=(a,b,x)=>{const t=stClamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const stAo=y=>.7+.3*stSm(0,9,y);
+function stRows(r){const o=[];for(const s of r.sections||[])for(const[k,v]of s.rows||[])o.push([String(k),String(v)]);return o;}
+const stN=v=>{const m=/(\d+(?:[.,]\d+)?)/.exec(String(v||""));return m?parseFloat(m[1].replace(",",".")):NaN;};
+function stFind(rows,re,ok){for(const[k,v]of rows)if(re.test(k)){const n=stN(v);if(n>0&&(!ok||ok(n)))return n;}return NaN;}
+/* the lid printed on the data sheet: "D = 127 ± 1 mm, h = 16 ± 1 mm" or "L = 126.1 ± 1 mm, W = 87 ± 1 mm, H = 12 ± 1 mm" */
+function stLidRow(rows){
+  const read=v=>{const g=re=>{const m=re.exec(v);return m?parseFloat(m[1].replace(",",".")):NaN;};
+    return{D:g(/\bD\s*=\s*(\d+(?:[.,]\d+)?)/i),L:g(/\bL\s*=\s*(\d+(?:[.,]\d+)?)/),W:g(/\bW\s*=\s*(\d+(?:[.,]\d+)?)/),H:g(/\b[Hh]\s*=\s*(\d+(?:[.,]\d+)?)/)};};
+  for(const pass of[0,1])for(const[k,v]of rows){
+    if(!/^lid\b/i.test(k)||/weight/i.test(k)||(!pass&&/film|foil/i.test(k)))continue;
+    const d=read(v);if(d.D>0||d.L>0)return d;
+  }
+  return null;
+}
+function stFamily(r){
+  const t=r.title||"",c=r.category||"",p=r.process||"",code=r.code||"";
+  if(/^(?:[\d.,]+ ?ml )?(?:round |rectangular |oval |square |thermoformed |film |paper |reusable )?lid\b/i.test(t)||/-LID$/i.test(code))return"lid";
+  if(c==="Crates")return"crate";
+  if(/\bnet\b/i.test(t))return"net";
+  if(p==="Paper")return"paper";
+  if(c==="Drinking cups")return"drink";
+  if(p==="Thermoforming")return"thermo";
+  if(/split|compartment/i.test(t))return"split";
+  if(c==="Oval"||/\boval\b/i.test(t))return"oval";
+  if(c==="Rectangular"||c==="Eurotub"||/rectangular|square|eurotub/i.test(t))return"rect";
+  const f=r.facts||{};if(f.length_mm>0&&f.width_mm>0&&!(f.top_diameter_mm>0))return"rect";
+  return"round";
+}
+/* sizes a sister product shares: the same lid fits the same top */
+function stSister(r,need){
+  const lid=(/\blids? ([A-Z][A-Z0-9-]{2,})/.exec(r.title||"")||[])[1];if(!lid)return null;
+  for(const x of S.recsAll||S.recs||[]){
+    if(x===r||x.company!==r.company||!(x.title||"").includes(lid))continue;
+    const f=x.facts||{};if(need.every(k=>f[k]>0))return f;
+  }
+  return null;
+}
+function stSpec(r){
+  const f=r.facts||{},rows=stRows(r),fam=stFamily(r),t=r.title||"",code=alnum(r.code);
+  const sp={fam,code:r.code,title:t,cap:+f.capacity_ml||0,colour:"#ffffff",trans:false,view:null};
+  const colRow=((rows.find(([k])=>/^colou?rs?$/i.test(k))||[])[1]||"");
+  if(/^(mainly )?transparent(?!,? white)|^clear/i.test(colRow)||/\bclear\b/i.test(t)){sp.trans=true;sp.colour="#eef2f3";}
+  if(/^natural/i.test(colRow)||/\bnatural\b/i.test(t)){sp.trans=true;sp.colour="#efe9dc";sp.alpha=.62;}
+  if(/^red\b/i.test(colRow))sp.colour="#c3161f";
+  if(/\(black\)/i.test(t))sp.colour="#2a2a2a";
+  const V=sp.cap*1000,ml=sp.cap;  /* V in cubic millimetres for sizes, ml for the size classes */
+  let H=+f.height_mm;
+  if(!(H>0))for(const[k,v]of rows)if(/height/i.test(k)&&!/lid|stack|bottle|fill/i.test(k)){const n=stN(v);if(n>0){H=n;break;}}
+  if(fam==="lid"){
+    const L=+f.length_mm||stFind(rows,/length/i),W=+f.width_mm||stFind(rows,/width/i),D=+f.top_diameter_mm||stFind(rows,/diameter|^d1?\b/i);
+    Object.assign(sp,{kind:L>0&&W>0?(/oval/i.test(t)||/^TO/i.test(r.code)?"oval":"rect"):"round",D:D||90,L:L||D||90,W:W||D||90,H:H||(D?Math.max(7,D*.09):10),
+      paper:/paper/i.test(t),film:/film/i.test(t),dome:/reusable/i.test(t)||/^art/i.test(r.code)});
+    sp.view={az:.42,el:.78};return sp;
+  }
+  if(fam==="crate"){
+    Object.assign(sp,{L:+f.length_mm||400,W:+f.width_mm||300,H:H||250,bottles:/bottle/i.test(t)?+((/(\d+) ?x ?0?[.,]?\d/i.exec(t)||[])[1]||0):0});
+    if(sp.L<sp.W)[sp.L,sp.W]=[sp.W,sp.L];
+    sp.view={az:.55,el:.55};return sp;
+  }
+  if(fam==="net"){
+    const D=+f.top_diameter_mm||stFind(rows,/diameter/i),L=+f.length_mm,W=+f.width_mm;
+    Object.assign(sp,{kind:D>0?"round":"rect",D:D||0,L:L||D,W:W||D,H:H||10});sp.view={az:.4,el:.85};return sp;
+  }
+  if(fam==="rect"||fam==="oval"){
+    let L1=+f.length_mm||stFind(rows,/(top (outer )?length|container top length|overall length|^length l1?\b|^length\b)/i);
+    let W1=+f.width_mm||stFind(rows,/(top (outer )?width|container top width|overall width|^width w1?\b|^width\b)/i);
+    if(!(L1>0&&W1>0)){const s=stSister(r,["length_mm","width_mm"]);if(s){L1=L1>0?L1:s.length_mm;W1=W1>0?W1:s.width_mm;}}
+    if(!(L1>0&&W1>0)){const lr=stLidRow(rows);if(lr&&lr.L>0&&lr.W>0){L1=L1>0?L1:lr.L-1.6;W1=W1>0?W1:lr.W-1.6;}}
+    const square=/square/i.test(t);
+    if(L1>0&&!(W1>0))W1=square?L1:L1*(fam==="oval"?.74:.72);
+    if(W1>0&&!(L1>0))L1=square?W1:W1*(fam==="oval"?1.4:1.42);
+    let L3=stFind(rows,/bottom length/i),W3=stFind(rows,/bottom width/i);
+    const L2=stFind(rows,/^length l2|top inner length/i),W2=stFind(rows,/^width w2|top inner width/i),Db=+f.bottom_diameter_mm;
+    if(Db>0&&!(L3>0)){L3=Db;W3=square?Db:Db*(W1/L1);}
+    if(!(L1>0)){/* nothing printed: a tub of this capacity in the usual proportions */
+      const k=V>0?Math.cbrt(V/(.62*1.45*.62*.8)):110;L1=1.45*k*(square?.83:1);W1=square?L1:k;}
+    if(!(H>0)){const a=(L1-6)*(W1-6)*.86;H=V>0?stClamp(V/a/.9+8,25,400):L1*.5;}
+    if(L1<W1)[L1,W1]=[W1,L1];
+    const bucket=/bucket/i.test(t)||ml>=3500,rimW=L2>0&&L2<L1?(L1-L2)/2:stClamp(L1*(bucket?.03:.028),2.6,bucket?9:5);
+    const L2b=L1-2*rimW,W2b=W1-2*rimW,tap=bucket?.06:.085;
+    if(!(L3>0))L3=L2b-2*H*tap;if(!(W3>0))W3=W2b-2*H*tap;
+    const rc2=fam==="oval"?0:stClamp(Math.min(L2b,W2b)*(square?.16:.15),5,bucket?40:26);
+    Object.assign(sp,{kind:fam==="oval"?"oval":"rect",H,L2:L2b,W2:W2b,L3:Math.max(L3,L2b*.5),W3:Math.max(W3,W2b*.5),rc2,rc3:rc2*.85,rimW,
+      rimH:stClamp(H*.09,4,bucket?16:7),t:stClamp(L1*.008,1,2.4),bucket,square});
+  }else{
+    let Dt=+f.top_diameter_mm||stFind(rows,/top (outer )?diameter|^top diameter|^diameter d?1?\b/i);
+    if(!(Dt>0)){const s=stSister(r,["top_diameter_mm"]);if(s)Dt=s.top_diameter_mm;}
+    if(!(Dt>0)){const lr=stLidRow(rows);if(lr&&lr.D>0)Dt=lr.D-1;}
+    let Db=+f.bottom_diameter_mm||stFind(rows,/bottom (outer )?diameter/i,n=>!(Dt>0)||n<Dt);
+    const Di=stFind(rows,/top inner diameter/i,n=>Dt>0&&n<Dt);
+    const cup=/\bcup\b|glass/i.test(t)||fam==="thermo"||fam==="drink"||fam==="paper";
+    const tan=fam==="paper"?.15:fam==="drink"?.14:fam==="thermo"?(H>0&&Dt>0&&H/Dt>.9?.15:.22):/\bcup\b/i.test(t)?(H>0&&Dt>0&&H/Dt>.8?.13:.24):ml>=2000?.085:.11;
+    if(!(Dt>0))Dt=V>0?Math.cbrt(V/.4):95;
+    if(!(H>0)){/* from the capacity: the height of a tapered cup of that volume */
+      H=Dt*.7;for(let k=0;k<6;k++){const r1=Dt/2-3,r2=Db>0?Db/2-2:Math.max(r1*.45,r1-H*tan);H=V>0?stClamp(3*V/(Math.PI*(r1*r1+r1*r2+r2*r2))+4,15,500):Dt*.7;}
+    }
+    const bucket=fam==="round"&&(/bucket/i.test(t)||ml>=2000);
+    const tw=fam==="paper"?.45:fam==="thermo"?.55:fam==="drink"?.45:stClamp(Dt*.009,.9,2.4);
+    let rimW=fam==="paper"?0:fam==="drink"?.9:fam==="thermo"?stClamp(Dt*.035,2.4,4.6):Di>0?stClamp((Dt-Di)/2-tw,1.4,14):bucket?stClamp(Dt*.034,4,11):stClamp(Dt*.03,1.8,5);
+    const R2=Dt/2-rimW-(fam==="paper"?Dt*.022:0);
+    if(!(Db>0))Db=2*Math.max(R2*.42,R2-H*tan);
+    if(Db/2>R2-.4)Db=2*(R2-.4);
+    Object.assign(sp,{kind:"round",H,Dt,Db,R2,rimW,t:tw,bucket,cupLike:cup,
+      rimH:fam==="paper"?0:fam==="thermo"?.8:bucket?stClamp(H*.065,8,18):stClamp(H*.075,2.6,6.5),
+      dw:fam==="paper"&&/double wall|\bdw\b/i.test(t),wide:fam==="paper"&&Dt>H*1.2});
+    if(fam==="drink"&&/ovocup/i.test(t))sp.ovo=true;
+  }
+  /* lid on: containers and buckets that come with a lid (cups, glasses and paper cups are shown open, like the 3D Studio) */
+  const withLid=/\blids?\b/i.test(t)&&!/\bno lid|without lid/i.test(t);
+  if(withLid&&["round","rect","oval","split"].includes(fam)&&!/\bcup\b/i.test(t)){
+    const lr=stLidRow(rows);
+    sp.lid={D:lr?.D>0?lr.D:0,L:lr?.L>0?lr.L:0,W:lr?.W>0?lr.W:0,H:lr?.H>0?lr.H:0};
+  }
+  const hd=/metal handle/i.test(t)?"metal":/without handle/i.test(t)?"":/plastic handle|with handle|handle/i.test(t)?"plastic":"";
+  sp.handle=hd;sp.ears=!!hd||(sp.bucket&&ml>=2500)||(fam==="rect"&&H>=140);
+  return sp;
+}
+
+/* ---- building the product: one sheet per surface, plus lids, ears, handles and partitions ---- */
+const ST_MAT={
+  body:{tex:"label",shine:70,spec:.3,refl:.34},
+  paper:{tex:"label",shine:14,spec:.06,refl:.05,alpha:.95},
+  lid:{tex:"lid",shine:70,spec:.3,refl:.34},
+  plain:{shine:70,spec:.3,refl:.34},
+  metal:{fixed:"#a4a9ae",metal:1,shine:110,spec:.7,refl:.75,solid:true},
+};
+function stWallRows(y0,y1,ly0,ly1,n){
+  /* rows up a wall, with rows exactly at the label's lower and upper edges */
+  const ys=new Set([y0,y1]);
+  if(ly1>ly0){ys.add(ly0);ys.add(ly1);for(let k=1;k<n;k++)ys.add(ly0+(ly1-ly0)*k/n);}
+  else for(let k=1;k<n;k++)ys.add(y0+(y1-y0)*k/n);
+  return[...ys].filter(y=>y>=y0-1e-6&&y<=y1+1e-6).sort((a,b)=>a-b);
+}
+function stBuild(sp){
+  const parts=[],add=(m,mat)=>{if(m.i.length)parts.push({m,mat});};
+  let band=null,lidPlane=null;
+  const fam=sp.fam;
+  if(fam==="lid")lidPlane=stLidOnly(sp,add);
+  else if(fam==="crate")band=stCrate(sp,add);
+  else if(fam==="net")stNet(sp,add);
+  else if(fam==="paper")band=stPaper(sp,add);
+  else if(fam==="thermo"||fam==="drink")band=stThinCup(sp,add);
+  else{const o=stContainer(sp,add);band=o.band;lidPlane=o.lidPlane;}
+  const bb=[1e9,1e9,1e9,-1e9,-1e9,-1e9];
+  for(const p of parts){const v=p.m.v;for(let k=0;k<v.length;k+=9)for(let a=0;a<3;a++){if(v[k+a]<bb[a])bb[a]=v[k+a];if(v[k+a]>bb[a+3])bb[a+3]=v[k+a];}}
+  return{parts,band,lidPlane,bbox:bb};
+}
+/* injection containers, cups and buckets, round, rectangular, square or oval */
+function stContainer(sp,add){
+  const kind=sp.kind,H=sp.H,rimH=sp.rimH,t=sp.t,rimW=sp.rimW,yTop=H-rimH;
+  const sh=kind==="round"?stShape("round",{L:sp.Db,W:sp.Db,rc:sp.Db/2},{L:2*sp.R2,W:2*sp.R2,rc:sp.R2},0,yTop)
+    :stShape(kind,{L:sp.L3,W:sp.W3,rc:sp.rc3||0},{L:sp.L2,W:sp.W2,rc:sp.rc2||0},0,yTop);
+  const ly0=Math.max(2.4,H*.045),ly1=yTop-Math.max(1.2,H*.02),lab={y0:ly0,y1:ly1},floor=Math.min(3,H*.06)+t;
+  const m=stMesh(),runs=[];
+  runs.push([{c:1,y:1.1,n:[0,-1,0],ao:.55},{y:1.1,g:-3,ao:.55},{y:0,g:-1.7,ao:.6}]);
+  const wall=[{y:0,g:-1.7,ao:.6},{y:.3,g:-.45,ao:.65},{y:1.5,g:0,ao:.7}];
+  for(const y of stWallRows(1.5,yTop,ly0,ly1,10))if(y>1.5)wall.push({y,g:0,lab:y>=ly0-1e-6&&y<=ly1+1e-6,ao:stAo(y)});
+  runs.push(wall);
+  const rw=rimW;
+  runs.push([{y:yTop,g:0},{y:yTop+.5,g:rw*.55},{y:yTop+.9,g:rw}]);
+  runs.push([{y:yTop+.9,g:rw},{y:H-1.3,g:rw},{y:H-.35,g:rw-.45},{y:H,g:rw-1.3},{y:H,g:-t+.7},{y:H-.7,g:-t}]);
+  const inner=[{y:H-.7,g:-t,ao:.95}];
+  for(let k=1;k<=7;k++){const y=H-.7-(H-.7-floor-2)*k/7;inner.push({y,g:-t,ao:.48+.5*Math.pow((y-floor)/(H-floor),.65)});}
+  inner.push({y:floor+.6,g:-t-.8,ao:.46},{y:floor,g:-t-2.2,ao:.45});
+  runs.push(inner);
+  runs.push([{y:floor,g:-t-2.2,ao:.45},{c:1,y:floor,n:[0,1,0],ao:.42}]);
+  add(stSheet(m,sh,runs,lab),ST_MAT.body);
+  if(sp.fam==="split"){const b=stMesh(),w=kind==="round"?2*sp.R2-2*t:sp.W2;stBox(b,0,(floor+H-6)/2,0,1.6,H-6-floor,w-1,Math.PI/2,.8);add(b,ST_MAT.plain);}
+  /* ears and handle */
+  const yE=yTop-Math.max(7,H*.05),RE=kind==="round"?stDims(sh,yE).L/2:stDims(sh,yE).L/2;
+  if(sp.ears){
+    const e=stMesh(),ew=Math.max(6,(sp.Dt||sp.L2)*.03),eh=Math.max(12,H*.075);
+    for(const s of[-1,1])stBox(e,s*(RE+ew*.42),yE,0,ew,eh,ew*1.7,0,.9);
+    add(e,ST_MAT.plain);
+    if(sp.handle){
+      const hm=stMesh(),R=RE+ew*.75,drop=Math.min(H*.16,R*.5),path=[];
+      for(let k=0;k<=48;k++){const ph=Math.PI*k/48,depth=kind==="round"?R+3:(sp.W2/2+ew*.9);path.push([Math.cos(ph)*R,yE-drop*Math.sin(ph),-Math.sin(ph)*depth]);}
+      const metal=sp.handle==="metal",r0=metal?Math.max(1.3,R*.011):Math.max(2.4,R*.028);
+      stTube(hm,path,r0,metal?10:12,.95);add(hm,metal?ST_MAT.metal:ST_MAT.plain);
+      if(metal){const g=stMesh(),gp=path.slice(17,32);stTube(g,gp,Math.max(3.4,R*.03),14,.95);add(g,ST_MAT.plain);}
+    }
+  }
+  /* the lid on top */
+  let lidPlane=null;
+  if(sp.lid){
+    const lo=kind==="round"?{L:2*(sp.R2+rw),W:2*(sp.R2+rw)}:{L:sp.L2+2*rw,W:sp.W2+2*rw};
+    const LL=Math.max(sp.lid.D||sp.lid.L||0,lo.L+1.2),LW=Math.max(sp.lid.D||sp.lid.W||0,lo.W+1.2);
+    const ov=Math.max(.5,(LL-lo.L)/2),lh=sp.lid.H||stClamp(lo.L*.075,6,22);
+    const yT=H+Math.max(1.6,Math.min(lh-rimH*.85,lh*.55)),ys=yT-lh;
+    const rc=kind==="round"?LL/2:stClamp((sp.rc2||0)+rw+ov,3,Math.min(LL,LW)/2-.5);
+    const lsh=stShape(kind,{L:LL,W:LW,rc},{L:LL,W:LW,rc},0,1,kind==="rect"?136:144);
+    const recess=stClamp(Math.min(LL,LW)*.07,3,14),inset=Math.min(1.2,lh*.12);
+    const lm=stMesh();
+    stSheet(lm,lsh,[
+      [{y:yT-1.8,g:-1.6,ao:.6},{y:ys+.6,g:-1.6,ao:.6},{y:ys,g:-1,ao:.7},{y:ys,g:0,ao:.75}],
+      [{y:ys,g:0,ao:.8},{y:ys+.6,g:.15,ao:.85},{y:yT-1.6,g:.15},{y:yT-.45,g:-.35},{y:yT,g:-1.4},{y:yT,g:-recess}],
+      [{y:yT,g:-recess},{y:yT-inset,g:-recess-inset*.8}],
+      [{y:yT-inset,g:-recess-inset*.8,pl:1},{y:yT-inset,g:-recess-inset*.8-(Math.min(LL,LW)/2-recess)*.5,pl:1},{c:1,y:yT-inset,n:[0,1,0],pl:1}]
+    ],{y0:0,y1:1,plane:{w:LL-2*recess,d:LW-2*recess}});
+    add(lm,ST_MAT.lid);
+    lidPlane={w:LL-2*recess,d:LW-2*recess};
+    /* tamper-evident tabs round a bucket's lid */
+    if(sp.bucket&&kind==="round"){const tb=stMesh(),n=18,R=LL/2+.4;for(let k=0;k<n;k++){const a=2*Math.PI*(k+.5)/n;stBox(tb,-Math.sin(a)*R,ys+lh*.32,-Math.cos(a)*R,Math.max(5,R*.07),lh*.5,1.4,a,.85);}add(tb,ST_MAT.plain);}
+  }
+  const yb=(ly0+ly1)/2;
+  return{band:{P:sh.P,h:ly1-ly0,front:kind==="round"?sh.P*.3:Math.max(10,stDims(sh,yb).L-2*(stDims(sh,yb).rc||0)),kind},lidPlane};
+}
+/* thermoformed cups and drinking glasses: thin walls, a flange or a rolled rim, a stacking band under it */
+function stThinCup(sp,add){
+  const H=sp.H,t=sp.t,thermo=sp.fam==="thermo",band=thermo?Math.min(11,H*.16):0;
+  const yW=H-(thermo?band+.8:2.2);
+  const sh=stShape("round",{L:sp.Db,W:sp.Db,rc:sp.Db/2},{L:2*sp.R2,W:2*sp.R2,rc:sp.R2},0,yW);
+  const ly0=Math.max(3,H*.05),ly1=yW-(thermo?.6:4),lab={y0:ly0,y1:ly1},m=stMesh(),runs=[];
+  runs.push([{c:1,y:2.2,n:[0,-1,0],ao:.55},{y:2.2,g:-4,ao:.55},{y:0,g:-2.2,ao:.6}]);
+  const wall=[{y:0,g:-2.2,ao:.6},{y:.4,g:-.8,ao:.64},{y:2.2,g:0,ao:.7}];
+  const bulge=sp.ovo?sp.R2*.07:0;
+  for(const y of stWallRows(2.2,yW,ly0,ly1,12))if(y>2.2)wall.push({y,g:bulge*Math.sin(Math.PI*stClamp((y-2)/(yW-2),0,1)),lab:y>=ly0-1e-6&&y<=ly1+1e-6,ao:stAo(y)});
+  runs.push(wall);
+  if(thermo){
+    runs.push([{y:yW,g:0},{y:yW+.7,g:.9}]);
+    runs.push([{y:yW+.7,g:.9},{y:H-.8,g:.9},{y:H-.75,g:sp.rimW},{y:H-.25,g:sp.rimW+.25},{y:H,g:sp.rimW-.4},{y:H,g:.9-t},{y:H-.9,g:.9-t-.1}]);
+    runs.push([{y:H-.9,g:.9-t-.1,ao:.95},{y:yW,g:.9-t-.1,ao:.9},{y:yW-.7,g:-t,ao:.88}]);
+  }else{
+    runs.push([{y:yW,g:0},{y:H-1.2,g:.15},{y:H-.6,g:.95},{y:H-.05,g:.6},{y:H,g:-.1},{y:H-.6,g:-t-.15},{y:H-1.4,g:-t}]);
+  }
+  const top=thermo?yW-.7:H-1.4,inner=[{y:top,g:-t,ao:.9}],fl=2.6;
+  for(let k=1;k<=8;k++){const y=top-(top-fl-1.5)*k/8;inner.push({y,g:-t+bulge*Math.sin(Math.PI*stClamp((y-2)/(yW-2),0,1)),ao:.48+.5*Math.pow((y-fl)/(H-fl),.6)});}
+  inner.push({y:fl,g:-t-1.8,ao:.45});
+  runs.push(inner);
+  runs.push([{y:fl,g:-t-1.8,ao:.45},{c:1,y:fl,n:[0,1,0],ao:.42}]);
+  add(stSheet(m,sh,runs,lab),ST_MAT.body);
+  return{P:sh.P,h:ly1-ly0,front:sh.P*.3,kind:"round"};
+}
+/* paper cups: a cone with a rolled rim, the bottom tucked in; double wall: an outer sleeve carries the print */
+function stPaper(sp,add){
+  const H=sp.H,rc=stClamp(sp.Dt*.021,1.3,2.2),R2=sp.Dt/2-rc*1.7,yW=H-rc*1.4;
+  const sh=stShape("round",{L:sp.Db,W:sp.Db,rc:sp.Db/2},{L:2*R2,W:2*R2,rc:R2},0,yW);
+  const dw=sp.dw,ly0=dw?6:Math.max(5,H*.07),ly1=dw?yW-6:yW-2.2,lab={y0:ly0,y1:ly1},m=stMesh(),runs=[];
+  const foot=sp.wide?4:Math.min(8,H*.09);
+  runs.push([{c:1,y:foot,n:[0,-1,0],ao:.5},{y:foot,g:-2.4,ao:.5}]);
+  runs.push([{y:foot,g:-2.4,ao:.5},{y:1.6,g:-2.3,ao:.55},{y:.3,g:-1.7,ao:.6},{y:0,g:-.9,ao:.62},{y:.6,g:0,ao:.66}]);
+  const wall=[{y:.6,g:0,ao:.66}];
+  for(const y of stWallRows(.6,yW,dw?-1:ly0,dw?-2:ly1,12))if(y>.6)wall.push({y,g:0,lab:!dw&&y>=ly0-1e-6&&y<=ly1+1e-6,ao:stAo(y)});
+  runs.push(wall);
+  const cur=[];for(let a=-150;a<=150;a+=20){const r=a*Math.PI/180;cur.push({y:H-rc+rc*Math.sin(r),g:rc*.9+rc*Math.cos(r)});}
+  runs.push([{y:yW,g:0}].concat(cur.map(p=>({y:Math.min(H,p.y),g:p.g})).filter(p=>p.y>yW-rc)));
+  const inner=[{y:H-rc*.6,g:-.45,ao:.95}];
+  for(let k=1;k<=8;k++){const y=H-rc*.6-(H-rc*.6-foot-2)*k/8;inner.push({y,g:-.45,ao:.5+.48*Math.pow((y-foot)/(H-foot),.6)});}
+  inner.push({y:foot+.5,g:-1.4,ao:.45});runs.push(inner);
+  runs.push([{y:foot+.5,g:-1.4,ao:.44},{c:1,y:foot+.5,n:[0,1,0],ao:.42}]);
+  add(stSheet(m,sh,runs,lab),ST_MAT.paper);
+  if(dw){
+    const s=stMesh(),y0=2,y1=yW-3.5,sv=[{y:y0,g:1.2,ao:.7},{y:y0+.2,g:1.8,ao:.72}];
+    for(const y of stWallRows(y0+.2,y1,ly0,ly1,12))if(y>y0+.2)sv.push({y,g:1.8,lab:y>=ly0-1e-6&&y<=ly1+1e-6,ao:stAo(y)});
+    stSheet(s,sh,[[{y:y0+.6,g:.5,ao:.6},{y:y0,g:1.2,ao:.65}],sv,[{y:y1,g:1.8},{y:y1+.5,g:1.2},{y:y1+.3,g:.4}]],lab);
+    add(s,ST_MAT.paper);
+  }
+  return{P:sh.P*(dw?1.02:1),h:ly1-ly0,front:sh.P*.3,kind:"round"};
+}
+/* a lid on its own, lying on its rim */
+function stLidOnly(sp,add){
+  const kind=sp.kind,L=kind==="round"?sp.D:sp.L,W=kind==="round"?sp.D:sp.W,h=stClamp(sp.H,4,40),dome=sp.dome?Math.min(h*.6,L*.12):0;
+  const rc=kind==="round"?L/2:stClamp(Math.min(L,W)*.16,4,30);
+  const sh=stShape(kind,{L,W,rc},{L,W,rc},0,1,kind==="rect"?136:144),recess=stClamp(Math.min(L,W)*.08,3,12),m=stMesh();
+  const top=h-dome;
+  const runs=[
+    [{y:top-1.8,g:-1.6,ao:.6},{y:.6,g:-1.6,ao:.6},{y:0,g:-1,ao:.7},{y:0,g:0,ao:.75}],
+    [{y:0,g:0,ao:.8},{y:.6,g:.1,ao:.84},{y:top-1.4,g:.1},{y:top-.4,g:-.35},{y:top,g:-1.4},{y:top,g:-recess}],
+  ];
+  if(dome)runs.push([{y:top,g:-recess},{y:top+dome*.75,g:-recess-(Math.min(L,W)/2-recess)*.35,pl:1},{y:top+dome,g:-recess-(Math.min(L,W)/2-recess)*.75,pl:1},{c:1,y:top+dome,n:[0,1,0],pl:1}]);
+  else runs.push([{y:top,g:-recess},{y:top-.9,g:-recess-.8}],[{y:top-.9,g:-recess-.8,pl:1},{y:top-.9,g:-recess-.8-(Math.min(L,W)/2-recess)*.5,pl:1},{c:1,y:top-.9,n:[0,1,0],pl:1}]);
+  stSheet(m,sh,runs,{y0:0,y1:1,plane:{w:L-2*recess,d:W-2*recess}});
+  add(m,sp.paper?ST_MAT.paper:ST_MAT.lid);
+  return{w:L-2*recess,d:W-2*recess};
+}
+/* crates: open boxes with vents, a solid band at the top for the print; bottle crates have partitions */
+function stCrate(sp,add){
+  const L=sp.L,W=sp.W,H=sp.H,t=3,rc=Math.min(L,W)*.06,yTop=H-6;
+  const sh=stShape("rect",{L:L-6,W:W-6,rc},{L,W,rc},0,yTop,152);
+  const vy1=H*.62,ly0=vy1+6,ly1=yTop-4,lab={y0:ly0,y1:ly1},hl={y0:2,y1:vy1};
+  const m=stMesh(),v=stMesh(),cols=Math.round(sh.P/26),rows=Math.max(3,Math.round(vy1/38));
+  stSheet(m,sh,[[{c:1,y:2,n:[0,-1,0],ao:.5},{y:2,g:-4,ao:.5},{y:0,g:-2,ao:.55},{y:0,g:0,ao:.6}]],null);
+  const wl=[];for(let k=0;k<=6;k++){const y=k===0?0:vy1*k/6;wl.push({y,g:0,lab:1,ao:stAo(y)});}
+  const wi=[];for(let k=6;k>=0;k--){const y=k===0?4:vy1*k/6;wi.push({y,g:-t,lab:1,ao:.55+.4*y/H});}
+  stSheet(v,sh,[wl,wi],hl);
+  const up=[{y:vy1,g:0}];for(const y of stWallRows(vy1,yTop,ly0,ly1,4))if(y>vy1)up.push({y,g:0,lab:y>=ly0-1e-6&&y<=ly1+1e-6});
+  stSheet(m,sh,[up,[{y:yTop,g:0},{y:yTop+.6,g:2.2}],[{y:yTop+.6,g:2.2},{y:H-.6,g:2.2},{y:H,g:1.4},{y:H,g:-t+.4},{y:H-.6,g:-t}],[{y:H-.6,g:-t,ao:.9},{y:vy1,g:-t,ao:.75}],[{y:4,g:-t-1,ao:.5},{c:1,y:4,n:[0,1,0],ao:.5}]],lab);
+  add(m,ST_MAT.body);add(v,Object.assign({},ST_MAT.plain,{holes:[1,cols,rows,.97]}));
+  /* hand holes on the short sides */
+  const hh=stMesh();for(const s of[-1,1])stBox(hh,s*(L/2+.2),yTop-22,0,1.2,26,W*.34,0,.35);add(hh,{fixed:"#3a3a3a",solid:true,shine:20,spec:.05,refl:.05});
+  if(sp.bottles){
+    const n=sp.bottles,c=n%6===0?6:5,rr=Math.round(n/c),p=stMesh(),ph=H*.58;
+    for(let i=1;i<c;i++)stBox(p,-L/2+t+(L-2*t)*i/c,ph/2+4,0,1.6,ph,W-2*t-2,0,.7);
+    for(let j=1;j<rr;j++)stBox(p,0,ph/2+4,-W/2+t+(W-2*t)*j/rr,L-2*t-2,ph,1.6,0,.7);
+    add(p,ST_MAT.plain);
+  }
+  return{P:sh.P,h:ly1-ly0,front:L*.6,kind:"rect"};
+}
+/* nets: a perforated plate with a rim (round bucket inserts), or a basket */
+function stNet(sp,add){
+  const kind=sp.kind,L=kind==="round"?sp.D:sp.L,W=kind==="round"?sp.D:sp.W,H=sp.H,rc=kind==="round"?L/2:Math.min(L,W)*.12;
+  const basket=H>40;
+  const sh=stShape(kind,{L:basket?L*.86:L,W:basket?W*.86:W,rc:basket?rc*.86:rc},{L,W,rc},0,H,kind==="rect"?120:144),m=stMesh(),g=stMesh();
+  const cols=Math.round(sh.P/7);
+  if(basket)stSheet(m,sh,[[{y:H-4,g:0},{y:H,g:0},{y:H,g:-2.5},{y:H-4,g:-2.5}],[{y:0,g:-2.5},{y:0,g:0},{y:3,g:0},{y:3,g:-1.2}]],null);
+  else stSheet(m,sh,[[{y:0,g:0},{y:H,g:0},{y:H,g:-2.5},{y:0,g:-2.5}]],null);
+  add(m,ST_MAT.plain);
+  if(basket){
+    stSheet(g,sh,[[{y:3,g:0,lab:1},{y:H-4,g:0,lab:1}],[{y:H-4,g:-1.2,lab:1},{y:3,g:-1.2,lab:1}]],{y0:3,y1:H-4});
+    add(g,Object.assign({},ST_MAT.plain,{holes:[1,cols,Math.round(H/7),.97]}));
+  }
+  /* the plate: rings of holes as a radial grid */
+  const pm=stMesh(),ps=stShape(kind,{L:L-4,W:W-4,rc:Math.max(.5,rc-2)},{L:L-4,W:W-4,rc:Math.max(.5,rc-2)},0,1,kind==="rect"?120:144);
+  const yP=basket?2:H*.5,rr=[];for(let k=0;k<=10;k++)rr.push({y:yP,g:-(Math.min(L,W)/2-2)*k/10,lab:1});
+  rr[10]={c:1,y:yP,n:[0,1,0],lab:1};
+  stSheet(pm,ps,[rr],{y0:yP-.0001,y1:yP+.0001});
+  for(let k=0;k<pm.v.length;k+=9){const i=k/9,ring=Math.floor(i/(ps.N+1));pm.v[k+7]=ring/10;}
+  add(pm,Object.assign({},ST_MAT.plain,{holes:[1,Math.round(ps.P/9),10,.97]}));
+}
+/* ---- labels: example artworks drawn for each product's own wrap, and the person's own label fitted to it ----
+   A label picture covers the whole way round (its width) and the wall from base to rim (its height). Pictures are
+   drawn in millimetres, so a circle on the artwork stays a circle on the pack; the front of the pack is the middle. */
+function stRand(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function stBandCanvas(band,maxW){
+  const W=maxW||2048,P=band.P,h=band.h,H=Math.max(64,Math.min(2048,Math.round(W*h/P)));
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");x.setTransform(W/P,0,0,H/h,0,0);
+  return{c,x,P,h};
+}
+const ST_FONT='"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif';
+function stWord(x,text,cx,cy,size,opt){
+  opt=opt||{};x.save();x.font=(opt.weight||800)+" "+size+"px "+(opt.serif?'Georgia,"Times New Roman",serif':ST_FONT);
+  x.textAlign="center";x.textBaseline="middle";
+  if(opt.track){x.letterSpacing=opt.track+"px";}
+  if(opt.stroke){x.lineJoin="round";x.lineWidth=opt.strokeW||size*.12;x.strokeStyle=opt.stroke;x.strokeText(text,cx,cy);}
+  x.fillStyle=opt.fill||"#fff";x.fillText(text,cx,cy);x.restore();
+}
+/* the wordmark repeats round the pack: big on the front, smaller on the back */
+function stMarks(P,front){const r=[{x:P/2,k:1}];if(P>front*2.4){r.push({x:0,k:.62},{x:P,k:.62});}return r;}
+const ST_ARTS=[
+  {id:"fresh",name:["Fresh","Φρέσκο"],bg:"#eaf4fd",draw(x,P,h,front){
+    const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#d9ecfb");x.fillStyle=g;x.fillRect(0,0,P,h);
+    const wave=(y0,amp,len,col)=>{x.beginPath();x.moveTo(0,h);for(let s=0;s<=P;s+=2)x.lineTo(s,y0+amp*Math.sin(2*Math.PI*s/len));x.lineTo(P,h);x.closePath();x.fillStyle=col;x.fill();};
+    wave(h*.72,h*.05,Math.max(30,P/Math.round(P/60)),"#8ec5ef");wave(h*.8,h*.045,Math.max(26,P/Math.round(P/45)),"#1f4e9c");
+    const fs=Math.min(h*.2,front*.13);
+    for(const m of stMarks(P,front)){stWord(x,"YOUR BRAND",m.x,h*.36,fs*m.k,{fill:"#123c7c"});stWord(x,"fresh & creamy",m.x,h*.36+fs*.95*m.k,fs*.42*m.k,{fill:"#3b77c4",weight:600});}
+    x.fillStyle="#123c7c";const r=stRand(7);for(let k=0;k<Math.round(P/40);k++){const cx=r()*P,cy=h*(.08+.12*r());x.beginPath();x.arc(cx,cy,Math.max(.6,h*.012),0,7);x.fill();}
+  }},
+  {id:"citrus",name:["Citrus","Εσπεριδοειδή"],bg:"#ffb02e",draw(x,P,h,front){
+    const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#ffd84a");g.addColorStop(1,"#ff8a1c");x.fillStyle=g;x.fillRect(0,0,P,h);
+    const r=stRand(11),n=Math.max(4,Math.round(P/(h*.9)));
+    for(let k=0;k<n;k++){const cx=(k+.5)*P/n+(r()-.5)*h*.3,cy=h*(r()<.5?.18:.82)+(r()-.5)*h*.1,R=h*(.22+.1*r());
+      x.fillStyle="#fff7d6";x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle=k%2?"#ffb000":"#ffd23f";x.beginPath();x.arc(cx,cy,R*.86,0,7);x.fill();
+      x.strokeStyle="#fff7d6";x.lineWidth=R*.07;for(let s=0;s<8;s++){const a=s*Math.PI/4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R*.86,cy+Math.sin(a)*R*.86);x.stroke();}}
+    const fs=Math.min(h*.22,front*.14);
+    for(const m of stMarks(P,front)){stWord(x,"YOUR BRAND",m.x,h*.5,fs*m.k,{fill:"#fff",stroke:"#c2410c",strokeW:fs*.16*m.k});}
+  }},
+  {id:"mosaic",name:["Mosaic","Μωσαϊκό"],bg:"#12355b",draw(x,P,h,front){
+    const cols=["#0f7c8c","#12355b","#ff6b5b","#f2c14e","#f7f1e3","#1b998b"],r=stRand(5),s=Math.max(h/4,8);
+    for(let i=0;i*s<P+s;i++)for(let j=0;j*s<h+s;j++){const X=i*s,Y=j*s;
+      x.fillStyle=cols[Math.floor(r()*cols.length)];x.beginPath();x.moveTo(X,Y);x.lineTo(X+s,Y);x.lineTo(X,Y+s);x.fill();
+      x.fillStyle=cols[Math.floor(r()*cols.length)];x.beginPath();x.moveTo(X+s,Y);x.lineTo(X+s,Y+s);x.lineTo(X,Y+s);x.fill();}
+    const fs=Math.min(h*.18,front*.12);
+    for(const m of stMarks(P,front)){const w=fs*6.2*m.k,hh=fs*2.1*m.k;x.fillStyle="#fffaf0";x.beginPath();
+      if(x.roundRect)x.roundRect(m.x-w/2,h/2-hh/2,w,hh,hh/2);else x.rect(m.x-w/2,h/2-hh/2,w,hh);x.fill();
+      stWord(x,"YOUR BRAND",m.x,h/2,fs*m.k,{fill:"#12355b"});}
+  }},
+  {id:"botanical",name:["Botanical","Βοτανικό"],bg:"#0f3d2e",draw(x,P,h,front){
+    x.fillStyle="#0f3d2e";x.fillRect(0,0,P,h);
+    const r=stRand(3);x.strokeStyle="#c9a45c";x.lineCap="round";
+    for(let k=0;k<Math.round(P/(h*.35));k++){
+      const bx=r()*P,by=h*(.15+.7*r()),len=h*(.25+.25*r()),a=-Math.PI/2+(r()-.5)*1.4;x.lineWidth=Math.max(.35,h*.008);
+      x.beginPath();x.moveTo(bx,by);const ex=bx+Math.cos(a)*len,ey=by+Math.sin(a)*len;x.quadraticCurveTo(bx+Math.cos(a+.5)*len*.5,by+Math.sin(a+.5)*len*.5,ex,ey);x.stroke();
+      for(let q=1;q<=4;q++){const t=q/5,px=bx+(ex-bx)*t,py=by+(ey-by)*t,s=(q%2?1:-1),la=a+s*.9,ll=len*.28*(1-t*.4);
+        x.beginPath();x.ellipse(px+Math.cos(la)*ll*.5,py+Math.sin(la)*ll*.5,ll*.5,ll*.16,la,0,7);x.stroke();}}
+    const fs=Math.min(h*.2,front*.13);
+    for(const m of stMarks(P,front)){x.fillStyle="#0f3d2e";x.fillRect(m.x-fs*3.4*m.k,h/2-fs*1.15*m.k,fs*6.8*m.k,fs*2.3*m.k);
+      x.strokeStyle="#c9a45c";x.lineWidth=Math.max(.3,fs*.05);x.strokeRect(m.x-fs*3.2*m.k,h/2-fs*m.k,fs*6.4*m.k,fs*2*m.k);
+      stWord(x,"Your Brand",m.x,h/2,fs*1.05*m.k,{fill:"#f3e6c4",serif:true,weight:700});}
+  }},
+  {id:"retro",name:["Retro","Ρετρό"],bg:"#f6eedf",draw(x,P,h,front){
+    x.fillStyle="#f6eedf";x.fillRect(0,0,P,h);
+    const cs=["#e63946","#f4a261","#e9c46a","#2a9d8f","#264653"],bw=h*.13;
+    x.save();x.lineWidth=bw;x.lineCap="butt";
+    for(let k=0;k<cs.length;k++){x.strokeStyle=cs[k];x.beginPath();for(let s=-h;s<=P+h;s+=2){const y=h*.62+k*bw*1.02+h*.14*Math.sin(2*Math.PI*s/Math.max(h*3,P/Math.round(P/(h*3))));s===-h?x.moveTo(s,y):x.lineTo(s,y);}x.stroke();}
+    x.restore();
+    const fs=Math.min(h*.17,front*.11);
+    for(const m of stMarks(P,front)){const R=Math.min(h*.36,fs*2.8)*m.k;x.fillStyle="#264653";x.beginPath();x.arc(m.x,h*.38,R,0,7);x.fill();
+      x.strokeStyle="#f6eedf";x.lineWidth=R*.06;x.beginPath();x.arc(m.x,h*.38,R*.86,0,7);x.stroke();
+      stWord(x,"YOUR",m.x,h*.38-R*.24,R*.36,{fill:"#f6eedf"});stWord(x,"BRAND",m.x,h*.38+R*.2,R*.42,{fill:"#e9c46a"});}
+  }},
+  {id:"kraft",name:["Kraft","Kraft"],bg:"#b98b5a",draw(x,P,h,front){
+    x.fillStyle="#b98b5a";x.fillRect(0,0,P,h);
+    const r=stRand(9);for(let k=0,n=Math.min(9000,P*h/6);k<n;k++){x.fillStyle=r()<.5?"rgba(90,60,30,.10)":"rgba(255,240,210,.10)";x.fillRect(r()*P,r()*h,.4+r()*1.4,.25);}
+    const fs=Math.min(h*.16,front*.1);
+    for(const m of stMarks(P,front)){const R=Math.min(h*.4,fs*3)*m.k;x.strokeStyle="#1f1a14";x.lineWidth=R*.07;
+      x.beginPath();x.arc(m.x,h/2,R,0,7);x.stroke();x.beginPath();x.arc(m.x,h/2,R*.8,0,7);x.stroke();
+      stWord(x,"YOUR BRAND",m.x,h/2-R*.1,R*.3,{fill:"#1f1a14"});stWord(x,"100% NATURAL",m.x,h/2+R*.3,R*.15,{fill:"#1f1a14",weight:700});}
+    x.fillStyle="#1f1a14";for(let s=front*.9;s<P;s+=front*1.8){x.fillRect(P/2+s-.15,h*.15,.3,h*.7);x.fillRect(P/2-s-.15,h*.15,.3,h*.7);}
+  }}
+];
+function stArtCanvas(art,band){
+  const b=stBandCanvas(band);art.draw(b.x,b.P,b.h,band.front);return b.c;
+}
+/* the lid top in the label's colours: its background with the wordmark in the middle */
+function stLidCanvas(bg,mark,plane){
+  const W=512,H=Math.max(64,Math.round(512*plane.d/plane.w)),c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");x.fillStyle=bg;x.fillRect(0,0,W,H);
+  if(mark)stWord(x,"YOUR BRAND",W/2,H/2,Math.min(H*.2,W*.1),{fill:mark});
+  return c;
+}
+/* a tile picture: the front of the artwork */
+function stThumb(src,band,w,h){
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  const fw=Math.min(band.P,Math.max(band.front*1.3,band.h*w/h)),sx=(band.P/2-fw/2)/band.P*src.width,sw=fw/band.P*src.width;
+  const sh=src.height,scale=Math.min(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+  x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(src,sx,0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
+  return c.toDataURL("image/png");
+}
+/* The person's own label (Copilot's flat artwork, or their file as it is), fitted round this product:
+   a picture as wide as the wrap is stretched round it; a front label sits on the front, at its own proportions, and
+   its background colour is carried round the back. Margins and a plain background around the artwork are trimmed. */
+function stEdge(cv){
+  /* the colour round the edge of a picture, and how much of the edge it covers */
+  const W=cv.width,H=cv.height,d=cv.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data,tally=new Map();let clear=0,n=0;
+  const take=(i,j)=>{const p=(j*W+i)*4;n++;if(d[p+3]<40){clear++;return;}const k=(d[p]>>4)<<8|(d[p+1]>>4)<<4|(d[p+2]>>4);const t=tally.get(k)||[0,0,0,0];t[0]++;t[1]+=d[p];t[2]+=d[p+1];t[3]+=d[p+2];tally.set(k,t);};
+  const st=Math.max(1,Math.round((W+H)/500));
+  for(let i=0;i<W;i+=st){take(i,0);take(i,H-1);}for(let j=0;j<H;j+=st){take(0,j);take(W-1,j);}
+  let best=null;for(const t of tally.values())if(!best||t[0]>best[0])best=t;
+  const rgb=best?[best[1]/best[0],best[2]/best[0],best[3]/best[0]].map(Math.round):[255,255,255];
+  return{rgb,hex:"#"+rgb.map(v=>v.toString(16).padStart(2,"0")).join(""),share:best?best[0]/n:0,clear:clear/n,d,W,H};
+}
+function stTrim(im){
+  const s=Math.min(1,2400/Math.max(im.width||im.naturalWidth,im.height||im.naturalHeight)),W=Math.max(1,Math.round((im.width||im.naturalWidth)*s)),H=Math.max(1,Math.round((im.height||im.naturalHeight)*s));
+  const c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d",{willReadFrequently:true}).drawImage(im,0,0,W,H);
+  const e=stEdge(c),d=e.d,transparent=e.clear>.5,page=!transparent&&e.share>.5&&e.rgb.every(v=>v>232);
+  if(!transparent&&!page)return{c,bg:e.share>.55?e.hex:null,transparent:false};
+  /* trim a transparent surround, or the white page round a label */
+  const isBg=p=>transparent?d[p+3]<40:(d[p+3]<40||Math.abs(d[p]-e.rgb[0])+Math.abs(d[p+1]-e.rgb[1])+Math.abs(d[p+2]-e.rgb[2])<40);
+  let l=W,t=H,r=-1,b=-1;
+  for(let j=0;j<H;j++)for(let i=0,p=j*W*4;i<W;i++,p+=4)if(!isBg(p)){if(i<l)l=i;if(i>r)r=i;if(j<t)t=j;if(j>b)b=j;}
+  if(r<l||b<t)return{c,bg:null,transparent};
+  const o=document.createElement("canvas");o.width=r-l+1;o.height=b-t+1;o.getContext("2d",{willReadFrequently:true}).drawImage(c,l,t,o.width,o.height,0,0,o.width,o.height);
+  if(transparent)return{c:o,bg:null,transparent:true};
+  /* the label's own background, when its edge is one colour (a green label on a white page: green) */
+  const e2=stEdge(o);
+  return{c:o,bg:e2.share>.55&&e2.clear<.3?e2.hex:null,transparent:false};
+}
+function stFit(im,band){
+  const tr=stTrim(im),src=tr.c,ar=src.width/src.height,A=band.P/band.h,b=stBandCanvas(band),x=b.x;
+  x.imageSmoothingQuality="high";
+  /* as wide as the wrap: it goes all the way round */
+  if(ar>=A*.6){x.drawImage(src,0,0,b.P,b.h);return{c:b.c,bg:tr.bg,wrap:true};}
+  /* a front label: on the front at its own proportions, its background colour carried round the pack */
+  if(tr.bg){x.fillStyle=tr.bg;x.fillRect(0,0,b.P,b.h);}
+  let hh=b.h*(tr.bg?1:.9),ww=hh*ar;const maxW=Math.min(band.front*(tr.bg?1.15:.96),b.P*.5);
+  if(ww>maxW){ww=maxW;hh=ww/ar;}
+  x.drawImage(src,b.P/2-ww/2,b.h/2-hh/2,ww,hh);
+  return{c:b.c,bg:tr.bg,wrap:false};
+}
+/* ---- the studio on the Explorer product page ---- */
+const ST_LOGO=`<svg class="st-logo" viewBox="0 0 196 26" aria-label="Thrace Group" role="img"><path d="M6 2h26l-6 22H0z" fill="#d6222f"/><path d="M15.5 6.2h11.2l-3.7 13.6H11.8z" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M4.4 12.4h9.3" stroke="#fff" stroke-width="2.6"/><text x="38" y="20.5" font-family="${ST_FONT.replace(/"/g,"'")}" font-weight="800" font-size="19.5" letter-spacing="-.2" fill="#4a4a4a">THRACE</text><text x="119" y="20.5" font-family="${ST_FONT.replace(/"/g,"'")}" font-weight="800" font-size="19.5" letter-spacing="-.2" fill="#9b9b9b">GROUP</text></svg>`;
+const ST_IC={
+  hand:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4a1.5 1.5 0 0 1 3 0v7.5"/><path d="M14 11.5V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15"/><path d="M3 4l1.6 1.6M5.8 2l.4 2.2M2 7.2l2.2.3"/></svg>`,
+  reset:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 3.5v4.6h4.6"/></svg>`,
+  cam:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.3l1.5-2.2h5.4l1.5 2.2h2.3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>`,
+  down:`<svg class="st-chev" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,
+  right:`<svg class="st-chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`,
+  photo:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17.5l5-5 4 4 2.5-2.5 5.5 5"/></svg>`,
+  pdf:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l4.5 4.6v13.8H6z"/><path d="M14 2.8v4.6h4.5M8.8 12h6.4M8.8 15h6.4M8.8 18h4"/></svg>`,
+  check:`<svg class="st-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#a4142c" stroke="#fff" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  bin:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg>`
+};
+function stBoxHTML(r){
+  return`<div class="st-box" data-studio="${esc(r.id)}">${ST_LOGO}<div class="st-stage" role="img" aria-label="${esc(tx("stAria",r.code))}"></div>
+<div class="st-hint">${ST_IC.hand}<span>${esc(tx("stHint"))}</span></div>
+<div class="st-tools"><button type="button" class="st-btn" data-st="reset" aria-label="${esc(tx("stReset"))}" title="${esc(tx("stReset"))}">${ST_IC.reset}</button><button type="button" class="st-btn" data-st="shot" aria-label="${esc(tx("stShot"))}" title="${esc(tx("stShot"))}">${ST_IC.cam}</button></div>
+<div class="st-wait" aria-hidden="true"><span class="spin"></span></div></div>`;
+}
+function stLabelHTML(r){
+  const id=esc(r.id);
+  return`<details class="st-lab"><summary><span>${esc(tx("stLabel"))}</span>${ST_IC.down}</summary><div class="st-lab-b">
+<details class="st-opt" data-opt="ex"><summary><span>${esc(tx("stExample"))}</span>${ST_IC.right}</summary><div class="st-opt-b">
+<div class="st-arts" data-arts="${id}" role="radiogroup" aria-label="${esc(tx("stArtwork"))}"></div>
+<div class="st-scene"><div class="st-sh">${esc(tx("stColour"))}</div>
+<div class="st-mats" role="radiogroup"><button type="button" class="st-mat" data-mat="0">${esc(tx("stOpaque"))}</button><button type="button" class="st-mat" data-mat="1">${esc(tx("stTransl"))}</button></div>
+<div class="st-sws" role="radiogroup" aria-label="${esc(tx("stColour"))}">${ST_SCENE.map(c=>`<button type="button" class="st-sw" data-col="${c}" style="background:${c}" aria-label="${c}" title="${c}"></button>`).join("")}<label class="st-sw st-pick" title="${esc(tx("stCustom"))}"><input type="color" value="#ffffff" data-colpick aria-label="${esc(tx("stCustom"))}"><span aria-hidden="true">+</span></label></div></div>
+</div></details>
+<details class="st-opt" data-opt="own"><summary><span>${esc(tx("stOwn"))}</span>${ST_IC.right}</summary><div class="st-opt-b">
+<div class="st-owns" data-owns="${id}"></div>
+<p class="st-why">${esc(tx("stOwnChoose"))}</p>
+<div class="st-ups"><label class="st-up">${ST_IC.photo}<span>${esc(tx("stUpPhoto"))}</span><input type="file" accept="image/*" data-own-up="${id}"></label><label class="st-up">${ST_IC.pdf}<span>${esc(tx("stUpPdf"))}</span><input type="file" accept=".pdf,application/pdf" data-own-up="${id}"></label></div>
+<div class="st-msg" role="status"></div>
+</div></details></div></details>`;
+}
+/* show a product in the box: build it, put the canvas in, draw */
+const STU={thumbs:new Map()};
+function stMount(r){
+  const host=$("#sheet .st-box");if(!host)return;
+  const stage=host.querySelector(".st-stage");
+  if(!stInit()){stFallback(host,r);return;}
+  let spec,built;
+  try{spec=stSpec(r);built=stBuild(spec);}catch(e){console.warn("3D studio:",e);stFallback(host,r);return;}
+  stFree();
+  const meshes=[];
+  for(const p of built.parts){const buf=stUpload(p.m);if(buf)meshes.push({buf,mat:p.mat});}
+  STV.meshes=meshes;
+  const b=built.bbox,cx=(b[0]+b[3])/2,cz=(b[2]+b[5])/2,sx=(b[3]-b[0])*.78,sz=(b[5]-b[2])*.78,y=.05,sm=stMesh();
+  for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,1]])stPush(sm,cx+a*sx,y,cz+c*sz,0,1,0,(a+1)/2,(c+1)/2,1);
+  sm.i.push(0,2,1,0,3,2);STV.shadow=stUpload(sm);
+  STV.model={r,spec,band:built.band,lidPlane:built.lidPlane,bbox:b,state:{colour:spec.colour,trans:spec.trans,art:"default",lidColour:null}};
+  stTexture("label",null);stTexture("lid",null);
+  stage.appendChild(STV.cv);STV.host=host;
+  const top=$("#sheet .sheet-top");if(top)host.style.setProperty("--st-top",top.offsetHeight+"px");
+  const h=stHome();STV.az=h.az;STV.el=h.el;STV.zoom=1;STV.goal=null;STV.vel=0;
+  host.classList.add("st-ready");stKick();
+  if(!stMount.ro&&"ResizeObserver"in window){stMount.ro=new ResizeObserver(()=>stKick());}
+  stMount.ro?.disconnect();stMount.ro?.observe(stage);
+  stOwnList().then(()=>{const fresh=STU.fresh&&STU.fresh.pid===r.id?STU.fresh:null;if(fresh){STU.fresh=null;stSelect("own:"+fresh.id,true);}});
+  stSceneSync();
+}
+function stFallback(host,r){
+  const src=xpPhotoSrc(r);host.classList.add("st-ready","st-flat");
+  host.querySelector(".st-stage").innerHTML=src?`<div class="xp-frame">${xpImg(src,true,r.code)}</div>`:`<div class="xp-frame" data-thumb="big" data-pics="${esc(r.id)}">${explorerThumbnail(r,true)}</div>`;
+  const msg=$("#sheet .st-lab");if(msg)msg.hidden=true;
+  xpWatch();watchPics();
+}
+/* artwork tiles: Default, then the examples drawn for this product's own wrap */
+function stTiles(){
+  const box=$("#sheet [data-arts]"),mo=STV.model;if(!box||!mo)return;
+  const i=S.lang==="el"?1:0,sel=mo.state.art,area=mo.band||(mo.lidPlane?{P:mo.lidPlane.w,h:mo.lidPlane.d,front:mo.lidPlane.w}:null);
+  let html=`<button type="button" class="st-art${sel==="default"?" on":""}" data-art="default" role="radio" aria-checked="${sel==="default"}"><span class="st-art-img st-none"></span><span class="st-art-n">${esc(tx("stDefault"))}</span>${sel==="default"?ST_IC.check:""}</button>`;
+  if(area)for(const a of ST_ARTS){
+    const key=mo.r.id+"|"+a.id;let th=STU.thumbs.get(key);
+    if(!th){try{th=stThumb(stArtFor(a),area,168,96);STU.thumbs.set(key,th);}catch(_){th="";}}
+    html+=`<button type="button" class="st-art${sel===a.id?" on":""}" data-art="${a.id}" role="radio" aria-checked="${sel===a.id}"><span class="st-art-img"><img alt="" src="${th}"></span><span class="st-art-n">${esc(a.name[i])}</span>${sel===a.id?ST_IC.check:""}</button>`;
+  }
+  box.innerHTML=html;
+}
+/* an example artwork for this product, drawn when needed (not kept: a phone has little memory for big pictures) */
+function stArtFor(a){
+  const mo=STV.model;
+  return stArtCanvas(a,mo.band||{P:mo.lidPlane.w,h:mo.lidPlane.d,front:mo.lidPlane.w});
+}
+function stSceneSync(){
+  const mo=STV.model,root=$("#sheet .st-scene");if(!mo||!root)return;
+  for(const b of root.querySelectorAll("[data-mat]")){const on=(b.dataset.mat==="1")===!!mo.state.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);}
+  const c=mo.state.colour.toLowerCase();let hit=false;
+  for(const b of root.querySelectorAll("[data-col]")){const on=b.dataset.col.toLowerCase()===c;hit=hit||on;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);}
+  const pk=root.querySelector(".st-pick");if(pk){pk.classList.toggle("on",!hit);if(!hit){pk.style.background=c;}}
+}
+async function stSelect(sel,quiet){
+  const mo=STV.model;if(!mo)return;
+  const onLid=!mo.band&&mo.lidPlane;
+  if(sel==="default"){stTexture("label",null);stTexture("lid",null);mo.state.lidColour=null;}
+  else if(sel.startsWith("own:")){
+    const e=(STU.own||[]).find(x=>"own:"+x.id===sel);if(!e||!e.band)return;
+    const bmp=await stBlobImage(e.band);if(STV.model!==mo)return;
+    stTexture(onLid?"lid":"label",bmp);
+    if(!onLid){stTexture("lid",e.bg&&mo.lidPlane?stLidCanvas(e.bg,null,mo.lidPlane):null);}
+  }else{
+    const a=ST_ARTS.find(x=>x.id===sel);if(!a)return;
+    const c=stArtFor(a);
+    if(onLid){stTexture("lid",c);}
+    else{stTexture("label",c);stTexture("lid",mo.lidPlane?stLidCanvas(a.bg,a.id==="fresh"||a.id==="retro"?"#123c7c":a.id==="kraft"?"#1f1a14":"#ffffff",mo.lidPlane):null);}
+  }
+  mo.state.art=sel;stKick();if($("#sheet [data-arts] .st-art"))stTiles();stOwnCards();
+  if(!quiet&&matchMedia("(max-width:999px)").matches){const box=$("#sheet .st-box"),r=box&&box.getBoundingClientRect();if(r&&(r.bottom<60||r.top>innerHeight-80))box.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+const stBlobImage=b=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im);};im.onerror=()=>{URL.revokeObjectURL(u);no(Error("label picture"));};im.src=u;});
+/* the camera: the current view as a picture, with the code and the Thrace Group name */
+async function stShot(){
+  const mo=STV.model;if(!mo)return;
+  const was=STV.cv.width,wash=STV.cv.height,k=Math.min(2.4,1800/Math.max(was,1));
+  STV.cv.width=Math.round(was*k);STV.cv.height=Math.round(wash*k);
+  const url=stRender(true);STV.cv.width=was;STV.cv.height=wash;stKick();
+  const im=new Image();await new Promise(ok=>{im.onload=ok;im.src=url;});
+  const c=document.createElement("canvas"),pad=Math.round(im.width*.04),foot=Math.round(im.width*.07);c.width=im.width;c.height=im.height+foot;
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+  x.fillStyle="#2b2b2b";x.font=`800 ${Math.round(foot*.42)}px ${ST_FONT}`;x.textBaseline="middle";x.fillText(mo.r.code,pad,im.height+foot*.42);
+  x.fillStyle="#d6222f";x.textAlign="right";x.font=`800 ${Math.round(foot*.3)}px ${ST_FONT}`;x.fillText("THRACE GROUP",c.width-pad,im.height+foot*.42);
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/png"));if(!blob)return;
+  const name=String(mo.r.code).replace(/[^\w.-]+/g,"-")+"-3D.png";
+  if(phoneHost()){try{await Native.call("shareImage",{filename:name,data:(await fileDataUrl(blob)).split(",")[1]},60000);}catch(_){toast(tx("stShotFail"));}}
+  else{xpSave(blob,name);toast(tx("stShotSaved"));}
+}
+
+/* ---- the person's own labels: kept on this device, per product ---- */
+let stDbP=null;
+function stDb(){if(!stDbP)stDbP=new Promise(res=>{try{const q=indexedDB.open("tds-labels",1);q.onupgradeneeded=()=>q.result.createObjectStore("l",{keyPath:"id"});q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch(_){res(null);}});return stDbP;}
+const STMEM=new Map();
+async function stDbDo(mode,fn,mem){const db=await stDb();if(!db)return mem();return new Promise(res=>{try{const q=fn(db.transaction("l",mode).objectStore("l"));q.onsuccess=()=>res(q.result);q.onerror=()=>res(mem());}catch(_){res(mem());}});}
+const stStore={
+  all:()=>stDbDo("readonly",s=>s.getAll(),()=>[...STMEM.values()]),
+  put:v=>{STMEM.set(v.id,v);return stDbDo("readwrite",s=>s.put(v),()=>true);},
+  del:id=>{STMEM.delete(id);return stDbDo("readwrite",s=>s.delete(id),()=>true);}
+};
+async function stOwnList(){
+  const mo=STV.model;if(!mo)return;
+  const all=(await stStore.all())||[];
+  /* a request Copilot never answered (the app was closed): the label made from the file takes its place */
+  for(const e of all)if(e.status==="wait"&&Date.now()-e.at>20*60e3){e.status=e.band?"ready":"failed";e.via="file";e.note="late";stStore.put(e);}
+  STU.own=all.filter(e=>e.pid===mo.r.id).sort((a,b)=>a.at-b.at);
+  stOwnCards();
+}
+function stOwnCards(){
+  const box=$("#sheet [data-owns]"),mo=STV.model;if(!box||!mo)return;
+  const i18=e=>e.status==="wait"?tx("stOwnWait"):e.status==="failed"?tx("stOwnFailed"):e.via==="copilot"?(Date.now()-e.at<36e5?tx("stOwnJust"):tx("stOwnCopilot")):tx("stOwnFile");
+  box.innerHTML=(STU.own||[]).map(e=>{const on=mo.state.art==="own:"+e.id;
+    return`<div class="st-own${on?" on":""}${e.status!=="ready"?" st-off":""}"><button type="button" class="st-own-pick" data-art="own:${esc(e.id)}"${e.status!=="ready"?" disabled":""} role="radio" aria-checked="${on}"><span class="st-own-img">${e.thumb?`<img alt="" src="${e.thumb}">`:""}${e.status==="wait"?'<span class="spin"></span>':""}</span><b>${esc(tx("stOwnName",e.n))}</b><span class="st-own-sub">${esc(i18(e))}</span></button>${on?ST_IC.check:""}<button type="button" class="st-own-del" data-own-del="${esc(e.id)}" aria-label="${esc(tx("stOwnDel"))}" title="${esc(tx("stOwnDel"))}">${ST_IC.bin}</button></div>`;}).join("");
+}
+/* a picture of the label for Copilot: a photo as it is (at most 3000 px), a PDF as a 300 dpi PNG where this browser can
+   draw PDFs (the iPhone app), otherwise the PDF itself */
+async function stLabelFile(file){
+  const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name);
+  if(pdf){
+    if(await file.slice(0,5).text()!=="%PDF-")throw Error(tx("stNotPdf"));
+    const png=await pdfToPng(file).catch(()=>null);
+    if(png){const im=await stBlobImage(png.blob);return{blob:png.blob,name:png.name,im};}
+    return{blob:file,name:file.name.replace(/[^\w.-]+/g,"-"),im:null};
+  }
+  const im=await stBlobImage(file).catch(()=>null);if(!im)throw Error(tx("stNotImage"));
+  const s=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight));
+  if(s<1||!/png|jpe?g|webp/i.test(file.type)){
+    const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(ok=>c.toBlob(ok,"image/png"));return{blob:b,name:file.name.replace(/\.\w+$/,"").replace(/[^\w.-]+/g,"-")+".png",im:c};
+  }
+  return{blob:file,name:file.name.replace(/[^\w.-]+/g,"-"),im};
+}
+function stCopilotPrompt(r,band,label){
+  const{sizes}=ownLabelFacts(r),n=v=>String(Math.round(v)),A=band.P/band.h,el=S.lang==="el";
+  const W=2048,H=Math.max(128,Math.round(W/A/16)*16);
+  return`Turn the attached file "${label.name}" into flat label artwork for the Thrace packaging ${r.code} (${r.title}${sizes?", "+sizes:""}), so our app can wrap it round a 3D model of the pack.
+
+The label goes all the way round the walls: unrolled it is ${n(band.P)} mm wide and ${n(band.h)} mm high (width to height ${A.toFixed(2)} : 1). The panel facing the customer is about ${n(band.front)} mm wide, in the middle of the band.
+
+Work on my artwork as an image edit, without redesigning it:
+- A photo of a label or of a printed pack: straighten it into a flat, front-on picture of the artwork. Remove perspective, curvature, shadows, reflections and the background.
+- A print file or die-line (a flat label, a wrap-around band, an arc for a round cup, or a cross for a tub with the base in the middle): keep only the artwork that goes round the walls and lay it out as one straight band with the front panel in the middle, the left side panel to its left, the right side panel to its right and the back panel cut in two halves at the two ends. Leave out the base, the lid, die-lines, bleed, crop marks, colour bars, measurements and notes.
+- Only a logo or one design: put it in the middle of the band, on its own background colour, and continue that background evenly to both ends.
+- Keep the text, logos, colours and layout exactly as designed. Do not retype, translate, add or remove anything, and add no mock-up, product, shadow or border.
+
+Output: one PNG image of the band only, ${W} × ${H} px or as close to ${A.toFixed(2)} : 1 as you can (if the image cannot be that wide, keep the band at its true proportions with plain white above and below it), shown here. No other files.${el?"\nWrite your short reply in Greek.":""}`;
+}
+function stCopilotShort(r,band,label){
+  const A=band.P/band.h;
+  return`Flat label artwork for Thrace pack ${r.code}: from my file "${label.name}" make one straight band ${Math.round(band.P)} x ${Math.round(band.h)} mm (${A.toFixed(2)}:1), front panel in the middle; straighten photos, unfold die-lines (left side, front, right side, the back split at both ends), a single logo goes in the middle on its own background extended to both ends; keep the artwork exactly as designed, no die-lines, crop marks, mock-up or border. Output one PNG of the band only, shown here.`;
+}
+async function stOwnUpload(r,file){
+  const mo=STV.model,msg=$("#sheet .st-msg");if(!mo||mo.r!==r)return;
+  const area=mo.band||(mo.lidPlane?{P:mo.lidPlane.w,h:mo.lidPlane.d,front:mo.lidPlane.w}:null);
+  if(!area){if(msg)msg.textContent=tx("stNoArea");return;}
+  if(file.size>25e6){if(msg)msg.textContent=tx("stTooBig");return;}
+  if(msg)msg.textContent=tx("stPreparing");
+  let lab;
+  try{lab=await stLabelFile(file);}catch(e){if(msg)msg.textContent=String(e.message||e);return;}
+  if(!lab.im&&!phoneHost()){
+    /* a computer browser that cannot draw the PDF: Copilot makes the picture, the person brings it back with Upload Photo */
+    if(msg){msg.innerHTML=`<p>${esc(tx("stPdfHere"))}</p><button type="button" class="btn small primary" data-own-cop="1">${esc(tx("stOpenCopilot"))}</button>`;STU.copPrompt=stCopilotPrompt(r,area,lab);}
+    return;
+  }
+  const n=(store.get("ownN",0)|0)+1;store.set("ownN",n);
+  const e={id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),pid:r.id,code:r.code,n,at:Date.now(),via:"file",status:"ready",band:null,bg:null,thumb:""};
+  /* the label from the file itself: shown at once on a computer, kept as the fallback on the phone */
+  if(lab.im){const fit=stFit(lab.im,area);e.band=await new Promise(ok=>fit.c.toBlob(ok,"image/png"));e.bg=fit.bg;e.thumb=stThumb(fit.c,area,168,96);}
+  if(phoneHost()){
+    e.status="wait";e.via="copilot";
+    await stStore.put(e);STU.own=(STU.own||[]).concat(e);stOwnCards();
+    Native.post({type:"copilotLabel",label:e.id,text:stCopilotPrompt(r,area,lab),short:stCopilotShort(r,area,lab),lang:S.lang,artwork:[{name:lab.name,url:await fileDataUrl(lab.blob)}]});
+    if(msg)msg.textContent=tx("stSentCopilot");
+  }else{
+    await stStore.put(e);STU.own=(STU.own||[]).concat(e);if(msg)msg.textContent="";
+    stSelect("own:"+e.id,true);
+  }
+}
+/* Copilot's answer, from the phone app: its picture becomes the label; without one, the label made from the file */
+async function stOwnArrived(m){
+  const all=(await stStore.all())||[],e=all.find(x=>x.id===m.id);if(!e)return;
+  const r=S.byId.get(e.pid);
+  if(m.state==="done"&&m.url){
+    try{
+      const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error("picture"));i.src=m.url;});
+      const spec=stSpec(r),built=stBuild(spec),area=built.band||(built.lidPlane?{P:built.lidPlane.w,h:built.lidPlane.d,front:built.lidPlane.w}:null);
+      const fit=stFit(im,area);e.band=await new Promise(ok=>fit.c.toBlob(ok,"image/png"));e.bg=fit.bg;e.thumb=stThumb(fit.c,area,168,96);e.via="copilot";e.status="ready";e.at=Date.now();
+    }catch(_){e.status=e.band?"ready":"failed";e.via="file";}
+  }else{e.status=e.band?"ready":"failed";e.via="file";e.note=m.state;}
+  await stStore.put(e);
+  const open=STV.model&&STV.model.r.id===e.pid&&STV.host&&STV.host.isConnected;
+  const say=e.status!=="ready"?tx("stOwnNone",e.code):e.via==="copilot"?tx("stOwnReady",e.n,e.code):tx("stOwnFromFile",e.n,e.code);
+  if(open){await stOwnList();if(e.status==="ready"){const d=$("#sheet .st-opt[data-opt=own]");if(d)d.open=true;const l=$("#sheet .st-lab");if(l)l.open=true;stSelect("own:"+e.id);}const msg=$("#sheet .st-msg");if(msg)msg.textContent=e.status==="ready"&&e.via==="copilot"?"":say;}
+  else{if(e.status==="ready")STU.fresh=e;toast(say,5000);}
+}
+document.addEventListener("click",async ev=>{
+  const t=ev.target;if(!t.closest||!t.closest("#sheet"))return;
+  const st=t.closest("[data-st]");if(st){if(st.dataset.st==="reset")stReset();else stShot();return;}
+  const art=t.closest("[data-art]");if(art&&!art.disabled){stSelect(art.dataset.art);return;}
+  const col=t.closest("[data-col]");if(col&&STV.model){STV.model.state.colour=col.dataset.col;stSceneSync();stKick();return;}
+  const mat=t.closest("[data-mat]");if(mat&&STV.model){STV.model.state.trans=mat.dataset.mat==="1";stSceneSync();stKick();return;}
+  if(t.closest("[data-own-cop]")&&STU.copPrompt){xpCopyNow(STU.copPrompt);xpOpenCopilot();return;}
+  const del=t.closest("[data-own-del]");
+  if(del){const id=del.dataset.ownDel;if(STV.model&&STV.model.state.art==="own:"+id)await stSelect("default",true);await stStore.del(id);STU.own=(STU.own||[]).filter(x=>x.id!==id);stOwnCards();}
 });
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-own]"),o=S.ownLabel;if(!b||!o)return;
-  const k=b.dataset.own;
-  if(k!=="photo")xpCopyNow(o.prompt);
-  if(k!=="copy")xpSave(o.ref.blob,o.ref.name);
-  if(k==="open")xpOpenCopilot();
-  const was=b.textContent;b.textContent=tx("xpOwnDone");setTimeout(()=>{if(b.isConnected)b.textContent=was;},2500);
+/* the example tiles are drawn the first time their panel opens */
+document.addEventListener("toggle",ev=>{if(ev.target.matches&&ev.target.matches("#sheet .st-opt[data-opt=ex]")&&ev.target.open&&!$("#sheet [data-arts] .st-art"))stTiles();},true);
+document.addEventListener("input",ev=>{if(ev.target.matches&&ev.target.matches("#sheet [data-colpick]")&&STV.model){STV.model.state.colour=ev.target.value;stSceneSync();stKick();}});
+document.addEventListener("change",ev=>{
+  const id=ev.target.dataset&&ev.target.dataset.ownUp,file=ev.target.files&&ev.target.files[0];if(!id||!file)return;
+  ev.target.value="";const r=S.byId.get(id);if(r)stOwnUpload(r,file);
 });
+/* leaving the product page stops drawing */
+function stUnmount(){if(STV.raf){cancelAnimationFrame(STV.raf);STV.raf=0;}STV.host=null;stMount.ro?.disconnect();}
 function itemHTML(r) {
   const figs = keyFigs(r).slice(0, 5).map(([k, v]) => `<span><i>${esc(k)}</i> ${esc(v)}</span>`).join("");
   const flags = (r.checks.length ? `<span class="flag" title="${esc(tx("flagCheckTitle"))}">${esc(tx("flagCheck"))}</span>` : "") +
