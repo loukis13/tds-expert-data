@@ -3669,8 +3669,9 @@ function stOwnCards(){
   box.innerHTML=(STU.own||[]).map(e=>{const on=mo.state.art==="own:"+e.id;
     return`<div class="st-own${on?" on":""}${e.status!=="ready"?" st-off":""}"><button type="button" class="st-own-pick" data-art="own:${esc(e.id)}"${e.status!=="ready"?" disabled":""} role="radio" aria-checked="${on}"><span class="st-own-img">${e.thumb?`<img alt="" src="${e.thumb}">`:""}${e.status==="wait"?'<span class="spin"></span>':""}</span><b>${esc(tx("stOwnName",e.n))}</b><span class="st-own-sub">${esc(i18(e))}</span></button>${on?ST_IC.check:""}<button type="button" class="st-own-del" data-own-del="${esc(e.id)}" aria-label="${esc(tx("stOwnDel"))}" title="${esc(tx("stOwnDel"))}">${ST_IC.bin}</button></div>`;}).join("");
 }
-/* a picture of the label for Copilot: a photo as it is (at most 3000 px), a PDF as a 300 dpi PNG where this browser can
-   draw PDFs (the iPhone app), otherwise the PDF itself */
+/* a picture of the label for Copilot: a photo at most 2400 px and light (a camera photo becomes a JPEG; a picture with
+   transparent parts stays a PNG), a PDF as a 300 dpi PNG where this browser can draw PDFs (the iPhone app), otherwise
+   the PDF itself */
 async function stLabelFile(file){
   const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name);
   if(pdf){
@@ -3680,10 +3681,13 @@ async function stLabelFile(file){
     return{blob:file,name:file.name.replace(/[^\w.-]+/g,"-"),im:null};
   }
   const im=await stBlobImage(file).catch(()=>null);if(!im)throw Error(tx("stNotImage"));
-  const s=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight));
-  if(s<1||!/png|jpe?g|webp/i.test(file.type)){
-    const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-    const b=await new Promise(ok=>c.toBlob(ok,"image/png"));return{blob:b,name:file.name.replace(/\.\w+$/,"").replace(/[^\w.-]+/g,"-")+".png",im:c};
+  const s=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));
+  if(s<1||file.size>3e6||!/png|jpe?g|webp/i.test(file.type)){
+    const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+    const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
+    let see=false;if(/png|webp|gif/i.test(file.type)){const d=x.getImageData(0,0,c.width,c.height).data;for(let p=3;p<d.length;p+=4*61)if(d[p]<250){see=true;break;}}
+    const b=await new Promise(ok=>c.toBlob(ok,see?"image/png":"image/jpeg",.9));
+    return{blob:b,name:file.name.replace(/\.\w+$/,"").replace(/[^\w.-]+/g,"-")+(see?".png":".jpg"),im:c};
   }
   return{blob:file,name:file.name.replace(/[^\w.-]+/g,"-"),im};
 }
