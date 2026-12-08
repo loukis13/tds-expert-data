@@ -1,15 +1,15 @@
 {
  "v": 2,
- "version": "2026-12-07T15:35:38Z",
- "published": "2026-12-07T15:35:38Z",
+ "version": "2026-12-08T04:59:09Z",
+ "published": "2026-12-08T04:59:09Z",
  "sync": {
   "v": 1,
   "kind": "sync",
-  "version": "2026-12-02T04:47:53Z",
+  "version": "2026-12-08T04:59:09Z",
   "alg": "x25519-hkdf-sha256-aes256gcm",
-  "epk": "FQJwPvwO7/ocRO01UrRw+p8OUPjtLHIHYH4vm3tfkwM=",
-  "nonce": "yl8Wrm1Y/xtUpdxK",
-  "ct": "5v8PV3joYW6AtBqsMnT9uUVd8uvVgZdYae1pnMDfbwK9cehThhyJCbLhgL0cM1MCIMZw+Ll8Ci4b3p9nh1n56pROjQCl2kjFiym+P24FRm2pp5/XoJSPGBF40LG7k7WQhd0KSN9LXXcyXrgLB2JlcmH5DvqkCKqnEjDNOfSAwNaaU4O6KhjOBzZ4LgNeQUMhahzm8Sr5VFpPFlOKDLuKcXgJ69QsJYmOas0D+aP/lX1C8fK7FYNpso2sfDp3YI6X/k0I81NxOjjYa4vue0tqflp+N+RqoWmqG2cQYAWrYskLkoWckrNcWUrH4qphXBTcfYZJC35ch0VsJLoakIgRyKsOI+R3/0BSik3vLt93dlxOvu3HwrZUrJI9o+4a97BcEynJpxEQ5HtYJXK8+1ujeLB9Z22RTgEtm6rPiEDCrl0bZP8/bYiql3NaDTMNZoo+vBzjo7+qC0VcVlhJ7214FcQUbAvEEG80bdFPYYfemwGoGCh0CglsyGJeDI5gEU/wUfpmgaMpVbd0nGKQp+jcumOUOS7GjTwMTAqwFUrC1avcx5jhCY140is8KWo8httlGgIqNrrN3bUECrpaRcD91WmSaA3/W//wAJAfyNQaSNBjHsUaMU/L19mvGd2ZcTKAomF6ANHsqT/p"
+  "epk": "qDas5eTOaKNoR1ZYwB01we1tSqwK6kPhk/uGx8GBSy4=",
+  "nonce": "rwvRR/2z+smTgOgy",
+  "ct": "miDsjCdMDeIlx5rlRz96Y1BEBEfaHxe3Hfxpm1V25asHRbWfaJf1ELObHaiMsKShTxkIv/D16oi9E9yK6OGpN2wCShWP6HaknPJmCGmREeIQa03caB9Ny8ifMKi9F+hlVGKzd95ifd3JMoxACOBox2bhl24rWpS5P/m7vIk364rqX8CBWflZp09JOVscuvSVKdBJC0sNmPTJHEHq9SHdhQb2RXeEg/CgcBtF3lwhoQXZUJpUjrFe7J6vae0nta/rOVawOcEniCiLge3+T3zAr/r96ppyOLpG/UXL15p+5WGd9eslbYvAvXjz/D2J85k/X+nRXFzob6UkACDk5SqZH1iekxs3u+slrCaLMH5YTqAlDUvj/issiE/2ybcmSM7Anpq1UFeS1EG6Nv0dgnNrZT7ifgG85Zm6vo4+nRR6jocxmwct5RvBmxzGnFPYhshq+B5JnLyxHEthZjfyH+jangeq8FboEIhUeYpAn/15AMk7d7o9or1LHE7H/IwqXzfhY9HRMJLZS4OCZQoUBCN3/1PSlPpH1FH75+g+3CQ0vfXLI+KuYDYwRWrzzdXBbXpCJ8JG1skfkgL042OPyskjfArrB7Su0WXSCUi8sCbUFABsfMgbEjRFYoOftw0xOaIcTBPkoD0zu6w5p/56369SJwYhortrdQKwr9VPE1B2K0OCaS02negvPwswuxcYGjZH44LDmxavoaYEk2PauswpEngl9CI/c6MuuJjwxpgiBrDhSdDi3Ni1kg1U0UKhMeRwT4b7CV6s2K3FA0MWWorQb6BaiwUu0yt+PTKRy9lO94iORGR8+3L5FHjgFVT0FmZ+qnZ3vyPdYppcE/x0zSQpRzYCgKP7RskSLq+0kC97hKYr96+0IajWXbFh8YdLS8nyqRbOmrmKCoYqGL2t"
  },
  "files": [
   {
@@ -41,6 +41,11 @@
    "file": "changes/2026-12-07T15-35-38Z.json",
    "version": "2026-12-07T15:35:38Z",
    "records": 15
+  },
+  {
+   "file": "changes/2026-12-08T04-59-09Z.json",
+   "version": "2026-12-08T04:59:09Z",
+   "records": 1
   }
  ]
 }
