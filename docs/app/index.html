@@ -3316,6 +3316,7 @@ function stSpec(r){
 const ST_MAT={
   body:{tex:"label",shine:70,spec:.3,refl:.34},
   paper:{tex:"label",shine:14,spec:.06,refl:.05,alpha:.95},
+  paperLid:{tex:"lid",shine:14,spec:.06,refl:.05,alpha:.95},
   lid:{tex:"lid",shine:70,spec:.3,refl:.34},
   plain:{shine:70,spec:.3,refl:.34},
   metal:{fixed:"#a4a9ae",metal:1,shine:110,spec:.7,refl:.75,solid:true},
@@ -3466,7 +3467,7 @@ function stLidOnly(sp,add){
   if(dome)runs.push([{y:top,g:-recess},{y:top+dome*.75,g:-recess-(Math.min(L,W)/2-recess)*.35,pl:1},{y:top+dome,g:-recess-(Math.min(L,W)/2-recess)*.75,pl:1},{c:1,y:top+dome,n:[0,1,0],pl:1}]);
   else runs.push([{y:top,g:-recess},{y:top-.9,g:-recess-.8}],[{y:top-.9,g:-recess-.8,pl:1},{y:top-.9,g:-recess-.8-(Math.min(L,W)/2-recess)*.5,pl:1},{c:1,y:top-.9,n:[0,1,0],pl:1}]);
   stSheet(m,sh,runs,{y0:0,y1:1,plane:{w:L-2*recess,d:W-2*recess}});
-  add(m,sp.paper?ST_MAT.paper:ST_MAT.lid);
+  add(m,sp.paper?ST_MAT.paperLid:ST_MAT.lid);
   return{w:L-2*recess,d:W-2*recess};
 }
 /* crates: open boxes with vents, a solid band at the top for the print; bottle crates have partitions */
