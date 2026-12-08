@@ -3012,7 +3012,9 @@ function stTexture(key,src){
   STV.tex[key]=t;
 }
 /* the default view: a little from the right and from above, the whole product in the frame */
-function stHome(){const mo=STV.model;return mo?{az:mo.spec.view?.az??.5,el:mo.spec.view?.el??.42,zoom:1}:{az:.5,el:.42,zoom:1};}
+/* the start view: a 3D Studio model as the 3D Studio starts it (straight on, from about 30 degrees above), a model
+   built here a little from the right */
+function stHome(){const mo=STV.model;if(mo&&mo.studio)return{az:0,el:.5,zoom:1};return mo?{az:mo.spec.view?.az??.5,el:mo.spec.view?.el??.42,zoom:1}:{az:.5,el:.42,zoom:1};}
 function stRender(snap){
   const gl=STV.gl,mo=STV.model,cv=STV.cv;if(!gl||!mo||STV.lost)return;
   const w=cv.width,h=cv.height;gl.viewport(0,0,w,h);
@@ -3559,7 +3561,7 @@ function stFit(im,band){
   const tr=stTrim(im),src=tr.c,ar=src.width/src.height,A=band.P/band.h,b=stBandCanvas(band),x=b.x;
   x.imageSmoothingQuality="high";
   /* as wide as the wrap: it goes all the way round */
-  if(ar>=A*.6){x.drawImage(src,0,0,b.P,b.h);return{c:b.c,bg:tr.bg,wrap:true};}
+  if(ar>=A*.85){x.drawImage(src,0,0,b.P,b.h);return{c:b.c,bg:tr.bg,wrap:true};}
   /* a front label: on the front at its own proportions, its background colour carried round the pack */
   if(tr.bg){x.fillStyle=tr.bg;x.fillRect(0,0,b.P,b.h);}
   let hh=b.h*(tr.bg?1:.9),ww=hh*ar;const maxW=Math.min(band.front*(tr.bg?1.15:.96),b.P*.5);
@@ -4007,13 +4009,15 @@ async function stLabelFile(file){
 function stDesign(im,band){
   const tr=stTrim(im),src=tr.c,ar=src.width/src.height,A=band.P/band.h,b=stBandCanvas(band),x=b.x;
   x.imageSmoothingQuality="high";
-  if(ar>=A*.6){x.drawImage(src,0,0,b.P,b.h);return{c:b.c,face:stFace(src),bg:tr.bg};}
+  if(ar>=A*.85){x.drawImage(src,0,0,b.P,b.h);return{c:b.c,face:stFace(src),bg:tr.bg};}
   const e=stEdge(src),bg=tr.bg||e.hex;
   x.fillStyle=bg;x.fillRect(0,0,b.P,b.h);
   /* the picture fills the front panel: as wide as the panel, or, for a tall picture, nearly as wide with at most
      three fifths of its height cropped */
-  const fw=Math.min(b.P*.5,band.front*1.08),fh=b.h,sCover=Math.max(fw/src.width,fh/src.height),s=Math.min(sCover,fh/src.height*2.4),dw=src.width*s,dh=src.height*s;
-  const left=b.P/2-Math.min(fw,dw)/2,right=b.P/2+Math.min(fw,dw)/2;
+  const fw=Math.min(b.P*.5,band.front*1.08),fh=b.h,sCover=Math.max(fw/src.width,fh/src.height);
+  /* a wide label (wider than the front) is never cut at its sides: it goes further round, over the whole visible front */
+  const wide=src.width/src.height>=fw/fh,s=wide?Math.min(fh/src.height,b.P*.38/src.width):Math.min(sCover,fh/src.height*2.4),dw=src.width*s,dh=src.height*s;
+  const vis=wide?dw:Math.min(fw,dw),left=b.P/2-vis/2,right=b.P/2+vis/2;
   /* its left and right edges carry on round the pack, fading into its background colour */
   const ext=(sx,dx0,dx1)=>{const strip=Math.max(1,Math.round(src.width*.012));x.drawImage(src,sx,0,strip,src.height,dx0,fh/2-dh/2,dx1-dx0,dh);};
   ext(0,left-b.P*.2,left);ext(src.width-Math.max(1,Math.round(src.width*.012)),right,right+b.P*.2);
