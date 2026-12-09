@@ -999,8 +999,14 @@ html.st-fullscreen,html.st-fullscreen body,html.st-fullscreen #sheet{overflow:hi
 .studio-shell,.card.xp-info{background:white;border:1px solid #ccc;border-left:4px solid #a00031;border-radius:4px;padding:12px;margin:10px 0}
 .studio-shell>header{position:relative;padding-bottom:10px;border-bottom:1px solid #ddd;font-size:1.2rem;z-index:3}
 .studio-shell .st-lab{margin:0}.studio-shell .st-lab>summary{padding:8px 12px;font-size:.95rem;text-transform:none}
-.studio-shell .st-lab-b{position:absolute;right:0;top:100%;width:min(360px,100%);max-height:55vh;overflow:auto;background:white;box-shadow:0 4px 16px #0003;padding:6px;z-index:4}
-.studio-shell .st-box:not(.st-full){width:100%;aspect-ratio:1.35;border:0;box-shadow:none;margin:0}
+.studio-shell>header .st-tools{position:static;gap:6px}
+.studio-footer{position:relative}
+.studio-footer .st-hint{left:0;top:0;bottom:auto;height:42px}
+.studio-footer .st-lab>summary{width:max-content;max-width:62%;min-height:42px;margin-left:auto}
+.studio-footer .st-lab-b{margin-top:10px;position:static}
+.studio-shell:has(.st-lab[open])>.st-box:not(.st-full):not(.st-flat){position:sticky;top:var(--st-top,52px);z-index:1;max-height:32dvh}
+.studio-shell:has(.st-flat) .studio-footer,.studio-shell:has(.st-flat) .st-tools,html.st-fullscreen .studio-footer{display:none}
+.studio-shell .st-box:not(.st-full){width:100%;aspect-ratio:2.2;border:0;box-shadow:none;margin:0}
 html.st-fullscreen #tabbar,.st-full .st-tools,.st-full .st-hint,html.st-fullscreen .studio-shell>header{display:none!important}
 .xp-info>h2{font-size:1.1rem;border-bottom:1px solid #ddd;padding-bottom:9px}
 </style>
@@ -2950,7 +2956,7 @@ function explorerItem(r){
 function showExplorerProduct(r){
   const m=showroomMatch(r),[app,perfect]=xpUse(r);
   const specs=vw(r).sections.filter(s=>s.rows.length).map(s=>'<section class="xp-info"><h3>'+esc(s.title)+'</h3><table class="kv">'+s.rows.map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</table></section>').join("");
-  openSheet(`<div class="studio-ident"><h2>${esc(r.code)}</h2>${ST_LOGO}</div><section class="studio-shell"><header><b>3D Studio</b>${stLabelHTML(r)}</header>${stBoxHTML(r)}</section><div class="card xp-info"><h2>${S.lang==="el"?"ΠΛΗΡΟΦΟΡΙΕΣ":"INFORMATION"}</h2><h3>${esc(tx("xpApp"))}</h3><p>${esc(app)}</p><h3>${esc(tx("xpFor"))}</h3><p>${esc(perfect)}</p>${specs}${certsCard(r)}<p class="xp-sr"><a target="_blank" rel="noopener" href="${esc(m?.url||"https://www.thracegroup.com/gr/en/showrooms/")}">${esc(tx("xpShowroom"))}</a></p></div>`,"TDS Expert");
+  openSheet(`<div class="studio-ident"><h2>${esc(r.code)}</h2>${ST_LOGO}</div><section class="studio-shell"><header><b>3D Studio</b>${stToolsHTML()}</header>${stBoxHTML(r)}<div class="studio-footer"><div class="st-hint">${ST_IC.hand}<span>${esc(tx("stHint"))}</span></div>${stLabelHTML(r)}</div></section><div class="card xp-info"><h2>${S.lang==="el"?"ΠΛΗΡΟΦΟΡΙΕΣ":"INFORMATION"}</h2><h3>${esc(tx("xpApp"))}</h3><p>${esc(app)}</p><h3>${esc(tx("xpFor"))}</h3><p>${esc(perfect)}</p>${specs}${certsCard(r)}<p class="xp-sr"><a target="_blank" rel="noopener" href="${esc(m?.url||"https://www.thracegroup.com/gr/en/showrooms/")}">${esc(tx("xpShowroom"))}</a></p></div>`,"TDS Expert");
   stMount(r);
 }
 
@@ -4181,11 +4187,12 @@ const ST_IC={
   check:`<svg class="st-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#a4142c" stroke="#fff" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   bin:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg>`
 };
-function stBoxHTML(r){
+function stToolsHTML(){
   const b=(k,ic,t)=>`<button type="button" class="st-btn" data-st="${k}" aria-label="${esc(tx(t))}" title="${esc(tx(t))}">${ic}</button>`;
+  return`<div class="st-tools">${b("reset",ST_IC.reset,"stReset")}${b("shot",ST_IC.cam,"stShot")}${b("full",ST_IC.full,"stFull")}</div>`;
+}
+function stBoxHTML(r){
   return`<div class="st-box" data-studio="${esc(r.id)}"><div class="st-stage" role="img" aria-label="${esc(tx("stAria",r.code))}"></div>
-<div class="st-hint">${ST_IC.hand}<span>${esc(tx("stHint"))}</span></div>
-<div class="st-tools">${b("reset",ST_IC.reset,"stReset")}${b("shot",ST_IC.cam,"stShot")}${b("full",ST_IC.full,"stFull")}</div>
 <button type="button" class="st-btn st-x" data-st="exit" aria-label="${esc(tx("stExit"))}" title="${esc(tx("stExit"))}">${ST_IC.close}</button>
 <div class="st-wait" aria-hidden="true"><span class="spin"></span></div></div>`;
 }
