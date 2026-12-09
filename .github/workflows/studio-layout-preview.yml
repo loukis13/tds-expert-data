@@ -1,0 +1,32 @@
+name: Apply Studio layout to existing laptop page
+on:
+  push:
+    branches: [studio-layout-preview-dec9]
+    paths: [.github/workflows/studio-layout-preview.yml]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4eaa642da6c80fe8ff0086c62d1c54d1a7309e96
+      - name: Apply the layout-only changes and check the result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          page = Path('docs/app/index.html')
+          source = page.read_text()
+          for old, new in json.loads(r'''[["<header><b>3D Studio</b>${stLabelHTML(r)}</header>${stBoxHTML(r)}", "<header><b>3D Studio</b>${stToolsHTML()}</header>${stBoxHTML(r)}<div class=\"studio-footer\"><div class=\"st-hint\">${ST_IC.hand}<span>${esc(tx(\"stHint\"))}</span></div>${stLabelHTML(r)}</div>"], ["function stBoxHTML(r){\n  const b=", "function stToolsHTML(){\n  const b="], ["  return`<div class=\"st-box\" data-studio=", "  return`<div class=\"st-tools\">${b(\"reset\",ST_IC.reset,\"stReset\")}${b(\"shot\",ST_IC.cam,\"stShot\")}${b(\"full\",ST_IC.full,\"stFull\")}</div>`;\n}\nfunction stBoxHTML(r){\n  return`<div class=\"st-box\" data-studio="], ["\n<div class=\"st-hint\">${ST_IC.hand}<span>${esc(tx(\"stHint\"))}</span></div>\n<div class=\"st-tools\">${b(\"reset\",ST_IC.reset,\"stReset\")}${b(\"shot\",ST_IC.cam,\"stShot\")}${b(\"full\",ST_IC.full,\"stFull\")}</div>\n<button", "\n<button"], [".studio-shell .st-lab-b{position:absolute;right:0;top:100%;width:min(360px,100%);max-height:55vh;overflow:auto;background:white;box-shadow:0 4px 16px #0003;padding:6px;z-index:4}", ".studio-shell>header .st-tools{position:static;gap:6px}\n.studio-footer{position:relative}\n.studio-footer .st-hint{left:0;top:0;bottom:auto;height:42px}\n.studio-footer .st-lab>summary{width:max-content;max-width:62%;min-height:42px;margin-left:auto}\n.studio-footer .st-lab-b{margin-top:10px;position:static}\n.studio-shell:has(.st-lab[open])>.st-box:not(.st-full):not(.st-flat){position:sticky;top:var(--st-top,52px);z-index:1;max-height:32dvh}\n.studio-shell:has(.st-flat) .studio-footer,.studio-shell:has(.st-flat) .st-tools,html.st-fullscreen .studio-footer{display:none}"], [".studio-shell .st-box:not(.st-full){width:100%;aspect-ratio:1.35;", ".studio-shell .st-box:not(.st-full){width:100%;aspect-ratio:2.2;"]]'''):
+              assert source.count(old) == 1
+              source = source.replace(old, new)
+          page.write_text(source)
+          PY
+          test "$(git hash-object docs/app/index.html)" = 3c8db758e7bea30ebee23dde786dfeba46f2539d
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/app/index.html
+          git commit -m "Place Studio editing options below the live product"
+          git push origin HEAD:refs/heads/studio-layout-verified-dec9
