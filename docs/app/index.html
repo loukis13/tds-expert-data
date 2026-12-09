@@ -829,7 +829,7 @@ body:has(#sheet:not([hidden])) .catalogNav{display:none}
 .xp-own .acts{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.band #askForm{margin-inline:-10px}}
 /* Header of 7 Dec 2026 (from the user's photos): one red gradient band holds the title, the white search card and the recent-question chips; off-white page, white cards */
-body{background:#faf8f6}
+body,#sheet:has(.full-tds-heading){background:#faf8f6}
 .masthead,.band{background:linear-gradient(90deg,#a9082e,#690820)!important;color:#fff!important;border-bottom:0}
 .masthead .brand h1{color:#fff}
 .masthead .brand .sub{color:rgba(255,255,255,.8);background:none}
@@ -5359,7 +5359,7 @@ function productHTML(r) {
   const grRow = S.lang === "el" && !hasGreekPdf(r) && S.caps.downloads && !r._removed
     ? `<div class="file"><span class="fn" style="word-break:normal"><b style="color:var(--ink);font-weight:500">${esc(tx("greekPdfTr"))}</b><br>${esc(tx("grPdfRow"))}</span><button class="btn small" type="button" data-grpdf="${esc(r.id)}">${PDF_ICON} ${esc(tx("create"))}</button></div>` : "";
   return `
-  <div class="p-head">
+  <div class="p-head full-tds-heading">
     <span class="code">${esc(r.code)}</span>
     <h2>${esc(v.title)}</h2>
     <div class="chips"><span class="tag" style="background:color-mix(in srgb, ${CO_VAR[r.company] || "var(--accent)"} 18%, transparent)">${esc(plantFull(r))}</span><span class="tag">${esc(procName(r.process))}</span>${r.category ? `<span class="tag">${esc(catName(r.category))}</span>` : ""}${r.version ? `<span class="tag">${esc(r.version)}</span>` : ""}${r._overlay ? `<span class="tag">${esc(tx("updatedOn", fmtDate(r._syncedAt)))}</span>` : ""}</div>
