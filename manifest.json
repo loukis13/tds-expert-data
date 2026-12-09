@@ -1,15 +1,15 @@
 {
  "v": 2,
- "version": "2026-12-08T10:38:26Z",
- "published": "2026-12-08T10:38:26Z",
+ "version": "2026-12-09T04:54:21Z",
+ "published": "2026-12-09T04:54:21Z",
  "sync": {
   "v": 1,
   "kind": "sync",
-  "version": "2026-12-08T04:59:09Z",
+  "version": "2026-12-09T04:54:21Z",
   "alg": "x25519-hkdf-sha256-aes256gcm",
-  "epk": "qDas5eTOaKNoR1ZYwB01we1tSqwK6kPhk/uGx8GBSy4=",
-  "nonce": "rwvRR/2z+smTgOgy",
-  "ct": "miDsjCdMDeIlx5rlRz96Y1BEBEfaHxe3Hfxpm1V25asHRbWfaJf1ELObHaiMsKShTxkIv/D16oi9E9yK6OGpN2wCShWP6HaknPJmCGmREeIQa03caB9Ny8ifMKi9F+hlVGKzd95ifd3JMoxACOBox2bhl24rWpS5P/m7vIk364rqX8CBWflZp09JOVscuvSVKdBJC0sNmPTJHEHq9SHdhQb2RXeEg/CgcBtF3lwhoQXZUJpUjrFe7J6vae0nta/rOVawOcEniCiLge3+T3zAr/r96ppyOLpG/UXL15p+5WGd9eslbYvAvXjz/D2J85k/X+nRXFzob6UkACDk5SqZH1iekxs3u+slrCaLMH5YTqAlDUvj/issiE/2ybcmSM7Anpq1UFeS1EG6Nv0dgnNrZT7ifgG85Zm6vo4+nRR6jocxmwct5RvBmxzGnFPYhshq+B5JnLyxHEthZjfyH+jangeq8FboEIhUeYpAn/15AMk7d7o9or1LHE7H/IwqXzfhY9HRMJLZS4OCZQoUBCN3/1PSlPpH1FH75+g+3CQ0vfXLI+KuYDYwRWrzzdXBbXpCJ8JG1skfkgL042OPyskjfArrB7Su0WXSCUi8sCbUFABsfMgbEjRFYoOftw0xOaIcTBPkoD0zu6w5p/56369SJwYhortrdQKwr9VPE1B2K0OCaS02negvPwswuxcYGjZH44LDmxavoaYEk2PauswpEngl9CI/c6MuuJjwxpgiBrDhSdDi3Ni1kg1U0UKhMeRwT4b7CV6s2K3FA0MWWorQb6BaiwUu0yt+PTKRy9lO94iORGR8+3L5FHjgFVT0FmZ+qnZ3vyPdYppcE/x0zSQpRzYCgKP7RskSLq+0kC97hKYr96+0IajWXbFh8YdLS8nyqRbOmrmKCoYqGL2t"
+  "epk": "S2uUUGZ/ipkycXdW+NjProyhakmySnQxbwmlQbf4s3Y=",
+  "nonce": "44Y7jXRiWel9vZt7",
+  "ct": "xhMmnSc9aBjXASpol2cWUu7ERXQFe+At0Ml1dxSdY9Eh6y1nfMLcbJI0ceDmIJ9LfFoydcadjFLZS+l2ZwuH3/7sQti+isFz9kH3vQulNKooschuYbQSARY39JHPFReK5wwVHX7BJg9p0pOsVDEixAYi2D+G4tCzgcwYUsO8PUahTsIKUA0DXCXONpT8fJaNFRiRo5GrXpkOiiPF4Ae1m9gHVz/ZSApifTdYHpx0P6nVHiyqvNPlVNGFrVW8sDaEG+GThUTQXHpK5/E/2pUHZGWy87NwGEU0PbY3YBNhckbzsWzp2TtZeCbD3XhOVMLZ9e0QlAc+3ECUPybFNNmdQkZ0mkKYnihfKVKRDo7OFrZQxEO3FAC4G6hn1tytOdig8uAQjyfsiPQcNHV29ziAOufTPMxEjhWxBkyeUn8dQ1GuBNomRuwNymIsnprZixaMg8rtV5zb3fbczc8ejOWfFDn7TZn8mKdUesBU7M5uIPfBqETEpOc8KAhHgggt9N5KJPI8pVjMIB5Ned6ewBXrm59mJBrUTlBDKVYCXlJuTkG3cxkMjfkQG0JhEPO7P4eo31CGrxARpkD4XSdwUfitLkAWXWsQi0lc5DBwjaor3DhG0ogz8tT2dMAcu1YCOcEXEFyI8CRpGR1jvLdSYzChuf5K2t388rCZQgka1x+Lwo4BTeJdKYgEiJ14XxSP+GEAZ2HNPzk4wJNHB8f7Jn63LFuaU7nouTXSChmHUwmtwLL6S8XSwz8BrCf/p0c/BMFn0Qr9Q9wS3+a34ihQCmcUxeZueW5gBS/SQgS87RyFn0flWRpiSg/y3ctIwStuiIO7VWL/muO4ApHLyZHNC800n2dtIT/FznlAvicDoTazVOlLm5q79qBkzrAtG5couk/OaEVYMk7GFXsjwClCzplAEm8ApjCRAC2O8uo42tPPkeDoAma+c6gq1GRrSl2QCSUXOUwsZh8fXWxzWbX/4ZnTy/lcA+lcAbXV0+NQiey6sRZSsjE6e90eOQEXq/ig1wmATMoiSl5OB+g64EHej2tsRjrFTB0o1M1Qi/R4R6KUhPZfrsJRt8FjZqxObrARLR5yVp3pwXAbjnuY9YgcIMd+qm43M5dMIEXVphIYELciSizlFTkXEu+0ux/uqiGmJ6mh"
  },
  "files": [
   {
@@ -51,6 +51,11 @@
    "file": "changes/2026-12-08T10-38-26Z.json",
    "version": "2026-12-08T10:38:26Z",
    "records": 0
+  },
+  {
+   "file": "changes/2026-12-09T04-54-21Z.json",
+   "version": "2026-12-09T04:54:21Z",
+   "records": 1
   }
  ]
 }
