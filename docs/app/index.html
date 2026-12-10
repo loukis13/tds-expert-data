@@ -1009,6 +1009,7 @@ html.st-fullscreen,html.st-fullscreen body,html.st-fullscreen #sheet{overflow:hi
 .studio-shell .st-box:not(.st-full){width:100%;aspect-ratio:1.55;border:0;box-shadow:none;margin:0}
 html.st-fullscreen #tabbar,.st-full .st-tools,.st-full .st-hint,html.st-fullscreen .studio-shell>header{display:none!important}
 .xp-info>h2{font-size:1.1rem;border-bottom:1px solid #ddd;padding-bottom:9px}
+.st-edit-tabs{display:flex;gap:4px;margin:8px 0}.st-edit-tabs button{flex:1;padding:10px;background:white;border:1px solid #ccc;font-weight:700;color:inherit}.st-edit-tabs [aria-pressed=true]{background:#f5e1e6;border-color:#98002d;color:#88002a}.st-own-editor{padding:10px}.st-own-editor .st-own-part{padding:12px;background:white;border:1px solid #ddd}.st-own-editor .st-own-part>b{color:#95002c}.st-own-editor .st-own-part p{margin:4px 0 12px}.st-own-editor .st-up{cursor:pointer}.st-owns:empty::after{content:attr(data-empty);font-size:.875rem;color:#666}
 </style>
 </head>
 <body>
@@ -4203,20 +4204,31 @@ const stScene=(part,label)=>`<div class="st-scene" data-part="${part}"${part==="
 <div class="st-sws" role="radiogroup" aria-label="${esc(tx(label))}">${ST_SCENE.map(c=>`<button type="button" class="st-sw" data-col="${c}" data-part="${part}" style="background:${c}" aria-label="${c}" title="${c}"></button>`).join("")}<label class="st-sw st-pick" title="${esc(tx("stCustom"))}"><input type="color" value="#ffffff" data-colpick="${part}" aria-label="${esc(tx("stCustom"))}"><span aria-hidden="true">+</span></label></div></div>`;
 /* View with Own Label: one upload for the container (its walls and its base) and one for the lid, each with its
    own cards; Copilot turns each file into that part's artwork */
-const stOwnPart=(id,part,choose)=>`<div class="st-own-part" data-own-part="${part}"><div class="st-owns" data-owns="${id}" data-part="${part}"></div>
-<p class="st-why">${esc(tx(choose))}</p>
-<div class="st-ups"><label class="st-up">${ST_IC.photo}<span>${esc(tx("stUpPhoto"))}</span><input type="file" accept="image/*" data-own-up="${id}" data-part="${part}"></label><label class="st-up">${ST_IC.pdf}<span>${esc(tx("stUpPdf"))}</span><input type="file" accept=".pdf,application/pdf" data-own-up="${id}" data-part="${part}"></label></div>
-<div class="st-msg" role="status" data-part="${part}"></div></div>`;
+const stLocal=(en,el)=>S.lang==="el"?el:en;
+function stEditPart(part){
+  for(const button of document.querySelectorAll("#sheet [data-edit-part]")){
+    const key=button.dataset.editPart,available=!!(key==="lid"?STV.model?.lidArea:STV.model?.band);
+    button.disabled=!available;button.setAttribute("aria-pressed",String(key===part&&available));
+    const panel=document.querySelector('#sheet [data-own-part="'+key+'"]');if(panel)panel.hidden=!available||key!==part;
+  }
+}
+function stOwnPart(id,part){
+  const lid=part==="lid",pick=(kind,accept,title)=>`<label class="st-up">${kind==="photo"?ST_IC.photo:ST_IC.pdf}${title}<input type="file" accept="${accept}" data-own-up="${id}" data-kind="${kind}" data-part="${part}"></label>`;
+  return `<div class="st-own-part" data-own-part="${part}" hidden><b>${lid?stLocal("Lid label","Ετικέτα καπακιού"):stLocal("Container label","Ετικέτα δοχείου")}</b>
+  <p>${lid?stLocal("Covers the top of the lid","Καλύπτει το πάνω μέρος του καπακιού"):stLocal("Wraps around the sides","Τυλίγεται γύρω από τα τοιχώματα")}</p>
+  <div class="st-ups">${pick("photo","image/*",stLocal("Upload any photo","Ανέβασμα φωτογραφίας"))}<details><summary class="st-up">${ST_IC.pdf}${stLocal("Upload artwork","Ανέβασμα μακέτας")}</summary>${pick("artwork","application/pdf,.pdf","PDF")}${pick("artwork","image/png,.png","PNG")}</details></div>
+  <div class="st-owns" data-owns="${id}" data-part="${part}"></div><div class="st-msg" role="status" data-part="${part}"></div></div>`;
+}
 function stLabelHTML(r){
   const id=esc(r.id);
   return`<details class="st-lab"><summary><span>${esc(tx("stEdit"))}</span>${ST_IC.down}</summary><div class="st-lab-b">
 <details class="st-opt" data-opt="col"><summary><span>${esc(tx("stColors"))}</span>${ST_IC.right}</summary><div class="st-opt-b">${stScene("container","stContainer")}${stScene("lid","stLid")}</div></details>
 <details class="st-opt" data-opt="ex"><summary><span>${esc(tx("stExample"))}</span>${ST_IC.right}</summary><div class="st-opt-b">
 <div class="st-arts" data-arts="${id}" role="radiogroup" aria-label="${esc(tx("stArtwork"))}"></div></div></details>
-<details class="st-opt" data-opt="own"><summary><span>${esc(tx("stOwn"))} <button type="button" class="st-help" aria-label="${S.lang==="el"?"Πληροφορίες ετικέτας":"Label upload information"}">ⓘ</button></span>${ST_IC.right}</summary><div class="st-opt-b">
+<section class="st-opt st-own-editor" data-opt="own"><strong>${stLocal("Use your own label","Χρησιμοποιήστε τη δική σας ετικέτα")}</strong><div class="st-opt-b"><div class="st-edit-tabs">${["container","lid"].map(p=>`<button type="button" data-edit-part="${p}">${esc(tx(p==="lid"?"stLid":"stContainer"))}</button>`).join("")}</div>
 ${stOwnPart(id,"container","stOwnChoose")}${stOwnPart(id,"lid","stOwnChooseLid")}
 <p class="st-why st-noarea" hidden>${esc(tx("stNoArea"))}</p>
-</div></details></div></details>`;
+</div></section></div></details>`;
 }
 /* ---- showing a product: the 3D Studio model (exact or fitted), or the model built from the data sheet ---- */
 const STU={thumbs:new Map(),seq:0};
@@ -4267,7 +4279,7 @@ async function stMount(r){
   for(const k of["label","lid","art","lidart","baseart"])stTexture(k,null);
   /* the own-label uploads this product has: the container's where it has walls for a label, the lid's where it has a lid */
   {const oc=$("#sheet .st-own-part[data-own-part=container]"),ol=$("#sheet .st-own-part[data-own-part=lid]"),na=$("#sheet .st-noarea");
-   if(oc)oc.hidden=!STV.model.band;if(ol)ol.hidden=!dec.lidArea;if(na)na.hidden=!!(STV.model.band||dec.lidArea);}
+   stEditPart(STV.model.band?"container":"lid");if(na)na.hidden=!!(STV.model.band||dec.lidArea);}
   stage.appendChild(STV.cv);STV.host=host;
   const top=$("#sheet .sheet-top");if(top)host.style.setProperty("--st-top",top.offsetHeight+"px");
   const h=stHome();STV.az=h.az;STV.el=h.el;STV.zoom=1;STV.goal=null;STV.vel=0;
@@ -4418,6 +4430,7 @@ function stOwnCards(){
   for(const part of["container","lid"]){
     const box=$(`#sheet [data-owns][data-part=${part}]`);if(!box)continue;
     const lid=part==="lid";
+    box.dataset.empty=lid?stLocal("No lid artwork added","Δεν έχει προστεθεί μακέτα καπακιού"):stLocal("No container artwork added","Δεν έχει προστεθεί μακέτα δοχείου");
     box.innerHTML=(STU.own||[]).filter(e=>stPartOfOwn(e,mo)===part).map(e=>{const on=(lid?mo.state.lidArt:mo.state.art)==="own:"+e.id,off=e.status!=="ready";
       return`<div class="st-own${on?" on":""}${off?" st-off":""}"><button type="button" class="st-own-pick" data-art="own:${esc(e.id)}"${off?" disabled":""} role="radio" aria-checked="${on}"><span class="st-own-img${e.slug||lid?" st-sq":""}">${e.thumb?`<img alt="" src="${e.thumb}">`:""}${e.status==="wait"||e.copilot==="wait"?'<span class="spin"></span>':""}</span><b>${esc(stExportName(e))}</b><span class="st-own-sub">${esc(sub(e))}</span>${e.proofPreview?'<small>'+esc(S.lang==="el"?"Προεπισκόπηση. Ελέγξτε το ανάπτυγμα του συγκεκριμένου καλουπιού πριν από την παραγωγή.":"Placement preview. Verify against this mould’s dieline before production.")+'</small>':""}</button>${on?ST_IC.check:""}${off?"":`<button type="button" class="btn small" data-download-art="${esc(e.id)}">${S.lang==="el"?"Λήψη PNG":"Download PNG"}</button>`}<button type="button" class="st-own-del" data-own-del="${esc(e.id)}" aria-label="${esc(tx("stOwnDel"))}" title="${esc(tx("stOwnDel"))}">${ST_IC.bin}</button></div>`;}).join("");
   }
@@ -4442,7 +4455,7 @@ async function stPdfRaster(file,printOnly=false){
     const c=document.createElement("canvas");c.width=Math.ceil(view.width);c.height=Math.ceil(view.height);
     const config=await doc.getOptionalContentConfig();
     if(printOnly)for(const [id,layer] of config){
-      if(/^(?:DV_(?:MF\d+|Legend|Trapping|Mask)|INFO|dieline|die[ -]?cut|cut[ _-]?contour|crop marks?|registration marks?)$/i.test(layer.name||""))config.setVisibility(id,false);
+      if(/^(?:DV_(?:MF\d+|Legend|Trapping|Mask)|INFO|CON|Dynamic Marks|dieline|die[ -]?cut|cut[ _-]?contour|crop marks?|registration marks?)$/i.test(layer.name||""))config.setVisibility(id,false);
     }
     await page.render({canvasContext:c.getContext("2d"),viewport:view,optionalContentConfigPromise:Promise.resolve(config)}).promise;
     return {blob:await new Promise(ok=>c.toBlob(ok,"image/png")),name:"page-1.png"};
@@ -4505,12 +4518,12 @@ function stDesign(im,band){
 /* the person's design for the lid, as the top of the lid seen from above (the back of the pack at the top): the picture
    fills it (cropped to it, never shrunk into a sticker); a picture with a transparent background (a logo) sits in the
    middle with the lid's own colour round it */
-function stLidDesign(im,area){
-  const tr=stTrim(im),src=tr.c,A=stClamp(area.w/area.d,.2,5),W=A>=1?1024:Math.round(1024*A),H=A>=1?Math.round(1024/A):1024;
+function stLidDesign(im,area,photo){
+  const tr=photo?{c:im}:stTrim(im),src=tr.c,A=stClamp(area.w/area.d,.2,5),W=A>=1?1024:Math.round(1024*A),H=A>=1?Math.round(1024/A):1024;
   const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.imageSmoothingQuality="high";
   const sFit=Math.min(W/src.width,H/src.height),sCover=Math.max(W/src.width,H/src.height);
-  if(tr.transparent){const s=sFit*(area.kind==="rect"?.86:.74);x.drawImage(src,W/2-src.width*s/2,H/2-src.height*s/2,src.width*s,src.height*s);return{c,bg:null};}
-  const bg=tr.bg||stEdge(src).hex,s=Math.min(sCover,sFit*1.6);
+  if(tr.transparent){const s=sFit;x.drawImage(src,W/2-src.width*s/2,H/2-src.height*s/2,src.width*s,src.height*s);return{c,bg:null};}
+  const bg=tr.bg||"#fff",s=photo?sCover:sFit;
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   x.drawImage(src,W/2-src.width*s/2,H/2-src.height*s/2,src.width*s,src.height*s);
   return{c,bg};
@@ -4539,7 +4552,7 @@ function stDielineMessage(){
 }
 function stPanelPrompt(r,band,label){
   const rect=band.kind==="rect";
-  const photo='For an ordinary photograph (including a photo on a PDF page), return {"kind":"photo","crop":[left,top,right,bottom]} with the complete photo bounds in page fractions. The app places the original photo '+(rect?'on both long walls, leaving both ends the selected container colour.':'once on the main front, with the remaining circumference in the selected container colour.')+' The external base gets a separate example label.';
+  const photo='For an ordinary photograph (including a photo on a PDF page), return {"kind":"photo","crop":[left,top,right,bottom]} with the complete photo bounds in page fractions. The app places the original photo '+(rect?'on both long walls, leaving both ends the dominant photo colour.':'once on the main front, with the remaining circumference in the dominant photo colour.')+' The external base gets a separate example label.';
   if(!rect)return photo;
   return 'Identify the original printable pixels of attachment 1, page 1, for '+r.code+'. Classify by content. '+photo+' For rectangular body artwork, treat the proof as a tub unfolded flat. Find the centre outside-bottom panel (often nutrition and barcode). Follow its shared edges: the long edges lead to the two long walls and short edges to the ends. No panel is the lid. Ignore approval boxes, notes, swatches, bleed and non-printing guides. Choose one complete impression. Preserve original text, barcode, logos and colours: return coordinates only, never redraw. Return JSON {"kind":"panels","base":[...],"long1":[...],"long2":[...],"end1":[...],"end2":[...]}. Each panel has four [x,y] corners, normalized to the whole first page, origin top left. For walls list rim-left,rim-right,base-right,base-left looking at the exterior, with lettering upright. For the underside list upper-left,upper-right,lower-right,lower-left viewed from below, with the front wall at the top and the right end on the right. long1 is the visible front, end1 the right-hand end. These names follow shared edges even on rotated proofs. Use the actual print perimeter just inside guides. If panel ownership or boundaries are unclear return {"kind":"dieline"}. The app maps these to the existing tapered model, keeping the rim and lid plain. This is placement for preview; production requires the selected tool\'s verified dieline.';
 }
@@ -4579,6 +4592,10 @@ function stPanelPlan(plan,im,band,colour,code){
     const [l,t,r,d]=crop;
     photoImage=document.createElement("canvas");photoImage.width=Math.max(1,Math.round((r-l)*im.width));photoImage.height=Math.max(1,Math.round((d-t)*im.height));
     photoImage.getContext("2d").drawImage(im,l*im.width,t*im.height,(r-l)*im.width,(d-t)*im.height,0,0,photoImage.width,photoImage.height);
+    const sample=document.createElement("canvas");sample.width=sample.height=32;const sx=sample.getContext("2d");sx.drawImage(photoImage,0,0,32,32);
+    const pixels=sx.getImageData(0,0,32,32).data,bins=new Map();
+    for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]<128)continue;const key=(pixels[i]>>5)*64+(pixels[i+1]>>5)*8+(pixels[i+2]>>5),bin=bins.get(key)||[0,0,0,0];bin[0]++;for(let j=0;j<3;j++)bin[j+1]+=pixels[i+j];bins.set(key,bin);}
+    const tone=[...bins.values()].sort((a,b)=>b[0]-a[0])[0];if(tone)colour="rgb("+tone.slice(1).map(v=>Math.round(v/tone[0])).join(",")+")";
     face=document.createElement("canvas");face.width=768;face.height=Math.round(768*(rect?short/long:1));const fx=face.getContext("2d");
     fx.fillStyle="#faf8f6";fx.fillRect(0,0,face.width,face.height);fx.fillStyle="#95002c";fx.textAlign="center";fx.font="bold 60px sans-serif";fx.fillText(code,384,face.height*.48);fx.font="28px sans-serif";fx.fillText("EXAMPLE LABEL",384,face.height*.7);
   }else{
@@ -4600,27 +4617,39 @@ function stPanelPlan(plan,im,band,colour,code){
   }
   b.x.fillStyle=colour||"#ffffff";b.x.fillRect(0,0,b.P,b.h);
   let left=front-long/2;
+  const alternate=rect&&photo&&Math.abs(band.a-band.b)/Math.max(band.a,band.b)<.025&&plan.axis===1;
   for(let i=0;i<(rect?4:1);i++){
     const w=widths[i];
-    if(!photo||i%2===0){
+    if(!photo||i%2===(alternate?1:0)){
       const tile=photo?photoImage:stPanelTexture(im,plan[faces[i]],Math.max(1,Math.round(2048*w/b.P)),b.c.height);
-      const fit=Math.min(w/tile.width,b.h/tile.height),dw=photo?tile.width*fit:w,dh=photo?tile.height*fit:b.h;
-      for(const shift of [-b.P,0,b.P])b.x.drawImage(tile,left+shift+(w-dw)/2,(b.h-dh)/2,dw,dh);
+      const fit=rect?Math.max(w/tile.width,b.h/tile.height):Math.min(w/tile.width,b.h/tile.height),dw=photo?tile.width*fit:w,dh=photo?tile.height*fit:b.h;
+      for(const shift of [-b.P,0,b.P]){b.x.save();b.x.beginPath();b.x.rect(left+shift,0,w,b.h);b.x.clip();b.x.drawImage(tile,left+shift+(w-dw)/2,(b.h-dh)/2,dw,dh);b.x.restore();}
     }
     left+=w;
   }
   return {c:b.c,face,bg:colour};
 }
 
+function stCurveWrap(im,plan,area){
+  if(area.kind==="rect")throw Error(stDielineMessage());
+  const curves=[plan.top,plan.bottom];
+  if(!curves.every(q=>Array.isArray(q)&&q.length===4&&q.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&n>=-.1&&n<=1.1))))throw Error(stDielineMessage());
+  const point=(q,t,k)=>q[0][k]*(1-t)**3+3*q[1][k]*t*(1-t)**2+3*q[2][k]*t*t*(1-t)+q[3][k]*t**3;
+  const src=document.createElement("canvas");src.width=im.width;src.height=im.height;
+  const sx=src.getContext("2d");sx.drawImage(im,0,0);const data=sx.getImageData(0,0,src.width,src.height).data;
+  const b=stBandCanvas(area),W=b.c.width,H=b.c.height,out=b.x.createImageData(W,H);
+  for(let x=0;x<W;x++){
+    const t=(x+.5)/W,top=[0,1].map(k=>point(plan.top,t,k)),bottom=[0,1].map(k=>point(plan.bottom,t,k));
+    if(Math.hypot(bottom[0]-top[0],bottom[1]-top[1])<.01)throw Error(stDielineMessage());
+    for(let y=0;y<H;y++){const v=(y+.5)/H,px=Math.floor((top[0]*(1-v)+bottom[0]*v)*src.width),py=Math.floor((top[1]*(1-v)+bottom[1]*v)*src.height);
+      if(px<0||py<0||px>=src.width||py>=src.height)throw Error(stDielineMessage());
+      const i=4*(py*src.width+px),j=4*(y*W+x);for(let k=0;k<4;k++)out.data[j+k]=data[i+k];}
+  }
+  b.x.putImageData(out,0,0);return {c:b.c,face:null,bg:null};
+}
 function stCopilotPrompt(r,band,label){
   if(band.kind==="rect")return stPanelPrompt(r,band,label);
-  const{sizes,deco}=ownLabelFacts(r),A=band.P/band.h;
-  const wide=band.kind==="rect"&&band.a&&band.b?2*Math.max(band.a,band.b):band.front||band.P/2;
-  return `Prepare a single flat wall texture for ${r.code} from "${label.name}". Target ${band.P.toFixed(2)} × ${band.h.toFixed(2)} mm, aspect ${A.toFixed(4)}:1. ${sizes}. TDS decoration specifications: ${deco||"use the model dimensions above"}. Left and right edges meet at the back. Front centre is at 50% of wrap width. Large faces are approximately ${wide.toFixed(2)} mm wide. ${band.kind==="rect"&&band.b>band.a?"Large face centres at 25% and 75%.":"Large face centres at 50% and across the 0/100% seam."}
-Classify the FIRST attachment by its visual content, including all PDF pages. The second attachment, when supplied, shows this product's example label layout and is for geometry only.
-PRINT ARTWORK (including a raster proof or dieline): isolate one set of production artwork. Remove colour bars, registration marks, job notes, white page surround and repeated proof copies. Straighten the tapered diecut or unfold the rectangular tub panels. Put the original front, sides and back in their matching positions, upright. Preserve the supplied text, artwork and proportions. No new branding. Do not copy graphics from the example.
-ORDINARY PHOTO only: ${stPanelPrompt(r,band,label)} Return that JSON alone. The following image output applies only to print artwork.
-Return ONE edge-to-edge rectangular wall strip in the target aspect ratio, with print filling the full wall height. Do not draw the curved dieline, a proof sheet, a lid, a base or a product rendering. The app maps this strip into the same UV layout as the product example.`;
+  return "Identify the original wall artwork in attachment one for "+r.code+" ("+band.P.toFixed(1)+" by "+band.h.toFixed(1)+" mm). The second attachment is its example layout. Return JSON only: {\"kind\":\"wrap\",\"top\":[...],\"bottom\":[...]}. Each edge is a cubic Bezier with four [x,y] pairs: left endpoint, left and right control points, right endpoint. Normalize against the entire first page, origin top left. Follow the actual curved printable rim and base edges of ONE impression. Top and bottom must run in the same reading direction. For a straight strip put controls one third and two thirds along each edge. Exclude proof furniture, guides and surrounding white space. The app samples the original pixels across the entire circumference and full printable height. If you cannot identify these edges reliably return {\"kind\":\"dieline\"}.";
 }
 function stCopilotShort(r,band,label){return stCopilotPrompt(r,band,label);}
 /* the same for the lid: one picture of the top of the lid, seen from above */
@@ -4651,23 +4680,24 @@ async function stMakeOwn(e,mo,im,via,plan){
   /* a lid label: the design for the top of the lid */
   if(e.part==="lid"){
     if(!mo.lidArea)throw Error("no lid");
-    const d=stLidDesign(im,mo.lidArea);
+    const d=stLidDesign(im,mo.lidArea,e.kind==="photo");
     e.design=await new Promise(ok=>d.c.toBlob(ok,"image/png"));e.bg=d.bg;e.via=via;e.face=null;e.art=null;e.slug=null;
     e.thumb=stLidThumb(d.c,mo.lidArea.kind);return;
   }
   /* the person's design for this product, in its artwork layout when it has a 3D Studio model */
   const area=mo.band||(mo.lidPlane?{P:mo.lidPlane.w,h:mo.lidPlane.d,front:mo.lidPlane.w}:null);
-  if(via==="file"&&mo.studio&&stFitsLayout(mo.parts,im)){
+  if(e.kind!=="photo"&&via==="file"&&mo.studio&&stFitsLayout(mo.parts,im)){
     const c=document.createElement("canvas");c.width=c.height=2048;c.getContext("2d").drawImage(im,0,0,2048,2048);
     e.art=await new Promise(ok=>c.toBlob(ok,"image/png"));e.slug=mo.studio.slug;e.thumb=stSqThumb(c);e.design=null;e.via="ready";return;
   }
   let d;
   if(plan){
-    if(plan.kind==="panels" && e.source && (e.source.type==="application/pdf" || /\.pdf$/i.test(e.source.name))){
+    if(["panels","wrap"].includes(plan.kind) && e.source && (e.source.type==="application/pdf" || /\.pdf$/i.test(e.source.name))){
       const print=await stPdfRaster(e.source,true);
       im=await stBlobImage(print.blob);
     }
-    d=stPanelPlan(plan,im,area,e.colour||mo.spec?.colour,e.code);
+    if(plan.kind==="photo")plan={...plan,axis:e.axis};
+    d=plan.kind==="wrap"?stCurveWrap(im,plan,area):stPanelPlan(plan,im,area,e.colour||mo.spec?.colour,e.code);
   }
   else if(via==="copilot"&&area.kind==="rect"){throw Error(stDielineMessage());}
   else if(via==="copilot"){
@@ -4718,7 +4748,7 @@ async function stOriginalUpload(file){
   return file;
 }
 
-async function stOwnUpload(r,file,part){
+async function stOwnUpload(r,file,part,kind){
   const mo=STV.model,lid=part==="lid",msg=$(`#sheet .st-msg[data-part=${lid?"lid":"container"}]`);if(!mo||mo.r!==r)return;
   const area=lid?mo.lidArea:mo.band;
   if(!area){if(msg)msg.textContent=tx("stNoArea");return;}
@@ -4727,10 +4757,10 @@ async function stOwnUpload(r,file,part){
   if(msg)msg.textContent=tx("stPreparing");
   let lab;
   try{lab=await stLabelFile(file);}catch(e){if(msg)msg.textContent=String(e.message||e);return;}
-  const prompt=()=>lid?stCopilotLidPrompt(r,area,lab):stCopilotPrompt(r,area,lab);
+  const prompt=()=>kind==="photo"&&!lid?'Identify the complete upright photograph in the first attachment for '+r.code+'. Return only {"kind":"photo","crop":[left,top,right,bottom]} in normalized page coordinates. Preserve the subject. The app maps the photo onto opposing large walls or the curved front, fills remaining walls with its dominant colour and fits an example to the entire underside.':(kind==="photo"?"Fit this photo to the full lid top using proportional scaling and cropping. ":"This upload is print artwork. Preserve the original printable graphics. Follow the selected product example layout. Fill the complete printable surface. ")+(lid?stCopilotLidPrompt(r,area,lab):stCopilotPrompt(r,area,lab));
   const nk="ownArtworkN:"+r.id,n=Math.max(store.get(nk,0)|0,...(STU.own||[]).filter(x=>x.pid===r.id).map(x=>Number(x.n)||0))+1;store.set(nk,n);
-  const e={source:file,colour:mo.state.colour,id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),pid:r.id,code:r.code,part:lid?"lid":"container",n,at:Date.now(),via:"file",status:"ready",design:null,face:null,art:null,slug:null,bg:null,thumb:""};
-  if(!phoneHost() && !(lab.im&&!lid&&mo.studio&&stFitsLayout(mo.parts,lab.im))){
+  const e={kind,axis:Math.random()<.5?0:1,source:file,colour:mo.state.colour,id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),pid:r.id,code:r.code,part:lid?"lid":"container",n,at:Date.now(),via:"file",status:"ready",design:null,face:null,art:null,slug:null,bg:null,thumb:""};
+  if(kind!=="photo"&&!phoneHost() && !(lab.im&&!lid&&mo.studio&&stFitsLayout(mo.parts,lab.im))){
     if(!msg)return;
     const greek=S.lang==="el";
     const k=mo.state.art?.startsWith("art:")?Number(mo.state.art.slice(4)):0;
@@ -4768,7 +4798,8 @@ async function stOwnUpload(r,file,part){
     return;
   }
   // On the phone only an already fitted upload can skip Copilot.
-  if(lab.im&&(!phoneHost()||(!lid&&mo.studio&&stFitsLayout(mo.parts,lab.im)))){try{await stMakeOwn(e,mo,lab.im,"file");}catch(err){console.warn("own label:",err);}}
+  if(kind==="photo"&&lab.im){await stMakeOwn(e,mo,lab.im,"file",{kind:"photo",crop:[0,0,1,1]});}
+  else if(lab.im&&(!phoneHost()||(!lid&&mo.studio&&stFitsLayout(mo.parts,lab.im)))){try{await stMakeOwn(e,mo,lab.im,"file");}catch(err){console.warn("own label:",err);}}
   const ready=e.via==="ready";
   if(!phoneHost()&&!e.art&&!e.design){if(msg)msg.textContent=tx("stNotImage");return;}
   if(phoneHost()&&!ready){
@@ -4787,10 +4818,10 @@ async function stOwnUpload(r,file,part){
         artwork.push({name:r.code+"-example-layout.png",url:c.toDataURL("image/png")});
       }else if(example?.thumb?.startsWith("data:image/"))artwork.push({name:r.code+"-layout-reference",url:example.thumb});
     }
-    e.status="wait";e.copilot="wait";
+    e.status=e.design||e.art?"ready":"wait";e.copilot="wait";
     await stStore.put(e);STU.own=(STU.own||[]).concat(e);
     if(e.status==="ready")stSelect("own:"+e.id,true);else stOwnCards();
-    Native.post({type:"copilotLabel",label:e.id,text:prompt(),short:lid?stCopilotLidShort(r,area,lab):stCopilotShort(r,area,lab),lang:S.lang,artwork});
+    Native.post({type:"copilotLabel",label:e.id,text:prompt(),short:prompt(),lang:S.lang,artwork});
     if(msg)msg.textContent=tx(lid?"stSentCopilotLid":"stSentCopilot");
   }else{
     await stStore.put(e);STU.own=(STU.own||[]).concat(e);if(msg)msg.textContent=ready?tx("stOwnAsIsNote"):"";
@@ -4805,6 +4836,8 @@ async function stOwnArrived(m){
   const e=Object.assign({},e0,{via:"copilot",design:null,face:null,art:null,slug:null,thumb:"",copilot:null});
   if(m.state==="done"&&(m.url||m.plan)){
     try{
+      if(e.kind==="artwork"&&m.plan?.kind==="photo")throw Error(stDielineMessage());
+      if(e.kind==="photo"&&e.part!=="lid"&&m.plan?.kind!=="photo")throw Error("Expected photo crop");
       if(m.plan?.kind==="dieline")throw Error(stDielineMessage());
       const im=m.plan?(await stLabelFile(e0.source)).im:await new Promise((res,no)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>no(Error("picture"));i.src=m.url;});
       if(im&&(m.plan||stUsable(im))){
@@ -4823,13 +4856,13 @@ async function stOwnArrived(m){
   const shown=ok?e:e0,lid=shown.part==="lid";
   const open=STV.model&&STV.model.r.id===shown.pid&&STV.host&&STV.host.isConnected;
   const say=shown.needsDieline?stDielineMessage():shown.status!=="ready"?tx("stOwnNone",shown.code):ok?tx(lid?"stOwnLidReady":"stOwnReady",shown.n,shown.code):tx(lid?"stOwnLidFromFile":"stOwnFromFile",shown.n,shown.code);
-  if(open){await stOwnList();if(shown.status==="ready"){const d=$("#sheet .st-opt[data-opt=own]");if(d)d.open=true;const l=$("#sheet .st-lab");if(l)l.open=true;if(stPartOfOwn(shown,STV.model)==="lid")STV.model.state.lidArt="";else STV.model.state.art="";stSelect("own:"+shown.id);}
+  if(open){await stOwnList();stEditPart(lid?"lid":"container");if(shown.status==="ready"){const d=$("#sheet .st-opt[data-opt=own]");if(d)d.open=true;const l=$("#sheet .st-lab");if(l)l.open=true;if(stPartOfOwn(shown,STV.model)==="lid")STV.model.state.lidArt="";else STV.model.state.art="";stSelect("own:"+shown.id);}
     const msg=$(`#sheet .st-msg[data-part=${stPartOfOwn(shown,STV.model)}]`);if(msg)msg.textContent=ok?"":say;}
   else{if(shown.status==="ready")STU.fresh=shown;toast(say,5000);}
 }
 document.addEventListener("click",async ev=>{
   const t=ev.target;if(!t.closest||!t.closest("#sheet"))return;
-  if(t.closest(".st-help")){ev.preventDefault();toast(S.lang==="el"?"Ανεβάστε ξεχωριστά αρχεία για το δοχείο και το καπάκι.":"Upload separate documents for the container and the lid.",6000);return;}
+  if(t.closest("[data-edit-part]")){stEditPart(t.closest("[data-edit-part]").dataset.editPart);return;}
   const st=t.closest("[data-st]");if(st){const k=st.dataset.st;if(k==="reset")stReset();else if(k==="shot")stShot();else if(k==="full")stFull(true);else if(k==="exit")stFull(false);return;}
   const art=t.closest("[data-art]");if(art&&!art.disabled){stSelect(art.dataset.art,false,true);return;}
   const col=t.closest("[data-col]");if(col&&STV.model){if(col.dataset.part==="lid")STV.model.state.lidColour=col.dataset.col;else STV.model.state.colour=col.dataset.col;stSceneSync();stKick();return;}
@@ -4856,7 +4889,7 @@ document.addEventListener("input",ev=>{const p=ev.target.matches&&ev.target.matc
 document.addEventListener("change",ev=>{
   const id=ev.target.dataset&&ev.target.dataset.ownUp,file=ev.target.files&&ev.target.files[0];if(!id||!file)return;
   const part=ev.target.dataset.part==="lid"?"lid":"container";
-  ev.target.value="";const r=S.byId.get(id);if(r)stOwnUpload(r,file,part);
+  ev.target.value="";const r=S.byId.get(id);if(r)stOwnUpload(r,file,part,ev.target.dataset.kind);
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&document.documentElement.classList.contains("st-fullscreen")){ev.stopPropagation();stFull(false);}},true);
 function itemHTML(r) {
