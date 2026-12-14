@@ -22,7 +22,7 @@ Access by anyone else is unauthorized. Any form of disclosure, reproduction or d
   var KEY = "tds-preview-key";
   var settings = {
     platform: OS,
-    version: "1.3.0",
+    version: "1.3.1",
     claudeUrl: "https://claude.ai/artifact/CnwDiBrXKpD5J7hRpCtzbD",
     insets: OS === "ios" ? { top: 59, bottom: 34 } : { top: 32, bottom: 20 }
   };
@@ -1227,7 +1227,11 @@ body.sheet-open .usecnav,body.u-page .usecnav{display:none}
 .uvis .st-opt-b{background:#fff;padding-top:12px}
 .uvis .pics{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .uvis .pic{flex:none;max-width:100%;width:auto;aspect-ratio:auto;margin:0}
-.uvis .pic button{display:block;padding:0;border:0;background:none;max-width:100%;border-radius:0!important}
+.uvis .pic .pics button{display:block;padding:0;border:0;background:none;max-width:100%;border-radius:0!important}
+/* 1.3.1: the drawing's caption keeps its width, and its Enlarge button looks like a button again */
+.uvis .upcap{display:flex;align-items:center;gap:10px;margin-top:8px;width:100%}
+.uvis .upcap .note{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.4}
+.uvis .upcap .ubtn{display:inline-flex;flex:none;width:auto;height:34px;padding:0 12px;line-height:1.2;border:1px solid #C3C4C8;border-radius:9px!important;background:#fff;cursor:pointer}
 .uvis .pic img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain}
 .uvis .vnone{text-align:center;color:var(--muted);padding:30px 10px;margin:0}
 .uvis .xp-frame{display:flex;justify-content:center;margin:0 0 10px}
@@ -1331,6 +1335,12 @@ body.u-page .masthead-in{padding-bottom:10px}
 .uxcard .ucode{font-size:15.5px}
 .uxcard b{font-size:14.5px;font-weight:700;line-height:1.3}
 .uxcard small{font-size:13.5px;color:var(--muted);line-height:1.3}
+/* 1.3.1: under "All", each category starts with its name and how many products it holds */
+.uxp .uxh{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:15px;font-weight:700;color:var(--ink)}
+.uxp .uxh:first-child{margin-top:0}
+.uxp .uxh .sw{width:10px;height:10px;border-radius:2px;background:#2B2C2E;flex:none}
+.uxp .uxh span{color:var(--muted);font-weight:500}
+.uxp .uempty{grid-column:1/-1;margin-top:0}
 /* the data panel */
 .uchk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px!important;padding:13px 15px;cursor:pointer;font-family:inherit;color:var(--ink)}
 .uchk .i{width:44px;height:44px;border-radius:10px;background:#FFF1CC;color:#7A4F00;display:grid;place-items:center;flex:none}
@@ -1420,6 +1430,101 @@ body.u-menu .cmpbar,body.u-page .cmpbar{display:none!important}
 .lock .lang{border:1px solid rgba(255,255,255,.62);border-radius:8px!important;overflow:hidden;display:flex;background:transparent;padding:0;box-shadow:none}
 .lock .lang button{width:48px;height:34px;border-radius:0!important;background:transparent;color:#fff;font-weight:700;font-size:15px;padding:0;min-width:0;border:0}
 .lock .lang button[aria-pressed="true"]{background:#fff;color:#2B2C2E}
+
+/* ==== TDS Expert 1.3.1: the look of the reference screen of 14 Dec 2026 ==============================================
+   Title row: logo | TDS Expert ... EN | ΕΛ. Second row: Thrace Group Rigid Packaging ... ● the date of the data (it still
+   opens Data and updates). A slightly tighter search board and chips; above the list "300 data sheets" with Sections and
+   Sort; cards with a thin rule under the description and the six values under it, units in the value's colour; darker
+   secondary text. Only the look changes: every button, sheet and page works as in 1.3.0. */
+:root,body{--muted:#5F6064}
+/* title row: the language switch is always here; while scrolled down, a phone narrower than 440 px shows the search button instead */
+.masthead .lang.lang-c{display:flex;margin-left:auto}
+.masthead .jump:not([hidden])~.lang.lang-c{margin-left:0}
+@media (max-width:439px){body:not(.u-page) .masthead.has-jump .lang.lang-c{display:none}}
+.masthead .lang button{width:46px;height:30px;font-size:14.5px}
+.masthead h1.hd-name{font-weight:600}
+.hd-logo{height:11px}
+@media (min-width:420px){.hd-logo{height:12px}}
+/* second row: the date of the data as plain text, with its dot */
+.hd-r2 .status{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 4px;margin:0 -4px 0 auto;border:0;border-radius:8px!important;background:transparent;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;max-width:none;overflow:visible;flex:none;cursor:pointer;box-shadow:none}
+.hd-r2 .status:hover{background:rgba(255,255,255,.1)}
+.hd-r2 .status .dot{width:8px;height:8px}
+.hd-r2 .status #statusTxt{overflow:visible}
+@media (max-width:419px){.masthead h1.hd-name{font-size:18px}}
+/* the search board, a little tighter, with a larger hint */
+#askForm{margin:8px 0 0!important}
+.srch{padding:12px 14px}
+#q{font-size:17px;line-height:1.3;height:22px}
+.srch-h{width:30px;height:30px;right:6px;bottom:8px;border-radius:8px!important}
+.b-ask,.b-ai{height:42px}
+.band-in,.band .band-in{padding-bottom:11px}
+/* chips */
+.uchips{padding:10px 16px}
+.uchip{height:32px;padding:0 14px;border-color:#CDCED2}
+.upill{height:32px}
+.upill .x{width:22px;height:22px;border-radius:11px}
+/* above the list: the count, then Sections and Sort */
+.ucount{margin:2px 2px 0;min-height:30px;font-size:15px;color:var(--ink)}
+.ucount>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usortb{border-color:#D5D6DA}
+.usortb.sm{height:30px;padding:0 11px;font-size:13.5px;gap:6px}
+.usecb svg{margin-right:-2px}
+body.u-secb .usecnav{display:none}
+#results>.list{padding-top:9px}
+/* cards */
+.ubox{border-color:#55565A}
+.uc-h .uchev{color:#2B2C2E}
+.ucard .ucode{font-size:18px}
+.uc-pl{color:#55565A;font-size:14px}
+.uc-d{color:var(--ink);font-size:15.5px}
+.uvals{margin:12px 0 0;padding:12px 0 0 24px;border-top:1px solid #E3E4E7}
+.uvals small{color:#55565A;font-size:13px}
+.uvals b{color:#1F2022;font-size:18px}
+.uvals b i{color:inherit;font-weight:700;font-size:14px}
+.uvals .tx b{font-size:14.5px}
+.uvals .lg b{font-size:16px}
+.uvals .na b{color:#55565A;font-weight:500}
+.uc-f,.uwhy,.ulbl,.upics{margin-left:24px}
+.usub{padding-left:24px}
+.group-h span{color:#55565A}
+
+/* ==== 1.3.1, second part: the photo of 14 Dec with the views ==========================================================
+   Chips on a light grey band; under them a white row of views (Info, Pallet, Decoration, Photos), the active one red
+   with a red bar under it; the count row with Sections, Sort and the table switch. The views row also stands above an
+   answer by code, whose card follows the chosen view. */
+.uchips{background:#E6E7EB;border-bottom:1px solid #D5D6DB}
+.uviews{background:#fff;border-bottom:1px solid #DCDDE2}
+.uviews[hidden],body.u-page #uViews{display:none!important}
+.uviews-in{display:flex;max-width:var(--u-max);margin:0 auto;padding:0 6px}
+.uviews button{flex:1 1 0;min-width:0;height:42px;border:0;background:none;padding:0 2px;margin:0;font-family:inherit;font-size:15.5px;font-weight:700;line-height:1;color:#2B2C2E;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0!important;box-shadow:none}
+.uviews button span{position:relative;display:inline-block;white-space:nowrap}
+.uviews button[aria-selected="true"]{color:var(--red)}
+.uviews button[aria-selected="true"] span::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-14px;height:4px;border-radius:3px;background:var(--red)}
+.uviews button:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+@media (max-width:359px){.uviews button{font-size:14px}}
+/* the count row */
+.usortb.sm{height:28px;padding:0 10px;font-size:13.5px;gap:5px;border-radius:9px!important}
+.usortb.sm.usecb{padding:0 8px 0 11px;gap:4px}
+.usortb.sm.uicb{width:30px;padding:0;justify-content:center;flex:none;gap:0}
+.usortb.sm.uicb svg{width:16px;height:16px}
+.usortb[aria-pressed="true"]{background:#2B2C2E;border-color:#2B2C2E;color:#fff}
+.ucount,.urbar .urrow{gap:8px}
+@media (max-width:379px){.ucount,.urbar .urrow{gap:6px}.usortb.sm{padding:0 8px}.usortb.sm.usecb{padding:0 6px 0 9px}}
+/* the answer by code: tick box first, tapping the card opens the full TDS, the view's part of the TDS inside */
+.uans{cursor:pointer}
+.uans .ans-h .ubox{margin-right:2px}
+.uans.sel{background:#FDF1F2;border-color:#EBB9BF}
+.uans .acts,.uans .avw{cursor:default}
+.uans .avw .vsec{margin:0 0 10px}
+.uans .avw .vsec:last-child{margin-bottom:0}
+.uans .avw h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:none;letter-spacing:0}
+.uans .avw .kv,.uans .avw .spec-grid{width:100%}
+.uans .avw .spec-grid thead th{background:#F1F2F4;color:#2B2C2E}
+/* the full plant name where it fits, the short one ("Pack Xanthi", as on the cards) on a phone */
+.uans .ans-h .pl-s{display:none}
+@media (max-width:479px){.uans .ans-h .pl-l{display:none}.uans .ans-h .pl-s{display:inline}}
+/* product page: the PDF, Compare, Copy summary and Report to Quality buttons above Ask Copilot */
+.uacts-end .uacts{margin-top:0}
 </style>
 </head>
 <body>
@@ -1432,14 +1537,13 @@ body.u-menu .cmpbar,body.u-page .cmpbar{display:none!important}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     </button>
     <div class="lang lang-c" role="group" aria-label="Language / Γλώσσα" data-lang="en"><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="el" lang="el" aria-pressed="false" title="Ελληνικά">ΕΛ</button></div>
-    <button class="status" id="statusBtn" type="button" data-state="busy"><span class="dot"></span><span id="statusTxt">Loading data sheets</span></button>
   </div>
 </header>
 
 <section class="band" id="askSec" aria-label="Ask or search">
   <div class="band-in">
     <div class="hd-r2"><p class="sub" id="sub">Thrace Group Rigid Packaging<span class="sub-l"> (Thrace Pack, Thrace Ipoma, Thrace Synthetic Packaging &amp; Thrace Greiner)</span></p><span class="sp"></span>
-      <div class="lang" id="langSw" role="group" aria-label="Language / Γλώσσα" data-lang="en"><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="el" lang="el" aria-pressed="false" title="Ελληνικά">ΕΛ</button></div>
+      <button class="status" id="statusBtn" type="button" data-state="busy"><span class="dot"></span><span id="statusTxt">Loading data sheets</span></button>
     </div>
     <form id="askForm" autocomplete="off">
       <label for="q" class="vh" id="qLabel">Type a product code, or a code plus what you need</label>
@@ -1466,6 +1570,7 @@ body.u-menu .cmpbar,body.u-page .cmpbar{display:none!important}
 </section>
 <div class="udim" id="uDim" hidden></div>
 <div class="uchips" id="uChips" role="toolbar" aria-label="Filters"></div>
+<div class="uviews" id="uViews" role="tablist" aria-label="Views" hidden></div>
 
 <main class="wrap" id="main">
   <div class="urbar" id="uRbar"></div>
@@ -5951,24 +6056,28 @@ function headline(r, keys) {
   return { big: gv, sub: gl, si: hit.si, ri: hit.ri, dim };
 }
 function answerCard(r, keys) {
-  if (S.view && !keys.length) return viewCardHTML(r, true);
-  const hl = keys.length ? headline(r, keys) : null;
-  const rows = !keys.length ? [] : (hl && hl.text) ? rowsFor(r, ["length", "width", "height"]) : rowsFor(r, keys);
-  const figs = !keys.length ? keyFigs(r) : [];
+  /* 1.3.1: the views row above the answer decides what the card shows: Info (as before), Pallet, Decoration or Photos.
+     In every view the card has its tick box (to compare), opens the full TDS when it is tapped, and keeps PDF, Full TDS,
+     Copy and Compare. */
+  const seg = U_SEGS.some(x => x[0] === U.seg) ? U.seg : "", info = !seg;
+  const hl = info && keys.length ? headline(r, keys) : null;
+  const rows = !info || !keys.length ? [] : (hl && hl.text) ? rowsFor(r, ["length", "width", "height"]) : rowsFor(r, keys);
+  const figs = info && !keys.length ? keyFigs(r) : [];
   const ver = r.version ? `<span class="tag">${esc(uVer(r.version))}</span>` : "";
   const lf = liveFlag(r);
-  const v = vw(r);
-  return `<article class="ans" style="--co:${CO_VAR[r.company] || "var(--accent)"}">
-    <div class="ans-h"><span class="code">${esc(r.code)}</span><span class="plant">${esc(plantFull(r))}</span>${ver}${lf ? `<span class="flag new">${esc(lf)}</span>` : ""}</div>
+  const v = vw(r), id = esc(r.id), sel = S.compare.includes(r.id);
+  const view = seg === "pallet" || seg === "deco" ? `<div class="avw">${viewBodyHTML(r, seg)}</div>` : seg === "pics" ? `<div class="avw apics">${picsHTML(r)}</div>` : "";
+  return `<article class="ans uans${sel ? " sel" : ""}" data-uopen="${id}" style="--co:${CO_VAR[r.company] || "var(--accent)"}">
+    <div class="ans-h"><button type="button" class="ubox" role="checkbox" aria-checked="${sel}" data-utick="${id}" aria-label="${esc(tx(sel ? "u_unselect" : "u_select", r.code))}">${U_IC.check}</button><span class="code">${esc(r.code)}</span><span class="plant pl-l">${esc(plantFull(r))}</span><span class="plant pl-s">${esc(plantLabel(r))}</span>${ver}${lf ? `<span class="flag new">${esc(lf)}</span>` : ""}</div>
     <p class="ans-sub">${esc(v.title)}</p>
     ${hl && hl.text ? `<p class="headline">${esc(hl.text)}</p>` : ""}
     ${hl && hl.big ? `<p class="big">${bigValue(hl)}<small>${esc(hl.sub || "")}</small></p>` : ""}
     ${rows.length ? `<table class="kv"><tbody>${rows.map(x => { const [l, val] = disp(r, x); const hit = hl && hl.si === x.si && hl.ri === x.ri; const vv = uVal(val, l); return `<tr${hit ? ' class="hit"' : ""}><th>${esc(l)}</th><td>${hit ? `<mark>${esc(vv)}</mark>` : esc(vv)}</td></tr>`; }).join("")}</tbody></table>`
-      : (keys.length ? `<p class="note">${esc(tx("noRows", keys.map(k => tx("attr_" + k)).join(" / ")))}</p>` : "")}
+      : (info && keys.length ? `<p class="note">${esc(tx("noRows", keys.map(k => tx("attr_" + k)).join(" / ")))}</p>` : "")}
     ${figs.length ? figsHTML(figs, r) : ""}
-    ${S.view ? `<div class="vsec"><h4>${esc(tx("v_" + S.view))}</h4>${viewBodyHTML(r, S.view)}</div>` : ""}
+    ${view}
     ${v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}</b><span>${esc(c)}</span></div>`).join("")}
-    ${keys.includes("cert") ? certsMini(r) : ""}
+    ${info && keys.includes("cert") ? certsMini(r) : ""}
     <div class="acts">${pdfButtons(r)}<button class="btn small" type="button" data-open="${esc(r.id)}">${esc(tx("fullTds"))}</button><button class="btn small" type="button" data-copy="${esc(r.id)}" data-keys="${esc(keys.join(","))}">${esc(tx("copy"))}</button><button class="btn small" type="button" data-cmp="${esc(r.id)}">${S.compare.includes(r.id) ? U_IC.tick + esc(tx("u_inCmp")) : U_IC.plus + esc(tx("u_cmp"))}</button></div>
   </article>`;
 }
@@ -6016,7 +6125,7 @@ function renderAnswer() {
     html += `</div>`;
   }
   el.innerHTML = html;
-  if (S.view === "pics") watchPics();
+  if (U.seg === "pics") watchPics();
   return { list, byCode: !!byCode.list.length, cards };
 }
 
@@ -6620,7 +6729,8 @@ function renderStatus() {
     if (S.app.check.state === "checking") { b.dataset.state = "busy"; t.textContent = tx("checkingData"); return; }
     const at = appDataAt(); const d = at ? new Date(at) : null;
     b.dataset.state = S.app.check.state === "done" || S.app.check.state === "none" ? "ok" : "";
-    t.innerHTML = `<span class="st-pre">${esc(tx("dataDate", ""))}</span>${esc(d && !isNaN(d) ? d.toLocaleDateString(locale(), { day: "numeric", month: "short" }) : "")}`;
+    /* 1.3.1: the date of the data on its own, with the year ("11 Dec 2026"); the dot still shows the state */
+    t.textContent = d && !isNaN(d) ? fmtDate(at) : "";
     return;
   }
   const lv = S.live;
@@ -6629,7 +6739,7 @@ function renderStatus() {
   if (lv.checkedAt) { b.dataset.state = "ok"; t.textContent = tx("upToDate"); return; }
   const gd = S.meta && S.meta.generated ? new Date(S.meta.generated) : null;
   b.dataset.state = "";
-  t.innerHTML = `<span class="st-pre">${esc(tx("index", ""))}</span>${esc(gd && !isNaN(gd) ? gd.toLocaleDateString(locale(), { day: "numeric", month: "short" }) : "")}`;
+  t.textContent = gd && !isNaN(gd) ? fmtDate(S.meta.generated) : "";
 }
 
 /* ---------------- Microsoft 365 (live) ---------------- */
@@ -7473,7 +7583,7 @@ Object.assign(I18N.el, {
   u_moreW: n => n + " βάρη στο TDS", u_code: "Κωδικός", u_desc: "Περιγραφή", u_and: "και", updTitle: "Δεδομένα και ενημερώσεις"
 });
 
-const U = { tab: "products", seg: "", sort: "", table: false, vis: "3d", open: new Set(), why: new Set(), sheet: null, menu: "", xq: "", xshape: "", ckPlant: "", cmpAll: false, cmpDiff: true, certOpen: null, byCode: false, lastList: null };
+const U = { tab: "products", seg: "", sort: "", table: false, vis: "3d", open: new Set(), why: new Set(), sheet: null, menu: "", xq: "", xcat: "", ckPlant: "", cmpAll: false, cmpDiff: true, certOpen: null, byCode: false, lastList: null };
 const U_SHAPES = ["Round", "Rectangular", "Square", "Oval"];
 const U_TYPES = ["cup", "container", "bucket", "paper", "lid", "crate", "net"];
 const U_PROCS = ["Injection", "Thermoforming", "Paper"];
@@ -7481,6 +7591,49 @@ const U_PLANTS = PLANTS.filter(p => p[0]);
 const U_RANGES = ["c", "d", "h", "w"];
 const U_SORTS = [["", "s_cat"], ["w+", "s_w_up"], ["w-", "s_w_dn"], ["c+", "s_c_up"], ["c-", "s_c_dn"], ["d+", "s_d_up"], ["h+", "s_h_up"], ["p-", "s_p_dn"], ["code", "s_code"]];
 const U_SEGS = [["", "u_specs"], ["pallet", "u_pallet"], ["deco", "u_deco"], ["pics", "u_photos"]];
+/* 1.3.1: the categories of the 3D showroom and of the Products filters, in this order. Each one holds the matching
+   products of every section (Thrace Pack Xanthi and Ioannina, Thrace Ipoma, Thrace Greiner, Thrace Synthetic), as the
+   TDS SharePoint files them; the showroom's "All" lists every category in the same order, Crates last. */
+const U_XCATS = ["Round", "Rectangular", "Eurotub", "Thermoforming", "Oval", "PaperCups", "Special", "PaperLids", "Crates"];
+Object.assign(I18N.en, {
+  u_xc_Round: "Round", u_xc_Rectangular: "Rectangular", u_xc_Eurotub: "Eurotub", u_xc_Thermoforming: "Thermoforming", u_xc_Oval: "Oval",
+  u_xc_PaperCups: "Paper Cups", u_xc_Special: "Special", u_xc_PaperLids: "Paper Lids", u_xc_Crates: "Crates", u_xNone: "No product here matches the search.",
+  u_fCat: "Category", u_specs: "Info", u_pallet: "Pallet", u_views: "Views"
+});
+Object.assign(I18N.el, {
+  u_xc_Round: "Στρογγυλά", u_xc_Rectangular: "Ορθογώνια", u_xc_Eurotub: "Eurotub", u_xc_Thermoforming: "Θερμοδιαμόρφωση", u_xc_Oval: "Οβάλ",
+  u_xc_PaperCups: "Χάρτινα ποτήρια", u_xc_Special: "Ειδικά", u_xc_PaperLids: "Χάρτινα καπάκια", u_xc_Crates: "Κιβώτια", u_xNone: "Κανένα προϊόν εδώ δεν ταιριάζει με την αναζήτηση.",
+  u_fCat: "Κατηγορία", u_views: "Προβολές"
+});
+function xcatOf(r) {
+  if (r._xc) return r._xc;
+  const c = String(r.category || "").toLowerCase(), t = String(r.title || "").toLowerCase();
+  let k;
+  /* paper and thermoformed products are categories of their own, whatever their shape */
+  if (r.process === "Paper") k = (r.facts && r.facts.is_lid) || isLidRec(r) ? "PaperLids" : "PaperCups";
+  else if (r.process === "Thermoforming") k = "Thermoforming";
+  /* then the SharePoint folder the data sheet is filed in */
+  else if (c === "crates") k = "Crates";
+  else if (c.startsWith("special")) k = "Special";
+  else if (c === "eurotub") k = "Eurotub";
+  else if (c === "round") k = "Round";
+  else if (c === "rectangular" || c === "square") k = "Rectangular";
+  else if (c === "oval") k = "Oval";
+  /* a folder that holds two shapes (Thrace Synthetic's "Round / Oval") or none: the product's own name decides */
+  else if (/\bcrates?\b/.test(t)) k = "Crates";
+  else if (t.includes("eurotub")) k = "Eurotub";
+  else if (/\boval\b/.test(t)) k = "Oval";
+  else if (/\b(rectangular|square)\b/.test(t)) k = "Rectangular";
+  else if (/\bround\b/.test(t)) k = "Round";
+  else { const s = shapeOf(r); k = s === "Square" ? "Rectangular" : s || "Special"; }
+  return (r._xc = k);
+}
+/* category order, then the plants in the Products list's order (Xanthi, Ioannina, Ipoma, Greiner, Synthetic), then the catalogue's own order */
+function uXcatSort(list) {
+  const pos = new Map(S.recs.map((r, i) => [r, i]));
+  const plant = r => { const i = U_PLANTS.findIndex(p => p[0] === plantKeyU(r)); return i < 0 ? U_PLANTS.length : i; };
+  return list.slice().sort((a, b) => U_XCATS.indexOf(xcatOf(a)) - U_XCATS.indexOf(xcatOf(b)) || plant(a) - plant(b) || (pos.get(a) || 0) - (pos.get(b) || 0));
+}
 const uSvg = (d, w, sw) => `<svg width="${w || 16}" height="${w || 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2.2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const U_IC = {
   check: uSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15, 3.2),
@@ -7510,7 +7663,8 @@ const TAB_IC2 = {
 /* ---- the filter model: shape (one), type, plant and process (several), ranges, and whether data sheets without a ranged value are kept ---- */
 function fNorm() {
   const f = S.filter || (S.filter = {});
-  if (typeof f.shape !== "string" || !U_SHAPES.includes(f.shape)) f.shape = "";
+  /* 1.3.1: "shape" now holds one of the categories (Round … Crates); an older stored shape such as Square is dropped */
+  if (typeof f.shape !== "string" || !U_XCATS.includes(f.shape)) f.shape = "";
   f.types = Array.isArray(f.types) ? f.types.filter(t => U_TYPES.includes(t)) : [];
   if (!Array.isArray(f.plants)) f.plants = f.plant ? [f.plant] : [];
   f.plants = f.plants.filter(p => U_PLANTS.some(x => x[0] === p));
@@ -7538,7 +7692,7 @@ function uPlantName(key) {
 function passFilter(r, skip) {
   const f = S.filter;
   if (!f) return true;
-  if (skip !== "shape" && f.shape && shapeOf(r) !== f.shape) return false;
+  if (skip !== "shape" && f.shape && xcatOf(r) !== f.shape) return false;
   if (skip !== "types" && f.types && f.types.length && !f.types.includes(typeOf(r))) return false;
   if (skip !== "plants" && f.plants && f.plants.length && !f.plants.includes(plantKeyU(r))) return false;
   if (skip !== "procs" && f.procs && f.procs.length && !f.procs.includes(r.process)) return false;
@@ -7645,7 +7799,8 @@ function uDeco(r) {
 }
 function uValsHTML(cells) {
   const so = U.sort && U.sort !== "code" ? U.sort[0] : "", dir = U.sort.endsWith("-") ? " ↓" : " ↑";
-  return `<div class="uvals">${cells.map(([k, l, v, txt]) => `<div class="${v == null ? "na" : ""}${so && so === k ? " sc" : ""}${txt ? " tx" : ""}"><small>${esc(l)}${so && so === k ? dir : ""}</small><b>${v == null ? "–" : v}</b></div>`).join("")}</div>`;
+  /* 1.3.1: a value made of two numbers (L × W, or a from-to range) is set a little smaller, so its numbers stay on one line */
+  return `<div class="uvals">${cells.map(([k, l, v, txt]) => `<div class="${v == null ? "na" : ""}${so && so === k ? " sc" : ""}${txt ? " tx" : ""}${v != null && !txt && /×| – /.test(v) ? " lg" : ""}"><small>${esc(l)}${so && so === k ? dir : ""}</small><b>${v == null ? "–" : v}</b></div>`).join("")}</div>`;
 }
 
 /* ---- the list: data sheets of one code fold into one product ---- */
@@ -7760,17 +7915,42 @@ function renderResults(list, heading) {
 /* ---- above the list: on the full catalogue the count and Sort; with a search, filters or a sort also the card columns and the table ---- */
 function uRbar(list, q) {
   const el = $("#uRbar"); if (!el) return;
-  if (!S.loaded || !list || U.tab !== "products") { el.innerHTML = ""; el.className = "urbar"; return; }
-  const n = list.length, p = uGroups(list).length, plain = !q && !uFilterCount() && !U.sort && !U.seg && !U.table;
-  const sortBtn = cls => `<button type="button" class="usortb${cls || ""}" data-u="sort" aria-haspopup="dialog">${U_IC.sort}${esc(uSortLabel())}</button>`;
+  if (!S.loaded || !list || U.tab !== "products") { el.innerHTML = ""; el.className = "urbar"; uSecWatch(); return; }
+  const n = list.length, p = uGroups(list).length, plain = !q && !uFilterCount() && !U.sort;
+  /* 1.3.1 (photo of 14 Dec): the views moved to their own row above (Info, Pallet, Decoration, Photos); this row keeps
+     the count, Sections (when the list has them), Sort and the table switch; with a search, filters or a sort also the link */
+  const sortBtn = `<button type="button" class="usortb sm" data-u="sort" aria-haspopup="dialog">${U_IC.sort}<span class="ul">${esc(uSortLabel())}</span></button>`;
+  const tblBtn = `<button type="button" class="usortb sm uicb" data-u="table" aria-pressed="${U.table}" aria-label="${esc(tx(U.table ? "u_cards" : "u_table"))}" title="${esc(tx(U.table ? "u_cards" : "u_table"))}">${U.table ? U_IC.cards : U_IC.table}</button>`;
   if (plain) {
+    const secs = document.querySelector("#results .usecnav") ? `<button type="button" class="usortb sm usecb" data-u="sections" aria-haspopup="dialog">${esc(tx("u_sections"))}${uSvg('<path d="M6 9l6 6 6-6"/>', 13, 2.8)}</button>` : "";
     el.className = "urbar plain";
-    el.innerHTML = `<div class="ucount"><span><b>${esc(n.toLocaleString(locale()))}</b> ${esc(tx("u_sheetsW", n))} · ${esc(tx("u_dataOf", fmtDate(uDataDate())))}</span><span class="sp"></span>${sortBtn(" sm")}</div>`;
+    el.innerHTML = `<div class="ucount"><span><b>${esc(n.toLocaleString(locale()))}</b> ${esc(tx("u_sheetsW", n))}</span><span class="sp"></span>${secs}${sortBtn}${tblBtn}</div>`;
+    uSecWatch();
     return;
   }
+  uSecWatch();
   el.className = "urbar";
-  el.innerHTML = `<div class="urrow"><span class="ures">${esc(tx("u_prods", p))} <small><span class="dot">· </span>${esc(tx("u_sheets", n))}</small></span><span class="sp"></span>${sortBtn()}<button type="button" class="uib bare" data-u="link" aria-label="${esc(tx("u_link"))}" title="${esc(tx("u_link"))}">${U_IC.link}</button></div>
-    <div class="urrow"><div class="useg" role="group" aria-label="${esc(tx("u_cols"))}">${U_SEGS.map(([k, l]) => `<button type="button" data-useg="${k}" aria-pressed="${U.seg === k}">${esc(tx(l))}</button>`).join("")}</div><button type="button" class="uib" data-u="table" aria-pressed="${U.table}" aria-label="${esc(tx(U.table ? "u_cards" : "u_table"))}" title="${esc(tx(U.table ? "u_cards" : "u_table"))}">${U.table ? U_IC.cards : U_IC.table}</button></div>`;
+  el.innerHTML = `<div class="urrow"><span class="ures">${esc(tx("u_prods", p))} <small><span class="dot">· </span>${esc(tx("u_sheets", n))}</small></span><span class="sp"></span>${sortBtn}${tblBtn}<button type="button" class="usortb sm uicb" data-u="link" aria-label="${esc(tx("u_link"))}" title="${esc(tx("u_link"))}">${U_IC.link}</button></div>`;
+}
+/* 1.3.1: the views row under the chips (Info, Pallet, Decoration, Photos), for the list and for an answer by code */
+function uViews(on) {
+  const el = $("#uViews"); if (!el) return;
+  if (!on || U.tab !== "products" || !S.loaded) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.setAttribute("aria-label", tx("u_views"));
+  el.innerHTML = `<div class="uviews-in">${U_SEGS.map(([k, l]) => `<button type="button" role="tab" data-useg="${k}" aria-selected="${U.seg === k}"><span>${esc(tx(l))}</span></button>`).join("")}</div>`;
+}
+/* 1.3.1: while the Sections button above the list is on screen, the Sections tab at the right edge stays hidden;
+   once the list is scrolled past it, the tab comes back, as before */
+let uSecIO = null;
+function uSecWatch() {
+  if (uSecIO) { uSecIO.disconnect(); uSecIO = null; }
+  const b = document.querySelector('#uRbar [data-u="sections"]');
+  document.body.classList.toggle("u-secb", !!b);
+  if (!b || !("IntersectionObserver" in window)) return;
+  const top = Math.round((document.querySelector(".masthead") || { offsetHeight: 56 }).offsetHeight || 56);
+  uSecIO = new IntersectionObserver(es => { for (const e of es) document.body.classList.toggle("u-secb", e.isIntersecting); }, { rootMargin: `-${top}px 0px 0px 0px` });
+  uSecIO.observe(b);
 }
 /* ---- the chips under the header ---- */
 function uChips() {
@@ -7779,10 +7959,10 @@ function uChips() {
   el.hidden = false;
   const f = S.filter, n = uFilterCount();
   let h = `<button type="button" class="uchip${n ? " on" : ""}" data-u="filters" aria-haspopup="dialog">${U_IC.filt}${esc(tx("u_filters"))}${n ? `<span class="k">${n}</span>` : ""}</button>`;
-  if (!n) h += U_SHAPES.map(s => `<button type="button" class="uchip" data-ushape="${s}" aria-pressed="false">${esc(tx("u_sh_" + s))}</button>`).join("");
+  if (!n) h += U_XCATS.map(s => `<button type="button" class="uchip" data-ushape="${s}" aria-pressed="false">${esc(tx("u_xc_" + s))}</button>`).join("");
   else {
     const pill = (key, label) => `<button type="button" class="upill" data-urm="${esc(key)}" aria-label="${esc(tx("u_remove") + " " + label)}">${esc(label)}<span class="x">${U_IC.x}</span></button>`;
-    if (f.shape) h += pill("shape:" + f.shape, tx("u_sh_" + f.shape));
+    if (f.shape) h += pill("shape:" + f.shape, tx("u_xc_" + f.shape));
     for (const t of f.types) h += pill("types:" + t, tx("u_ty_" + t));
     for (const k of uActiveRanges()) h += pill("rng:" + k, rangeText(k, f.rng[k]));
     for (const p of f.plants) h += pill("plants:" + p, uPlantName(p));
@@ -7824,7 +8004,7 @@ function uFiltersSheet() {
   const f = S.filter;
   const cnt = (skip, test) => S.recs.filter(r => test(r) && passFilter(r, skip)).length;
   const chip = (attr, val, on, label, n) => `<button type="button" class="uchip${on ? " on" : ""}" ${attr}="${esc(val)}" aria-pressed="${on}"${!on && n === 0 ? " disabled" : ""}>${esc(label)}</button>`;
-  const shapes = U_SHAPES.map(s => chip("data-ushape", s, f.shape === s, tx("u_sh_" + s), cnt("shape", r => shapeOf(r) === s))).join("");
+  const shapes = U_XCATS.map(s => chip("data-ushape", s, f.shape === s, tx("u_xc_" + s), cnt("shape", r => xcatOf(r) === s))).join("");
   const types = U_TYPES.map(t => ({ t, n: cnt("types", r => typeOf(r) === t) })).map(x => chip("data-utype", x.t, f.types.includes(x.t), tx("u_ty_" + x.t), x.n)).join("");
   const rngs = U_RANGES.map(k => { const x = f.rng[k]; return `<button type="button" class="urng${x ? " on" : ""}" data-urng="${k}"><span>${esc(tx("u_r_" + k))}</span><span>${esc(x ? rangeText(k, x) : tx("u_any"))}</span></button>`; }).join("");
   const ck = (attr, val, on, label, n) => `<button type="button" class="uck${!on && !n ? " z" : ""}" role="checkbox" aria-checked="${on}" ${attr}="${esc(val)}"><span class="ubox" aria-checked="${on}">${U_IC.check}</span>${esc(label)}<span class="n">${esc(n.toLocaleString(locale()))}</span></button>`;
@@ -7833,7 +8013,7 @@ function uFiltersSheet() {
   const list = S.recs.filter(r => passFilter(r)), groups = uGroups(list).length, miss = uMissing();
   const hint = miss.n && !f.keep ? `<p class="uhint">${esc(tx("u_hidden", miss.n, miss.what))} <button type="button" class="ulnk" data-ukeep="1">${esc(tx("u_showThem", miss.n))}</button></p>` : "";
   return uSheetHead(tx("u_filters"), uFilterCount() ? `<button type="button" class="ulnk" data-u="clear">${esc(tx("u_clearAll"))}</button>` : "") +
-    `<div class="uscr"><p class="ufh">${esc(tx("u_fShape"))}</p><div class="uwrapc">${shapes}</div>
+    `<div class="uscr"><p class="ufh">${esc(tx("u_fCat"))}</p><div class="uwrapc">${shapes}</div>
     <p class="ufh">${esc(tx("u_fType"))}</p><div class="uwrapc">${types}</div>
     <p class="ufh">${esc(tx("u_fSize"))}</p>${rngs}${hint}
     <p class="ufh">${esc(tx("u_fPlant"))}</p>${plants}
@@ -7901,9 +8081,12 @@ function uAutoSize() {
   const q = $("#q"); if (!q || !q.offsetParent) return;
   q.style.height = "auto";
   let h = q.scrollHeight;
-  if (!q.value) { q.value = q.placeholder; h = Math.max(h, q.scrollHeight); q.value = ""; }
+  /* 1.3.1: the hint is measured in its own lighter weight, so the box fits it exactly */
+  if (!q.value) { q.style.fontWeight = "400"; q.value = q.placeholder; h = Math.max(h, q.scrollHeight); q.value = ""; q.style.fontWeight = ""; }
   q.style.height = Math.min(Math.max(h, 21), 130) + "px";
 }
+/* 1.3.1: measure again once the app's font has loaded (before that, a wider stand-in font can need one line more) */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => uAutoSize()).catch(() => { });
 
 /* ---- static texts ---- */
 function applyStatic() {
@@ -8013,14 +8196,27 @@ function uXpItem(r) {
   return `<button class="uxcard" type="button" data-open="${esc(r.id)}"><span class="xp-thumb"${src ? "" : ` data-thumb data-pics="${esc(r.id)}"`}>${src ? xpImg(src, false, "") : explorerThumbnail(r)}</span><span class="ucode">${esc(r.code)}</span><b>${esc(app)}</b><small>${esc(pf)}</small></button>`;
 }
 function uShowroomPage() {
+  if (!U_XCATS.includes(U.xcat)) U.xcat = "";
   const qf = fold(U.xq).replace(/[\s-]/g, "");
-  const match = r => { if (U.xshape && shapeOf(r) !== U.xshape) return false; if (!qf) return true; const [app, perfect] = xpUse(r); return [r.code, r.title, app, perfect, ...(r.aliases || [])].some(v => fold(v).replace(/[\s-]/g, "").includes(qf)); };
-  const list = S.recs.filter(match), shown = list.slice(0, listLimit);
-  const grid = `<div class="uxp" id="uxpGrid">${shown.map(uXpItem).join("")}</div>${list.length > shown.length ? `<div class="uend" id="uxpMore"><button class="ubtn" type="button" data-more="1">${esc(tx("u_showAll", list.length))}</button></div>` : ""}`;
+  const match = r => { if (U.xcat && xcatOf(r) !== U.xcat) return false; if (!qf) return true; const [app, perfect] = xpUse(r); return [r.code, r.title, app, perfect, ...(r.aliases || [])].some(v => fold(v).replace(/[\s-]/g, "").includes(qf)); };
+  const list = uXcatSort(S.recs.filter(match)), shown = list.slice(0, listLimit);
+  const count = {}; for (const r of list) count[xcatOf(r)] = (count[xcatOf(r)] || 0) + 1;
+  let last = "", items = "";
+  for (const r of shown) {
+    const k = xcatOf(r);
+    if (!U.xcat && k !== last) { items += `<div class="uxh" data-cat="${k}"><i class="sw" aria-hidden="true"></i>${esc(tx("u_xc_" + k))}<span>${esc(count[k])}</span></div>`; last = k; }
+    items += uXpItem(r);
+  }
+  const grid = `<div class="uxp" id="uxpGrid">${items || `<div class="uempty">${esc(tx("u_xNone"))}</div>`}</div>${list.length > shown.length ? `<div class="uend" id="uxpMore"><button class="ubtn" type="button" data-more="1">${esc(tx("u_showAll", list.length))}</button></div>` : ""}`;
   if (document.activeElement && document.activeElement.id === "uxq" && $("#uxpGrid")) { const m = $("#uxpMore"); if (m) m.remove(); $("#uxpGrid").outerHTML = grid; }
-  else $("#results").innerHTML = `<div class="upg-h"><h1>${esc(tx("u_showTitle"))}</h1><p>${esc(tx("u_showNote"))}</p>
+  else {
+    /* the chips scroll sideways: keep them where they were when one is tapped */
+    const row = $("#results .upg-h .uwrapc"), left = row ? row.scrollLeft : 0;
+    $("#results").innerHTML = `<div class="upg-h"><h1>${esc(tx("u_showTitle"))}</h1><p>${esc(tx("u_showNote"))}</p>
     <label class="uxp-search">${uSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 20)}<span class="vh">${esc(tx("u_showPh"))}</span><input id="uxq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${esc(tx("u_showPh"))}" value="${esc(U.xq)}"></label>
-    <div class="uwrapc">${[["", "u_all"]].concat(U_SHAPES.map(s => [s, "u_sh_" + s])).map(([s, k]) => `<button type="button" class="uchip${U.xshape === s ? " on" : ""}" data-uxshape="${s}" aria-pressed="${U.xshape === s}">${esc(tx(k))}</button>`).join("")}</div></div>${grid}`;
+    <div class="uwrapc" role="group" aria-label="${esc(tx("u_showTitle"))}">${[""].concat(U_XCATS).map(k => `<button type="button" class="uchip${U.xcat === k ? " on" : ""}" data-uxcat="${k}" aria-pressed="${U.xcat === k}">${esc(tx(k ? "u_xc_" + k : "u_all"))}</button>`).join("")}</div></div>${grid}`;
+    const row2 = $("#results .upg-h .uwrapc"); if (row2 && left) row2.scrollLeft = left;
+  }
   $("#foot").textContent = "";
   watchPics(); xpWatch();
 }
@@ -8034,7 +8230,7 @@ function render() {
   renderTabbar();
   if (U.tab !== "products") {
     U.byCode = false;
-    $("#answer").innerHTML = ""; $("#uRbar").innerHTML = ""; uChips();
+    $("#answer").innerHTML = ""; $("#uRbar").innerHTML = ""; uChips(); uViews(false);
     if (!S.loaded) renderResults([], "");
     else if (U.tab === "certs") uCertsPage(); else if (U.tab === "checks") uChecksPage(); else uShowroomPage();
     renderStatus(); renderCmpBar(); return;
@@ -8050,6 +8246,7 @@ function render() {
   if (show) renderResults(list, heading); else { $("#results").innerHTML = ""; $("#foot").textContent = ""; }
   uRbar(show ? list : null, q);
   uChips();
+  uViews(!!(res.byCode || res.cards || (show && list.length)));
   renderStatus();
   renderCmpBar();
   uURL();
@@ -8195,8 +8392,10 @@ function productHTML(r) {
   const pdfs = pdfFiles(r).map(f2 => `<a class="ubtn pdf" href="${esc(f2.url)}" target="_blank" rel="noopener" title="${esc(f2.name)}">${PDF_ICON} ${esc(f2.lang === "GR" ? tx("pdfGR") : tx("pdfEN"))}</a>`).join("")
     + (S.lang === "el" && !hasGreekPdf(r) && S.caps.downloads && !r._removed ? `<button class="ubtn" type="button" data-grpdf="${id}">${PDF_ICON} ${esc(tx("greekPdfTr"))}</button>` : "");
   const acts = `<div class="uacts">${pdfs}<button class="ubtn" type="button" data-cmp="${id}" data-ucmpbtn="1">${inCmp ? U_IC.tick + esc(tx("u_inCmp")) : U_IC.plus + esc(tx("u_cmp"))}</button><button class="ubtn" type="button" data-copy="${id}" data-keys="">${esc(tx("copySummary"))}</button>${r._removed ? "" : `<button class="ubtn" type="button" data-ureport="${id}">${U_IC.flag}${esc(tx("u_report"))}</button>`}</div>`;
-  const tags = [plantFull(r), procName(r.process), shapeOf(r) ? tx("u_sh_" + shapeOf(r)) : (r.category ? catName(r.category) : ""), uVer(r.version), r._overlay ? tx("updatedOn", fmtDate(r._syncedAt)) : ""].filter(Boolean).map(t => `<span class="utg">${esc(t)}</span>`).join("");
-  const head = `<section class="uphd"><div class="ubig">${esc(r.code)}</div><h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div>${acts}</section>`;
+  const tags = [plantFull(r), procName(r.process), tx("u_xc_" + xcatOf(r)), uVer(r.version), r._overlay ? tx("updatedOn", fmtDate(r._syncedAt)) : ""].filter(Boolean).map(t => `<span class="utg">${esc(t)}</span>`).join("");
+  /* 1.3.1: the PDF, Compare, Copy summary and Report to Quality buttons sit near the end of the page, under the
+     certificates of the plant, just above Ask Copilot */
+  const head = `<section class="uphd"><div class="ubig">${esc(r.code)}</div><h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div></section>`;
   const notes = (r._removed ? `<div class="check"><b>${esc(tx("removed"))}</b><span>${esc(tx("removedText", r._removedAt ? fmtDate(r._removedAt) : ""))}</span></div>` : "")
     + (live ? `<div class="check"><b>${esc(tx("changedTitle"))}</b><span>${esc(tx("changedText", fmtDate(live.modified, true)))}</span></div>` : "");
   const checks = v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}:</b> <span>${esc(c)}</span></div>`).join("");
@@ -8219,7 +8418,7 @@ function productHTML(r) {
   const ask = S.caps.sample ? `<section class="usec"><h3>${esc(tx("askAbout", r.code))}</h3><form data-pask="${id}" class="field" style="box-shadow:none"><label class="vh" for="pq">${esc(tx("pqAria", r.code))}</label><input id="pq" type="text" placeholder="${esc(tx("askAboutPh"))}"><button class="btn primary small" type="submit">${esc(tx("ask"))}</button></form><div id="pOut" style="margin-top:8px"></div></section>` : "";
   const sameH = same.length ? `<section class="usec"><h3>${esc(tx("sameCode"))}</h3><div class="list" style="display:flex;flex-direction:column;gap:10px">${uGroups(same.slice(0, 8)).map(uCardHTML).join("")}</div></section>` : "";
   const more = `<section class="usec"><div class="uacts" style="margin-top:0">${copilotBtn(r.id)}${S.caps.mcp ? `<button class="ubtn sm" type="button" data-live="${id}">${esc(tx("readLive"))}</button>` : ""}</div><div id="liveOut"></div><div data-cpout></div></section>`;
-  return `${head}<div class="upage">${notes}${vis}${kv ? `<div class="ukv">${kv}</div>` : ""}${checks}${appHTML}${jump}${secs.map(x => x.html).join("")}${ask}${sameH}${more}
+  return `${head}<div class="upage">${notes}${vis}${kv ? `<div class="ukv">${kv}</div>` : ""}${checks}${appHTML}${jump}${secs.map(x => x.html).join("")}${ask}${sameH}<div class="uacts-end">${acts}</div>${more}
     <div class="notice"><b>INTERNAL USE ONLY</b>This application is for internal use by Thrace Group employees only and contains confidential information. Access by anyone else is unauthorized. Any form of disclosure, reproduction or distribution is strictly prohibited and may be unlawful.</div></div>`;
 }
 function uPicsWait(r, kind) {
@@ -8236,7 +8435,10 @@ function uPicsOf(r, kind) {
   if (st.state === "err") return picsInner(r);
   const figs = st.figs.map((x, i) => [x, i]).filter(([x]) => x.kind === kind);
   if (!figs.length) return `<p class="vnone">${esc(tx(kind === "photo" ? "u_noPhoto" : "u_noDrawing"))}</p>`;
-  return figs.map(([x, i]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics"><button type="button" data-pic="${esc(r.id)}" data-i="${i}" aria-label="${esc(picName(x) + " · " + tx("picOpen"))}"><img src="${x.url}" width="${x.w}" height="${x.h}" style="max-width:min(100%,${x.w}px)" alt="${esc(r.code + " · " + picName(x))}"></button></div><figcaption style="display:flex;align-items:center;gap:10px;margin-top:8px"><span class="note" style="flex:1">${esc(tx("u_realSize", x.w, x.h, x.page || 1))}</span><button type="button" class="ubtn xs" data-pic="${esc(r.id)}" data-i="${i}">${esc(tx("u_enlarge"))}</button></figcaption></figure>`).join("");
+  const img = x => `<img src="${x.url}" width="${x.w}" height="${x.h}" style="max-width:min(100%,${x.w}px)" alt="${esc(r.code + " · " + picName(x))}">`;
+  /* 1.3.1: a photo is shown as it is, with no Enlarge button and no full-screen view; drawings keep Enlarge */
+  if (kind === "photo") return figs.map(([x]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics">${img(x)}</div></figure>`).join("");
+  return figs.map(([x, i]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics"><button type="button" data-pic="${esc(r.id)}" data-i="${i}" aria-label="${esc(picName(x) + " · " + tx("picOpen"))}">${img(x)}</button></div><figcaption class="upcap"><span class="note">${esc(tx("u_realSize", x.w, x.h, x.page || 1))}</span><button type="button" class="ubtn xs" data-pic="${esc(r.id)}" data-i="${i}">${esc(tx("u_enlarge"))}</button></figcaption></figure>`).join("");
 }
 function uVisInner(r) {
   if (U.vis === "photo") { const src = xpPhotoSrc(r); return (src ? `<div class="xp-frame">${xpImg(src, true, r.code)}</div>` : "") + uPicsOf(r, "photo"); }
@@ -8259,7 +8461,7 @@ function showProduct(id) {
   const r = S.byId.get(id) || (S.recsAll || []).find(x => x.id === id || (x.files || []).some(f => f.id === id));
   if (!r) { closeSheet(); return; }
   uCloseMenus();
-  const crumb = [tx("u_tProducts"), shapeOf(r) ? tx("u_sh_" + shapeOf(r)) : ""].filter(Boolean).map(esc).join(" / ");
+  const crumb = [tx("u_tProducts"), tx("u_xc_" + xcatOf(r))].filter(Boolean).map(esc).join(" / ");
   openSheet(productHTML(r), `<span>${esc(uBackLabel())}</span><span class="sp"></span><span class="ttl-sub ucrumb">${crumb} / <b>${esc(r.code)}</b></span>`);
   const top = $("#sheet .sheet-top"); if (top) $("#sheet").style.setProperty("--sheet-top", top.offsetHeight + "px");
   if (U.vis === "3d") stMount(r); else xpWatch();
@@ -8395,7 +8597,7 @@ document.addEventListener("click", ev => {
   if (d.uwhy) { const id = d.uwhy; if (U.why.has(id)) U.why.delete(id); else U.why.add(id); render(); return; }
   if (d.uvar) { const id = d.uvar; if (U.open.has(id)) U.open.delete(id); else U.open.add(id); render(); return; }
   if (d.uckplant !== undefined) { U.ckPlant = d.uckplant; render(); return; }
-  if (d.uxshape !== undefined) { U.xshape = d.uxshape; listLimit = 60; render(); return; }
+  if (d.uxcat !== undefined) { U.xcat = d.uxcat; listLimit = 60; render(); return; }
   if (d.ureport) { uOpenSheet("report", d.ureport); return; }
   if (d.report && U.sheet && U.sheet.kind === "report") { setTimeout(() => { U.sheet && (U.sheet.from = null); uCloseSheet(); }, 0); return; }
   if (d.uvis) { U.vis = d.uvis; const h = location.hash.slice(1); const r = h.startsWith("p-") ? S.byId.get(h.slice(2)) : null; if (r) uMountVis(r); return; }
