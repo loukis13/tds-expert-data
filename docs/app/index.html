@@ -28,7 +28,7 @@ Access by anyone else is unauthorized. Any form of disclosure, reproduction or d
   var KEY = "tds-app-key", BUNDLE = "tds-app-bundle", CHECKED = "tds-app-checked";
   var settings = {
     platform: "web",
-    version: "1.3.2",
+    version: "1.3.3",
     claudeUrl: "https://claude.ai/artifact/CnwDiBrXKpD5J7hRpCtzbD",
     insets: { top: 0, bottom: 0 }
   };
@@ -1714,42 +1714,70 @@ body.u-secb .usecnav{display:none}
 
 /* ==== 1.3.2: the laptop layout (computer version, window at least 1024 px wide). None of this reaches the phone app. ==== */
 html.lap{--side-w:clamp(292px,22vw,372px);--lap-pad:28px;--tab-h:64px}
-/* the header: logo and language; subtitle and data date; then the search, Ask and Ask AI in one row. It stays at the top. */
-html.lap .masthead-in{max-width:none;height:40px;padding:10px var(--lap-pad) 0}
-html.lap .masthead.has-jump .masthead-in{padding-bottom:0}
-html.lap .hd-logo{height:14px;width:auto}
-html.lap .masthead h1.hd-name{font-size:22px}
-html.lap .band-in,html.lap .band .band-in{max-width:none;padding:0 var(--lap-pad) 14px}
-html.lap .hd-r2{height:32px}
-html.lap .hd-r2 .sub{font-size:15px}
-html.lap .hd-r2 .sub .sub-l{display:inline}
-html.lap .hd-r2 .status{font-size:15px}
-html.lap #askSec{position:sticky!important;top:var(--lap-mh,50px);z-index:36}
-html.lap body.u-menu #askSec{z-index:41}
-html.lap #askForm{display:flex;align-items:stretch;gap:16px;margin:6px 0 0!important;position:relative}
+/* 1.3.3: the header is one row, the same on every tab and over the product page: logo, search, Ask, Ask AI, data date
+   and language (the search moves to a second row on a window under 1280 px). It stays at the top. */
+html.lap #askSec{display:none!important}
+html.lap .masthead{z-index:51}
+html.lap .masthead-in{max-width:none;height:auto;min-height:88px;padding:0 var(--lap-pad);gap:18px;flex-wrap:nowrap}
+html.lap .masthead-in>.sp,html.lap .masthead-in>#jumpQ{display:none!important}
+html.lap .hd-logo{height:16px;width:auto}
+html.lap .masthead h1.hd-name{font-size:25px}
+html.lap .masthead-in>#askForm{flex:1 1 auto;min-width:0;display:flex;align-items:stretch;gap:12px;margin:0 0 0 12px!important;position:relative}
+html.lap .masthead-in>.lang{margin-left:0}
 html.lap .srchwrap{flex:1 1 auto;min-width:0;position:static}
 html.lap .srch{padding:11px 16px;align-items:center;min-height:48px;box-sizing:border-box}
 html.lap .srch>svg{margin-top:0}
 html.lap .srch-h{top:50%;bottom:auto;transform:translateY(-50%)}
 html.lap .srch-x{top:50%;transform:translateY(-50%)}
-html.lap #q{font-size:17px}
-html.lap .askrow{flex:0 0 42%;max-width:720px;margin:0;gap:16px}
-html.lap .b-ask,html.lap .b-ai{height:auto;min-height:48px;font-size:17px}
-html.lap .umenu.hmenu{left:0;right:calc(min(42%,720px) + 16px)}
-html.lap .umenu.aimenu{left:auto;right:0;width:min(460px,42%)}
+html.lap #q{font-size:16px;height:26px!important;line-height:26px;white-space:nowrap;overflow:hidden;resize:none}
+html.lap .masthead-in .askrow{flex:0 0 auto;width:auto;max-width:none;margin:0;gap:12px}
+html.lap .masthead-in .b-ask,html.lap .masthead-in .b-ai{height:auto;min-height:48px;font-size:17px}
+html.lap .masthead-in .b-ask{flex:none;width:120px;background:var(--red);color:#fff}
+html.lap .masthead-in .b-ai{flex:none;width:146px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65)}
+html.lap .masthead-in .b-ai[aria-expanded="true"]{background:#fff;color:#2B2C2E;border-color:#fff}
+html.lap .masthead-in .srch-x{background:transparent;color:#6B6C70}
+html.lap .masthead-in .srch-h{background:#EEEFF1;color:#55565A}
+html.lap .masthead-in .srch-h[aria-expanded="true"]{background:#2B2C2E;color:#fff}
+html.lap .masthead-in .umenu .mi{color:var(--ink)}
+html.lap .masthead-in .umenu.hmenu{left:0;right:290px}
+html.lap .masthead-in .umenu.aimenu{left:auto;right:0;width:420px}
+html.lap .masthead button.status{flex:none;height:auto;max-width:none;padding:6px 4px;border:0;background:none!important;color:#fff;font-size:16px;font-weight:600;gap:9px}
+html.lap .masthead.has-jump .status{display:inline-flex!important}
+html.lap .lang button{min-width:44px;font-size:14px;padding:6px 12px}
+@media (max-width:1279px){
+  html.lap .masthead-in{flex-wrap:wrap;row-gap:0;padding-top:12px;padding-bottom:14px}
+  html.lap .masthead-in>#askForm{order:10;flex:1 0 100%;margin:12px 0 0!important}
+  html.lap .masthead button.status{margin-left:auto}
+}
+/* the product page and the other pages that open over the list start under the header */
+html.lap #sheet{top:var(--lap-mh,88px)}
 /* the views (Info, Pallet, Decoration, Photos) under the header, over the list */
 html.lap .uviews{position:sticky;top:calc(var(--lap-mh,50px) + var(--lap-bh,0px));z-index:35}
-html.lap .uviews-in{max-width:none;margin:0;padding:0 var(--lap-pad) 0 calc(var(--side-w) + var(--lap-pad));gap:6px;justify-content:flex-start}
+html.lap .uviews-in{max-width:none;margin:0;padding:0 var(--lap-pad) 0 calc(var(--side-cur) + var(--lap-pad));gap:6px;justify-content:flex-start;transition:padding-left .22s ease}
 html.lap .uviews button{flex:0 1 230px;height:46px;font-size:17px}
 html.lap .uviews button[aria-selected="true"] span::after{bottom:-15px}
 html.lap #uChips{display:none!important}
 /* the filter column at the left */
 .uside[hidden],html:not(.lap) .uside{display:none!important}
 html.lap .uside .ufr-cols,html.lap .uside .ufr-r{grid-template-columns:minmax(0,1fr) 66px 66px;gap:8px}
-html.lap .uside{position:fixed;left:0;top:var(--lap-top,190px);bottom:var(--tabbar-h);width:var(--side-w);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-right:1px solid #DCDDE2;padding:18px 20px 28px var(--lap-pad);z-index:20;scrollbar-width:thin}
+html.lap .uside{position:fixed;left:0;top:var(--lap-top,190px);bottom:var(--tabbar-h);width:var(--side-cur);box-sizing:border-box;overflow-y:auto;overflow-x:hidden;transition:width .22s ease;overscroll-behavior:contain;background:#fff;border-right:1px solid #DCDDE2;padding:18px 20px 28px var(--lap-pad);z-index:20;scrollbar-width:thin}
+/* 1.3.3: the arrow at the right of Filters folds the column into a slim bar; the list and the views move over */
+html.lap body{--side-cur:var(--side-w)}
+html.lap body.u-sidecol{--side-cur:60px}
+html.lap .uside .ufp{min-width:calc(var(--side-w) - var(--lap-pad) - 20px)}
+.ufp-col{flex:none;margin:0 -8px 0 2px;color:#2B2C2E}
+.ufp-col:hover{background:#F1F2F4}
+.urail{display:none}
+html.lap body.u-sidecol .uside{padding:14px 0}
+html.lap body.u-sidecol .uside .ufp{display:none}
+html.lap body.u-sidecol .uside .urail{display:flex}
+.urail{position:relative;flex-direction:column;align-items:center;gap:6px;width:44px;margin:0 auto;padding:10px 0;border:0;border-radius:10px!important;background:none;color:#2B2C2E;cursor:pointer}
+.urail:hover{background:#F1F2F4}
+.urail:focus-visible,.ufp-col:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.urail-n{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;line-height:18px;text-align:center}
 /* the list next to it: two columns of cards (three on a very wide window) */
 html.lap #main{max-width:none;margin:0;padding:0 var(--lap-pad) calc(var(--tabbar-h) + 36px)}
-html.lap body.u-side #main{margin-left:var(--side-w)}
+html.lap body.u-side #main{margin-left:var(--side-cur);transition:margin-left .22s ease}
 html.lap .urbar,html.lap .urbar.plain{margin:0 calc(var(--lap-pad) * -1);padding-left:var(--lap-pad);padding-right:var(--lap-pad)}
 html.lap .ucount{font-size:17px;margin-top:16px;min-height:38px}
 html.lap .usortb.sm{height:38px;padding:0 15px;font-size:15.5px}
@@ -1781,7 +1809,7 @@ html.lap .tab .ti{width:34px;height:32px}
 html.lap .tab .ti svg{width:28px;height:28px}
 html.lap .tab .tl{font-size:16px}
 html.lap .tab .nb{font-size:12.5px;top:-7px;left:calc(50% + 11px)}
-html.lap body.u-side .cmpbar{left:calc(50% + var(--side-w) / 2)}
+html.lap body.u-side .cmpbar{left:calc(50% + var(--side-cur) / 2)}
 /* Certificates, 3D showroom (photo 2) and Data checks across the width */
 html.lap .upg-h{margin:0 calc(var(--lap-pad) * -1);padding:22px var(--lap-pad) 18px}
 html.lap .upg-h h1{font-size:30px}
@@ -1830,7 +1858,7 @@ html.lap #sheet .usec .list{display:grid!important;grid-template-columns:repeat(
 html.lap .upage.u3d .utop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 html.lap .utop-r{display:flex;flex-direction:column;gap:16px;min-width:0}
 html.lap .u3d .utop-r .ukv{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.lap .u3d .uvis .st-box:not(.st-full){position:relative;top:auto;aspect-ratio:auto;height:clamp(420px,calc(100vh - 300px),720px);max-height:none}
+html.lap .u3d .uvis .st-box:not(.st-full){position:relative;top:auto;aspect-ratio:auto;height:clamp(420px,calc(100vh - 300px - var(--lap-mh,88px)),720px);max-height:none}
 .uphd2{display:none}
 html.lap .uphd2{display:block;padding:2px 2px 0}
 html.lap .uphd2 .uttl{margin:6px 0 10px}
@@ -8387,6 +8415,7 @@ function updateAskButtons() {
 /* the search box grows with what is typed (and with its two-line hint on a phone) */
 function uAutoSize() {
   const q = $("#q"); if (!q || !q.offsetParent) return;
+  if (uLap()) { q.style.height = ""; uPhFit(); return; }  /* 1.3.3: one line in the laptop header, its hint fitted to the box */
   q.style.height = "auto";
   let h = q.scrollHeight;
   /* 1.3.1: the hint is measured in its own lighter weight, so the box fits it exactly */
@@ -8983,7 +9012,7 @@ function uChecksLink() {
 const U_PC = !!(window.TDS_APP && window.TDS_APP.platform === "web");
 const U_LAPMQ = U_PC && window.matchMedia ? window.matchMedia("(min-width:1024px)") : null;
 function uLap() { try { return !!(U_LAPMQ && U_LAPMQ.matches); } catch (e) { return false; } }
-function uLapApply() { document.documentElement.classList.toggle("lap", uLap()); }
+function uLapApply() { document.documentElement.classList.toggle("lap", uLap()); uLapHead(); }
 uLapApply();
 if (U_LAPMQ) {
   const flip = () => { uLapApply(); if (S.loaded) { render(); if ((location.hash || "").startsWith("#p-")) route(); } uLapMeasure(); };
@@ -8992,6 +9021,7 @@ if (U_LAPMQ) {
 /* the header (logo row, search row and views) stays at the top on a laptop: its height places the filter column */
 function uLapMeasure() {
   const st = document.documentElement.style;
+  uPhFit();
   if (!uLap()) { for (const k of ["--lap-mh", "--lap-bh", "--lap-top"]) st.removeProperty(k); return; }
   const h = el => el && el.getClientRects().length ? el.getBoundingClientRect().height : 0;
   const mh = h($(".masthead")), bh = h($("#askSec")), vh = h($("#uViews"));
@@ -9011,11 +9041,12 @@ function uSideRender() {
   const el = $("#uSide"); if (!el) return;
   const on = uLap() && U.tab === "products" && S.loaded;
   document.body.classList.toggle("u-side", on);
+  document.body.classList.toggle("u-sidecol", on && !!U.sideOff);
   if (!on) { if (!el.hidden) { el.hidden = true; el.innerHTML = ""; } return; }
   el.hidden = false;
   const p = el.querySelector(".ufp");
-  if (p && p.dataset.lang === S.lang && +p.dataset.n === S.recs.length) uFpSync(el);
-  else { const top = el.scrollTop; el.innerHTML = uFpHTML("side"); el.scrollTop = top; }
+  if (p && p.dataset.lang === S.lang && +p.dataset.n === S.recs.length) { uFpSync(el); uRailSync(el); }
+  else { const top = el.scrollTop; el.innerHTML = uRailHTML() + uFpHTML("side"); el.scrollTop = top; }
 }
 
 /* ---- the filter panel (photo 1): Size and weight with a Min and a Max box and a slider each, then Category, Type,
@@ -9053,7 +9084,7 @@ function uFpHint() {
 }
 function uFpHTML(where) {
   const f = S.filter, c = uFpCounts();
-  const head = where === "side" ? `<div class="ufp-h"><h2 class="ufp-t">${U_IC.filt}<span>${esc(tx("u_filters"))}</span></h2><span class="sp"></span><button type="button" class="ulnk ufp-clr" data-u="clear"${uFilterCount() ? "" : " hidden"}>${esc(tx("u_clearAll"))}</button></div>` : "";
+  const head = where === "side" ? `<div class="ufp-h"><h2 class="ufp-t">${U_IC.filt}<span>${esc(tx("u_filters"))}</span></h2><span class="sp"></span><button type="button" class="ulnk ufp-clr" data-u="clear"${uFilterCount() ? "" : " hidden"}>${esc(tx("u_clearAll"))}</button><button type="button" class="uib bare ufp-col" data-uside="0" aria-expanded="true" aria-controls="uSide" title="${esc(tx("u_sideHide"))}" aria-label="${esc(tx("u_sideHide"))}">${uChev("l")}</button></div>` : "";
   const ticks = (attr, items, sel, name) => `<div class="ufl" role="group">${items.map(([v, n]) => uFpRow(attr, v, sel.includes(v), name(v), n)).join("")}</div>`;
   return `<div class="ufp" data-ufp="${where}" data-lang="${S.lang}" data-n="${S.recs.length}">${head}
     <p class="ufh">${esc(tx("u_fSize"))}</p><div class="ufr-cols" aria-hidden="true"><span></span><span>${esc(tx("u_min"))}</span><span>${esc(tx("u_max"))}</span></div>
@@ -9152,6 +9183,61 @@ function uMountPv(r) {
   for (const b of document.querySelectorAll("#sheet [data-upv]")) b.setAttribute("aria-selected", String(b.dataset.upv === U.pv));
   xpWatch();
 }
+
+/* ==================== TDS Expert 1.3.3: the laptop header in one row, and filters that fold away (15 Dec 2026) ====================
+   On a laptop the header is one row that stays the same on every tab and over the product page: logo, search, Ask,
+   Ask AI, data date and language. The arrow at the right of Filters folds the filter column into a slim bar and the
+   list widens; the bar opens it again, and the choice is remembered. The phone apps are unchanged. */
+Object.assign(I18N.en, { u_sideHide: "Hide the filters", u_sideShow: "Show the filters" });
+Object.assign(I18N.el, { u_sideHide: "Απόκρυψη φίλτρων", u_sideShow: "Εμφάνιση φίλτρων" });
+U.sideOff = store.get("u133side", false) === true;
+function uChev(d) { return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === "l" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`; }
+/* the search form and the data date move into the header row on a laptop, and back to their place on a narrow window */
+function uLapHead() {
+  const mi = $(".masthead-in"), form = $("#askForm"), st = $("#statusBtn"), lang = mi && mi.querySelector(".lang");
+  if (!mi || !form || !st || !lang) return;
+  if (!U.headHome) U.headHome = { form: [form.parentElement, form.nextSibling], st: [st.parentElement, st.nextSibling] };
+  if (uLap()) { if (form.parentElement !== mi) { mi.insertBefore(form, lang); mi.insertBefore(st, lang); } }
+  else if (form.parentElement === mi) { U.headHome.form[0].insertBefore(form, U.headHome.form[1]); U.headHome.st[0].insertBefore(st, U.headHome.st[1]); }
+}
+uLapHead();
+/* the search in the header works from every tab and over a product page: what is typed or asked shows on Products */
+function uLapToProducts() { if (uLap() && (U.tab !== "products" || !$("#sheet").hidden)) tabGo("products"); }
+document.addEventListener("submit", ev => { if (ev.target && ev.target.id === "askForm") uLapToProducts(); }, true);
+$("#q").addEventListener("input", ev => { if (ev.target.value.trim()) uLapToProducts(); });
+document.addEventListener("click", ev => { const t = ev.target; if (t && t.closest && t.closest("#histMenu [data-ex]")) uLapToProducts(); }, true);
+/* the hint in the search box: in the laptop header the whole hint where it fits, otherwise a shorter one */
+Object.assign(I18N.en, { u_phShort: "Product code, or code plus what you need" });
+Object.assign(I18N.el, { u_phShort: "Κωδικός, ή κωδικός και τι χρειάζεστε" });
+let uPhCtx = null;
+function uPhFit() {
+  const q = $("#q"); if (!q) return;
+  let want = tx("u_ph");
+  if (uLap() && q.clientWidth) {
+    uPhCtx = uPhCtx || document.createElement("canvas").getContext("2d");
+    const cs = getComputedStyle(q); uPhCtx.font = `400 ${cs.fontSize} ${cs.fontFamily}`;
+    const room = q.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 2;
+    want = [tx("u_ph"), tx("u_qLabel"), tx("u_phShort")].find(t => uPhCtx.measureText(t).width <= room) || tx("u_phShort");
+  }
+  if (q.placeholder !== want) { q.placeholder = want; if (!uLap()) uAutoSize(); }
+}
+/* folding the filter column */
+function uRailHTML() {
+  const n = uFilterCount();
+  return `<button type="button" class="urail" data-uside="1" aria-expanded="false" aria-controls="uSide" title="${esc(tx("u_sideShow"))}" aria-label="${esc(tx("u_sideShow"))}">${U_IC.filt}${uChev("r")}${n ? `<b class="urail-n">${n}</b>` : ""}</button>`;
+}
+function uRailSync(root) {
+  const rail = root && root.querySelector(".urail"); if (!rail) return;
+  const n = uFilterCount(); let b = rail.querySelector(".urail-n");
+  if (n) { if (!b) { b = document.createElement("b"); b.className = "urail-n"; rail.appendChild(b); } b.textContent = String(n); } else if (b) b.remove();
+}
+function uSideFold(off) {
+  U.sideOff = !!off; store.set("u133side", U.sideOff);
+  document.body.classList.toggle("u-sidecol", U.sideOff && document.body.classList.contains("u-side"));
+  const b = $(U.sideOff ? "#uSide .urail" : "#uSide .ufp-col"); if (b) b.focus({ preventScroll: true });
+  uLapMeasure();
+}
+document.addEventListener("click", ev => { const b = ev.target && ev.target.closest && ev.target.closest("[data-uside]"); if (b) uSideFold(b.dataset.uside === "0"); });
 
 /* ---------------- boot ---------------- */
 /* when the search box scrolls away, a search button appears in the title strip */
