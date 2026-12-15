@@ -28,7 +28,7 @@ Access by anyone else is unauthorized. Any form of disclosure, reproduction or d
   var KEY = "tds-app-key", BUNDLE = "tds-app-bundle", CHECKED = "tds-app-checked";
   var settings = {
     platform: "web",
-    version: "1.3.3",
+    version: "1.3.4",
     claudeUrl: "https://claude.ai/artifact/CnwDiBrXKpD5J7hRpCtzbD",
     insets: { top: 0, bottom: 0 }
   };
@@ -1712,6 +1712,41 @@ body.u-secb .usecnav{display:none}
 .utop,.utop-r,.usecs,.ugrp{display:contents}
 .upv .useg{flex:none}
 
+/* ==== 1.3.4 (15 Dec 2026) ==== */
+/* the phone's grey bar (photo 4): Filters at the left, Cards | Table at the right, ticked filters on a row under them */
+.uchips{display:block;overflow:visible;white-space:normal;padding:10px 16px}
+.uchips>*:first-child{margin-left:auto}
+.uch-r{display:flex;align-items:center;gap:10px;max-width:var(--u-max);margin:0 auto}
+.uch-r .sp{flex:1;min-width:0}
+.uch-p{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;max-width:var(--u-max);margin:10px auto 0}
+.uch-p::-webkit-scrollbar{display:none}
+.uch-p .ulnk{flex:none}
+.uvt{display:inline-flex;align-items:center;gap:2px;height:36px;padding:2px;border-radius:18px!important;background:#E2E3E7;border:1px solid #CFD0D4;flex:none;box-sizing:border-box}
+.uvt button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:30px;padding:0 14px;border:0;border-radius:15px!important;background:transparent;color:#2B2C2E;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.uvt button svg{flex:none}
+.uvt button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.uvt button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+@media (max-width:379px){.uch-r{gap:8px}.uvt button{padding:0 10px;gap:5px;font-size:14px}.uchips .uchip{padding:0 11px}}
+@media (max-width:339px){.uvt button svg{display:none}}
+/* the PDF of a data sheet next to its code: on a card, an answer and (only the icon) in the table */
+.updf{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border:1px solid #CDCED2;border-radius:12px!important;background:#fff;color:#2B2C2E;font-size:12px;font-weight:700;line-height:1;text-decoration:none;flex:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+.updf::after{content:"";position:absolute;inset:-8px -4px}
+.updf svg{width:13px;height:13px;flex:none;color:var(--red)}
+.updf:hover{border-color:#9A9BA0}
+.updf.i{width:24px;padding:0;justify-content:center}
+.updf.lg{height:32px;padding:0 12px 0 10px;border-radius:16px!important;font-size:14px;gap:6px}
+.updf.lg svg{width:16px;height:16px}
+.uph-c{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.uphpdf{display:inline-flex;gap:8px;flex-wrap:wrap}
+.ans-h .updf{margin-left:-2px}
+/* the ± after a value: small, lighter than the unit */
+.uvals b i .tl{font-weight:500;color:#55565A}
+.ut .tl{font-style:normal;font-size:12px;color:#6B6C70;font-weight:500}
+.upv>h3{margin-bottom:0}
+/* the Full TDS starts with its section buttons right under the title */
+.upage>.ujump:first-child{margin-top:-14px;border-top:0}
+html.lap .upage>.ujump:first-child{margin-top:-18px}
+
 /* ==== 1.3.2: the laptop layout (computer version, window at least 1024 px wide). None of this reaches the phone app. ==== */
 html.lap{--side-w:clamp(292px,22vw,372px);--lap-pad:28px;--tab-h:64px}
 /* 1.3.3: the header is one row, the same on every tab and over the product page: logo, search, Ask, Ask AI, data date
@@ -1795,6 +1830,9 @@ html.lap .uvals small{font-size:14px}
 html.lap .uvals b{font-size:19px}
 html.lap .uvals .lg b{font-size:17px}
 html.lap .uvals b i{font-size:14.5px}
+html.lap .updf{height:26px;font-size:12.5px}
+html.lap .updf.i{width:26px}
+html.lap .updf.lg{height:34px;font-size:14.5px}
 html.lap .ucard .ubox,html.lap .uans .ans-h .ubox{width:26px;height:26px}
 html.lap .uhint{font-size:15px}
 /* the answer to a search: the same columns */
@@ -2981,8 +3019,10 @@ const TOL_SKIP = new Set(["Decoration", "Palletising", "Material", "Certificatio
 const TOL_FACT = {
   capacity_ml: { sc: [1, 1000], lab: l => /capacit/.test(l) },
   top_diameter_mm: { sc: [1, 10], lab: l => /diamet|^d\s*\d?\b|^d=|^lid\b/.test(l) },
-  height_mm: { sc: [1, 10], lab: l => /height|^h\b|^lid\b/.test(l) && !/stack/.test(l) },
+  /* 1.3.4: "Overall height (incl. stacking ring)" of a crate is its height; "Stacking height" is not */
+  height_mm: { sc: [1, 10], lab: l => /height|^h\b|^lid\b/.test(l) && !/^stack|stacking height|stack height/.test(l) },
   length_mm: { sc: [1, 10], lab: l => /length|^l\d?\b|^top (inner|outer) l|top dimension/.test(l) },
+  width_mm: { sc: [1, 10], lab: l => /width|^w\d?\b|^top (inner|outer) w|top dimension/.test(l) },
   weight_g: { sc: [1, 1000], lab: (l, lid) => /weight/.test(l) && (lid || !/\blids?\b/.test(l)) },
   lid_weight_g: { sc: [1, 1000], lab: l => /weight/.test(l) && /\blids?\b/.test(l) },
   units_per_pallet: { pal: true, sc: [1], lab: l => /pallet/.test(l) && !/pallet ?box|^boxes|^carton boxes|dimension/.test(l) },
@@ -3014,8 +3054,10 @@ function factTol(r, key) {
     for (const [l, v] of s.rows) {
       const ll = String(l).toLowerCase();
       if (/^data check/.test(ll) || !spec.lab(ll, lid)) continue;
+      /* 1.3.4: a row with the value and no ± ("Lid: fits any 90 mm standard lid") does not hide the ± of a later row
+         with the same value ("Top diameter D1: 90 ± 0.3 mm") */
       const t = tolInRow(v, want, spec.sc);
-      if (t) { out = t.none ? null : t; break find; }
+      if (t && !t.none) { out = t; break find; }
     }
   }
   return (c[key] = out);
@@ -3031,7 +3073,8 @@ function keyFigs(r) {
   const f = r.facts || {}; const out = [];
   if (f.capacity_ml) out.push([tx("f_cap"), capText(f.capacity_ml), tolTxt(factTol(r, "capacity_ml"), f.capacity_ml >= 1000 ? 1000 : 1)]);
   if (f.top_diameter_mm) out.push([f.is_lid ? tx("f_diam") : tx("f_topd"), n0(f.top_diameter_mm) + " mm", tolTxt(factTol(r, "top_diameter_mm"))]);
-  else if (f.length_mm && f.width_mm) out.push([tx("f_lw"), n0(f.length_mm) + " x " + n0(f.width_mm) + " mm", ""]);
+  /* 1.3.4: L x W with the ± its TDS prints (once when length and width print the same one) */
+  else if (f.length_mm && f.width_mm) { const a = tolTxt(factTol(r, "length_mm")), b = tolTxt(factTol(r, "width_mm")); out.push([tx("f_lw"), a === b ? n0(f.length_mm) + " x " + n0(f.width_mm) + " mm" : figPlain(n0(f.length_mm) + " mm", a).replace(/ mm$/, "") + " x " + figPlain(n0(f.width_mm) + " mm", b), a === b ? a : ""]); }
   else if (f.length_mm) out.push([tx("f_len"), n0(f.length_mm) + " mm", tolTxt(factTol(r, "length_mm"))]);
   if (f.height_mm) out.push([tx("f_h"), n0(f.height_mm) + " mm", tolTxt(factTol(r, "height_mm"))]);
   if (f.weight_g) { const n = weightCount(r); out.push([tx("f_w"), n0(f.weight_g) + " g", tolTxt(factTol(r, "weight_g")), n > 1 ? tx("moreW", n) : ""]); }
@@ -6410,7 +6453,7 @@ function answerCard(r, keys) {
   const v = vw(r), id = esc(r.id), sel = S.compare.includes(r.id);
   const view = seg === "pallet" || seg === "deco" ? `<div class="avw">${viewBodyHTML(r, seg)}</div>` : seg === "pics" ? `<div class="avw apics">${picsHTML(r)}</div>` : "";
   return `<article class="ans uans${sel ? " sel" : ""}" data-uopen="${id}" style="--co:${CO_VAR[r.company] || "var(--accent)"}">
-    <div class="ans-h"><button type="button" class="ubox" role="checkbox" aria-checked="${sel}" data-utick="${id}" aria-label="${esc(tx(sel ? "u_unselect" : "u_select", r.code))}">${U_IC.check}</button><span class="code">${esc(r.code)}</span><span class="plant pl-l">${esc(plantFull(r))}</span><span class="plant pl-s">${esc(plantLabel(r))}</span>${ver}${lf ? `<span class="flag new">${esc(lf)}</span>` : ""}</div>
+    <div class="ans-h"><button type="button" class="ubox" role="checkbox" aria-checked="${sel}" data-utick="${id}" aria-label="${esc(tx(sel ? "u_unselect" : "u_select", r.code))}">${U_IC.check}</button><span class="code">${esc(r.code)}</span>${uPdfLink(r)}<span class="plant pl-l">${esc(plantFull(r))}</span><span class="plant pl-s">${esc(plantLabel(r))}</span>${ver}${lf ? `<span class="flag new">${esc(lf)}</span>` : ""}</div>
     <p class="ans-sub">${esc(v.title)}</p>
     ${hl && hl.text ? `<p class="headline">${esc(hl.text)}</p>` : ""}
     ${hl && hl.big ? `<p class="big">${bigValue(hl)}<small>${esc(hl.sub || "")}</small></p>` : ""}
@@ -8101,25 +8144,32 @@ function uNumHTML(t) {
   const m = /^([−-]?\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?)(\s.*)?$/s.exec(String(t || ""));
   return m ? `<b>${esc(m[1])}</b>${m[2] ? ` <i>${esc(m[2].trim())}</i>` : ""}` : `<b class="t">${esc(t)}</b>`;
 }
-/* the six values of a card, the same on every card; a group of variants shows from - to */
+/* the six values of a card, the same on every card; a group of variants shows from - to.
+   1.3.4: each value carries the ± that its TDS prints next to it (small, after the number, as on the product page);
+   nothing when the TDS prints none. A group shows its ± when all its data sheets print one (from - to when they differ). */
 function uSpecs(g) {
   const F = g.map(r => r.facts || {}), lid = F.every(f => f.is_lid);
   const pick = k => F.map(f => f[k]);
-  const rng = unit => (a, b) => uUnit(b == null ? n0(a) : n0(a) + " – " + n0(b), unit);
+  const withTol = (key, unit) => (a, b) => { const div = unit === "lt" ? 1000 : 1; return uUnitT(b == null ? n0(a) : n0(a) + " – " + n0(b), unit, uTolOf(g, key, div)); };
   const out = [];
-  out.push(["c", tx("u_v_cap"), uSpan(pick("capacity_ml"), (a, b) => b == null ? uCapHTML(a) : (b >= 1000 ? uUnit(n0(a / 1000) + " – " + n0(b / 1000), "lt") : uUnit(n0(a) + " – " + n0(b), "ml")))]);
-  const d = uSpan(pick("top_diameter_mm"), rng("mm"));
+  out.push(["c", tx("u_v_cap"), uSpan(pick("capacity_ml"), (a, b) => { const lt = (b == null ? a : b) >= 1000; return lt ? withTol("capacity_ml", "lt")(a / 1000, b == null ? null : b / 1000) : withTol("capacity_ml", "ml")(a, b); })]);
+  const d = uSpan(pick("top_diameter_mm"), withTol("top_diameter_mm", "mm"));
   if (d) out.push(["d", tx(lid ? "u_v_d" : "u_v_topd"), d]);
   else {
-    const f0 = F.find(f => f.length_mm) || {};
-    if (f0.length_mm && f0.width_mm) out.push(["d", tx("u_v_lw"), uUnit(n0(f0.length_mm) + " × " + n0(f0.width_mm), "mm")]);
-    else if (f0.length_mm) out.push(["d", tx("u_v_len"), uUnit(n0(f0.length_mm), "mm")]);
+    const i0 = F.findIndex(f => f.length_mm), f0 = F[i0] || {}, r0 = g[i0];
+    if (f0.length_mm && f0.width_mm) {
+      const tl = uTolOf([r0], "length_mm"), tw = uTolOf([r0], "width_mm");
+      out.push(["d", tx("u_v_lw"), tl === tw ? uUnitT(n0(f0.length_mm) + " × " + n0(f0.width_mm), "mm", tl)
+        : `${esc(n0(f0.length_mm))}${tl ? ` <i><span class="tl">${esc(tl)}</span></i>` : ""} × ${esc(n0(f0.width_mm))} <i>${tw ? `<span class="tl">${esc(tw)}</span> ` : ""}mm</i>`]);
+    }
+    else if (f0.length_mm) out.push(["d", tx("u_v_len"), uUnitT(n0(f0.length_mm), "mm", uTolOf([r0], "length_mm"))]);
     else out.push(["d", tx(lid ? "u_v_d" : "u_v_topd"), null]);
   }
-  out.push(["h", tx("u_v_h"), uSpan(pick("height_mm"), rng("mm"))]);
-  out.push(["w", tx("u_v_w"), uSpan(pick("weight_g"), rng("g"))]);
-  out.push(["lw", tx("u_v_lidw"), uSpan(pick("lid_weight_g"), rng("g"))]);
-  out.push(["p", tx("u_v_upp"), uSpan(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), (a, b) => esc(b == null ? n0(a) : n0(a) + " – " + n0(b)))]);
+  out.push(["h", tx("u_v_h"), uSpan(pick("height_mm"), withTol("height_mm", "mm"))]);
+  out.push(["w", tx("u_v_w"), uSpan(pick("weight_g"), withTol("weight_g", "g"))]);
+  out.push(["lw", tx("u_v_lidw"), uSpan(pick("lid_weight_g"), withTol("lid_weight_g", "g"))]);
+  const pk = F.some(f => f.units_per_pallet != null) ? "units_per_pallet" : "units_per_pallet_box";
+  out.push(["p", tx("u_v_upp"), uSpan(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), (a, b) => uUnitT(b == null ? n0(a) : n0(a) + " – " + n0(b), "", uTolOf(g, pk)))]);
   return out;
 }
 const uSecRows = (r, re) => { const out = []; r.sections.forEach((s, si) => { if (re.test(s.title)) s.rows.forEach(([l, v], ri) => { if (!/^data check/i.test(l)) out.push({ l, v, si, ri }); }); }); return out; };
@@ -8129,8 +8179,9 @@ function uPallet(r) {
   const find = re => rows.find(x => re.test(x.l));
   const txt = x => { if (!x) return null; const v = uVal(uTr(r, x)[1], x.l); const m = /^(.*?)\s*(mm|cm)$/.exec(v), lu = /\((mm|cm)\)/i.exec(x.l); return m ? uUnit(m[1], m[2]) : lu && /\d$/.test(v) ? uUnit(v, lu[1].toLowerCase()) : esc(v); };
   const out = [];
-  out.push(["p", tx("u_v_upp"), f.units_per_pallet != null ? esc(n0(f.units_per_pallet)) : f.units_per_pallet_box != null ? esc(n0(f.units_per_pallet_box)) : null]);
-  out.push(["b", tx("u_v_upb"), f.units_per_box != null ? esc(n0(f.units_per_box)) : null]);
+  /* 1.3.4: with the ± the TDS prints (Containers / pallet 26400 ±1%) */
+  out.push(["p", tx("u_v_upp"), f.units_per_pallet != null ? uUnitT(n0(f.units_per_pallet), "", uTolOf([r], "units_per_pallet")) : f.units_per_pallet_box != null ? uUnitT(n0(f.units_per_pallet_box), "", uTolOf([r], "units_per_pallet_box")) : null]);
+  out.push(["b", tx("u_v_upb"), f.units_per_box != null ? uUnitT(n0(f.units_per_box), "", uTolOf([r], "units_per_box")) : null]);
   out.push(["bp", tx("u_v_bpp"), txt(find(/boxes?\s*(\/|per)\s*pallet|cartons?\s*(\/|per)\s*pallet/i))]);
   out.push(["pt", tx("u_v_pal"), (() => { const x = find(/^pallet(\s*(type|size|dimensions?))?\b(?!.*(per|\/))/i); if (!x) return null; return esc(uVal(uTr(r, x)[1], x.l).replace(/\s*mm$/, "")); })()]);
   out.push(["bs", tx("u_v_box"), txt(find(/(carton\s*)?box\s*(dimensions?|size)|carton\s*dimensions?/i))]);
@@ -8187,7 +8238,7 @@ function uCardHTML(g) {
   const why = whyOpen && checks.length ? `<div class="uwhy"><b>${esc(tx("u_checkOf", r.code))}</b> ${checks.map(esc).join(" ")}${r._removed ? "" : `<div><a class="ulnk" href="${COPILOT_URL}" target="_blank" rel="noopener" data-report="${id}">${esc(tx("u_report"))}</a></div>`}</div>` : "";
   const vars = n > 1 && varOpen ? `<p class="ulbl">${esc(tx("u_theSheets", n))}</p>` + g.map(x => { const fx = x.facts || {}; return `<button type="button" class="usub" data-open="${esc(x.id)}"><b>${esc(fx.weight_g != null ? n0(fx.weight_g) + " g" : fx.capacity_ml != null ? capText(fx.capacity_ml) : x.code)}</b><span class="note">${esc(uVer(x.version))}${x.plant !== r.plant ? " · " + esc(plantLabel(x)) : ""}</span><span class="sp"></span>${U_IC.chev}</button>`; }).join("") : "";
   return `<article class="ucard${sel ? " sel" : ""}" data-uopen="${id}">
-    <div class="uc-h"><button type="button" class="ubox" role="checkbox" aria-checked="${sel}" data-utick="${id}" aria-label="${esc(tx(sel ? "u_unselect" : "u_select", r.code))}">${U_IC.check}</button><span class="ucode">${esc(r.code)}</span>${n > 1 ? `<button type="button" class="uvar" data-uvar="${id}" aria-expanded="${varOpen}">${esc(tx("u_vars", n))}</button>` : ""}<span class="uc-pl">${esc(plantLabel(r))}</span><span class="sp"></span>${U_IC.chev}</div>
+    <div class="uc-h"><button type="button" class="ubox" role="checkbox" aria-checked="${sel}" data-utick="${id}" aria-label="${esc(tx(sel ? "u_unselect" : "u_select", r.code))}">${U_IC.check}</button><span class="ucode">${esc(r.code)}</span>${uPdfLink(r)}${n > 1 ? `<button type="button" class="uvar" data-uvar="${id}" aria-expanded="${varOpen}">${esc(tx("u_vars", n))}</button>` : ""}<span class="uc-pl">${esc(plantLabel(r))}</span><span class="sp"></span>${U_IC.chev}</div>
     ${U.seg === "pallet" ? "" : `<p class="uc-d">${esc(uNb(v.title))}</p>`}
     ${body}${pal && pal.more ? `<p class="uc-d note">${esc(tx("u_palMore"))}</p>` : ""}
     ${foot.length ? `<div class="uc-f">${foot.join("")}</div>` : ""}${why}${vars}
@@ -8207,12 +8258,16 @@ function uTableHTML(groups) {
     if (U.seg === "pallet") return new Map(uPallet(r).cells.map(c => [c[0], c[2]]));
     if (U.seg === "deco") { const d = uDeco(r); return new Map([0, 1, 2].map(i => ["x" + i, d[i] && d[i][2] != null ? (i ? `<span class="note">${esc(d[i][1])}:</span> ` : "") + d[i][2] : null])); }
     const pick = k => F.map(f => f[k]);
-    const dd = plain(pick("top_diameter_mm"), n0) || (F[0].length_mm ? n0(F[0].length_mm) + (F[0].width_mm ? " × " + n0(F[0].width_mm) : "") : null);
-    return new Map([["c", plain(pick("capacity_ml"), n0)], ["d", dd], ["h", plain(pick("height_mm"), n0)], ["w", plain(pick("weight_g"), n0)], ["lw", plain(pick("lid_weight_g"), n0)], ["p", plain(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), n0)]].map(([k, v]) => [k, v == null ? null : esc(v)]));
+    /* 1.3.4: each number with the ± its TDS prints, small */
+    const tl = (v, t) => v == null ? null : esc(v) + (t ? ` <i class="tl">${esc(t)}</i>` : "");
+    const lw = F[0].length_mm ? (() => { const a = uTolOf([r], "length_mm"), b = F[0].width_mm ? uTolOf([r], "width_mm") : a; return a === b ? tl(n0(F[0].length_mm) + (F[0].width_mm ? " × " + n0(F[0].width_mm) : ""), a) : tl(n0(F[0].length_mm), a) + " × " + tl(n0(F[0].width_mm), b); })() : null;
+    const dd = plain(pick("top_diameter_mm"), n0) != null ? tl(plain(pick("top_diameter_mm"), n0), uTolOf(g, "top_diameter_mm")) : lw;
+    const pk = F.some(f => f.units_per_pallet != null) ? "units_per_pallet" : "units_per_pallet_box";
+    return new Map([["c", tl(plain(pick("capacity_ml"), n0), uTolOf(g, "capacity_ml"))], ["d", dd], ["h", tl(plain(pick("height_mm"), n0), uTolOf(g, "height_mm"))], ["w", tl(plain(pick("weight_g"), n0), uTolOf(g, "weight_g"))], ["lw", tl(plain(pick("lid_weight_g"), n0), uTolOf(g, "lid_weight_g"))], ["p", tl(plain(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), n0), uTolOf(g, pk))]]);
   };
   const row = (g, sub) => {
     const r = g[0], id = esc(r.id), sel = uSel(g), map = cellsOf(g), n = g.length, checks = uChecksOf(g);
-    return `<tr class="${sel ? "sel" : ""}${sub ? " vrow" : ""}" data-uopen="${id}"><td class="stk l"><span style="display:inline-flex;align-items:center;gap:6px"><span class="ucode">${esc(sub ? (uVer(r.version) || r.code) : r.code)}</span>${!sub && n > 1 ? `<button type="button" class="uvar" data-uvar="${id}" aria-expanded="${U.open.has(r.id)}">${n}</button>` : ""}${checks.length && !sub ? `<span class="warnc" title="${esc(tx("dataCheck"))}">${U_IC.warn}</span>` : ""}</span></td>
+    return `<tr class="${sel ? "sel" : ""}${sub ? " vrow" : ""}" data-uopen="${id}"><td class="stk l"><span style="display:inline-flex;align-items:center;gap:6px"><span class="ucode">${esc(sub ? (uVer(r.version) || r.code) : r.code)}</span>${uPdfLink(r, true)}${!sub && n > 1 ? `<button type="button" class="uvar" data-uvar="${id}" aria-expanded="${U.open.has(r.id)}">${n}</button>` : ""}${checks.length && !sub ? `<span class="warnc" title="${esc(tx("dataCheck"))}">${U_IC.warn}</span>` : ""}</span></td>
       ${cols.map(([k]) => { const v = map.get(k); return `<td class="${so === k ? "sc" : ""}${v == null ? " na" : ""}${U.seg === "deco" || k === "pt" || k === "bs" ? " l" : ""}">${v == null ? "" : v}</td>`; }).join("")}
       <td class="l">${esc(vw(r).title)}</td><td class="l">${esc(plantLabel(r))}</td></tr>`;
   };
@@ -8265,7 +8320,8 @@ function uRbar(list, q) {
   /* 1.3.1 (photo of 14 Dec): the views moved to their own row above (Info, Pallet, Decoration, Photos); this row keeps
      the count, Sections (when the list has them), Sort and the table switch; with a search, filters or a sort also the link */
   const sortBtn = `<button type="button" class="usortb sm" data-u="sort" aria-haspopup="dialog">${U_IC.sort}<span class="ul">${esc(uSortLabel())}</span></button>`;
-  const tblBtn = `<button type="button" class="usortb sm uicb" data-u="table" aria-pressed="${U.table}" aria-label="${esc(tx(U.table ? "u_cards" : "u_table"))}" title="${esc(tx(U.table ? "u_cards" : "u_table"))}">${U.table ? U_IC.cards : U_IC.table}</button>`;
+  /* 1.3.4: on a phone Cards | Table sits in the grey bar above, so this row keeps the table button only on a laptop */
+  const tblBtn = !uLap() ? "" : `<button type="button" class="usortb sm uicb" data-u="table" aria-pressed="${U.table}" aria-label="${esc(tx(U.table ? "u_cards" : "u_table"))}" title="${esc(tx(U.table ? "u_cards" : "u_table"))}">${U.table ? U_IC.cards : U_IC.table}</button>`;
   if (plain) {
     const secs = document.querySelector("#results .usecnav") ? `<button type="button" class="usortb sm usecb" data-u="sections" aria-haspopup="dialog">${esc(tx("u_sections"))}${uSvg('<path d="M6 9l6 6 6-6"/>', 13, 2.8)}</button>` : "";
     el.className = "urbar plain";
@@ -8297,22 +8353,26 @@ function uSecWatch() {
   uSecIO = new IntersectionObserver(es => { for (const e of es) document.body.classList.toggle("u-secb", e.isIntersecting); }, { rootMargin: `-${top}px 0px 0px 0px` });
   uSecIO.observe(b);
 }
-/* ---- the chips under the header ---- */
+/* ---- the grey bar under the header ----
+   1.3.4 (photo 4): on a phone the bar holds Filters at the left and Cards | Table at the right; the category chips are
+   gone (the categories are on the Filters page). Ticked filters show on a second row as pills with their x, in the order
+   of the Filters page, and Clear all. A laptop has no bar: its filter column and the table button above the list. */
 function uChips() {
   const el = $("#uChips"); if (!el) return;
   if (U.tab !== "products" || U.byCode || !S.loaded) { el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
   const f = S.filter, n = uFilterCount();
-  let h = `<button type="button" class="uchip${n ? " on" : ""}" data-u="filters" aria-haspopup="dialog">${U_IC.filt}${esc(tx("u_filters"))}${n ? `<span class="k">${n}</span>` : ""}</button>`;
-  if (!n) h += U_XCATS.map(s => `<button type="button" class="uchip" data-ushape="${s}" aria-pressed="false">${esc(tx("u_xc_" + s))}</button>`).join("");
-  else {
+  const vt = [["cards", U_IC.list, "u_cardsW"], ["table", U_IC.grid, "u_tableW"]].map(([k, ic, l]) => `<button type="button" data-uvt="${k}" aria-pressed="${(k === "table") === !!U.table}">${ic}<span>${esc(tx(l))}</span></button>`).join("");
+  let h = `<div class="uch-r"><button type="button" class="uchip${n ? " on" : ""}" data-u="filters" aria-haspopup="dialog">${U_IC.filt}${esc(tx("u_filters"))}${n ? `<span class="k">${n}</span>` : ""}</button><span class="sp"></span><div class="uvt" role="group" aria-label="${esc(tx("u_layout"))}">${vt}</div></div>`;
+  if (n) {
     const pill = (key, label) => `<button type="button" class="upill" data-urm="${esc(key)}" aria-label="${esc(tx("u_remove") + " " + label)}">${esc(label)}<span class="x">${U_IC.x}</span></button>`;
-    for (const s of f.shapes) h += pill("shapes:" + s, tx("u_xc_" + s));
-    for (const t of f.types) h += pill("types:" + t, tx("u_ty_" + t));
-    for (const k of uActiveRanges()) h += pill("rng:" + k, rangeText(k, f.rng[k]));
-    for (const p of f.plants) h += pill("plants:" + p, uPlantName(p));
-    for (const p of f.procs) h += pill("procs:" + p, procName(p));
-    h += `<button type="button" class="ulnk" data-u="clear">${esc(tx("u_clearAll"))}</button>`;
+    let p = "";
+    for (const k of uActiveRanges()) p += pill("rng:" + k, rangeText(k, f.rng[k]));
+    for (const x of f.plants) p += pill("plants:" + x, uPlantName(x));
+    for (const x of f.procs) p += pill("procs:" + x, procName(x));
+    for (const x of f.shapes) p += pill("shapes:" + x, tx("u_xc_" + x));
+    for (const x of f.types) p += pill("types:" + x, tx("u_ty_" + x));
+    h += `<div class="uch-p">${p}<button type="button" class="ulnk" data-u="clear">${esc(tx("u_clearAll"))}</button></div>`;
   }
   el.innerHTML = h;
 }
@@ -8488,11 +8548,14 @@ function uBack() {
 function uSave() { store.set("u13", { seg: U.seg, sort: U.sort, table: U.table }); }
 
 /* ---- pages: Certificates, Data checks, 3D showroom ---- */
-function uCertRow(c) {
+function uCertRow(c, plant) {
   const st = certStatus(c), d = c.until ? fmtDate(c.until) : "";
   const s = st === "bad" ? tx("certExpired", d) : st === "soon" ? tx("certSoon", d) : st === "ok" ? tx("certValid", d) : tx("certNoDate");
-  const to = (S.cfg && S.cfg.reportTo) || "";
-  const ask = st === "bad" && to ? `<a href="mailto:${esc(to)}?subject=${encodeURIComponent(c.name)}" data-mailto="1">${esc(tx("u_askQBtn"))}</a>` : "";
+  /* 1.3.4: the email asking for a renewed certificate goes to Quality (config.qualityTo: Ntina Christaki), with the
+     plant in its subject; problem reports keep going to config.reportTo. Both addresses travel in the locked data. */
+  const to = (S.cfg && (S.cfg.qualityTo || S.cfg.reportTo)) || "";
+  const subj = plant ? c.name + " - " + plant : c.name;
+  const ask = st === "bad" && to ? `<a href="mailto:${esc(to)}?subject=${encodeURIComponent(subj)}" data-mailto="1">${esc(tx("u_askQBtn"))}</a>` : "";
   const link = st !== "bad" && c.url ? `<a class="ulnk" href="${esc(c.url)}" target="_blank" rel="noopener">PDF</a>` : "";
   return `<div class="ucr ${st}"><div><b>${esc(c.name)}</b><span class="s">${esc(s)}</span>${st === "bad" ? `<span class="n">${esc(tx("u_askQ"))}</span>` : ""}</div>${ask || link}</div>`;
 }
@@ -8511,7 +8574,7 @@ function uCertsPage() {
       const order = c => ({ bad: 3, soon: 1, ok: 0, nd: 2 })[certStatus(c)];
       const name = "Thrace " + p.split("|")[0] + (p.split("|")[1] ? " · " + pName(p.split("|")[1]) : "");
       h += `<details class="ucert" data-ucert="${esc(p)}"${U.certOpen.has(p) ? " open" : ""}><summary><div style="flex:1;min-width:0"><b>${esc(name)}</b>${procs.length ? `<small>${esc(uListAnd(procs))}</small>` : ""}</div>${bad ? `<span class="ubad">${esc(tx("u_expired", bad))}</span>` : soon ? `<span class="ubad soon">${esc(tx("u_soonN", soon))}</span>` : ""}${U_IC.chev}</summary>
-        <div class="ucb">${all.length ? main.slice().sort((a, b) => order(a) - order(b)).map(uCertRow).join("") + (more.length ? `<details class="umore"><summary>${esc(tx("certMore", more.length))}</summary>${more.map(uCertRow).join("")}</details>` : "") : `<p class="note" style="margin:0">${esc(tx("u_noCerts"))}</p>`}</div></details>`;
+        <div class="ucb">${all.length ? main.slice().sort((a, b) => order(a) - order(b)).map(c => uCertRow(c, name)).join("") + (more.length ? `<details class="umore"><summary>${esc(tx("certMore", more.length))}</summary>${more.map(c => uCertRow(c, name)).join("")}</details>` : "") : `<p class="note" style="margin:0">${esc(tx("u_noCerts"))}</p>`}</div></details>`;
     }
   }
   $("#results").innerHTML = h + "</div>";
@@ -8720,7 +8783,7 @@ function uCertsSection(r) {
   if (!list.length) return `<p class="note" style="margin:0">${esc(tx("certNone", plantFull(r)))}</p>`;
   const main = list.filter(c => CERT_MAIN.has(c.type)), more = list.filter(c => !CERT_MAIN.has(c.type)), old = tdsOldCerts(r);
   return (old.length ? `<div class="check" style="margin-bottom:8px"><b>${esc(tx("dataCheck"))}</b><span>${esc(tx("certOld", old.join(" " + tx("andW") + " ")))}</span></div>` : "")
-    + `<div class="ucert" style="border:0"><div class="ucb" style="padding:0">${main.map(uCertRow).join("")}${more.length ? `<details class="umore"><summary>${esc(tx("certMore", more.length))}</summary>${more.map(uCertRow).join("")}</details>` : ""}</div></div>`;
+    + `<div class="ucert" style="border:0"><div class="ucb" style="padding:0">${main.map(c => uCertRow(c, plantFull(r))).join("")}${more.length ? `<details class="umore"><summary>${esc(tx("certMore", more.length))}</summary>${more.map(c => uCertRow(c, plantFull(r))).join("")}</details>` : ""}</div></div>`;
 }
 function productHTML(r) {
   const v = vw(r), id = esc(r.id);
@@ -8728,19 +8791,21 @@ function productHTML(r) {
   const bk = baseKey(r.code);
   const same = S.recs.filter(x => x !== r && ((x._code && x._code === r._code) || (bk && baseKey(x.code) === bk)));
   const live = S.live.items.find(i => i.id === r.id || (r.files || []).some(f2 => f2.id === i.id));
-  const pdfs = pdfFiles(r).map(f2 => `<a class="ubtn pdf" href="${esc(f2.url)}" target="_blank" rel="noopener" title="${esc(f2.name)}">${PDF_ICON} ${esc(f2.lang === "GR" ? tx("pdfGR") : tx("pdfEN"))}</a>`).join("")
-    + (S.lang === "el" && !hasGreekPdf(r) && S.caps.downloads && !r._removed ? `<button class="ubtn" type="button" data-grpdf="${id}">${PDF_ICON} ${esc(tx("greekPdfTr"))}</button>` : "");
-  const acts = `<div class="uacts">${pdfs}<button class="ubtn" type="button" data-cmp="${id}" data-ucmpbtn="1">${inCmp ? U_IC.tick + esc(tx("u_inCmp")) : U_IC.plus + esc(tx("u_cmp"))}</button><button class="ubtn" type="button" data-copy="${id}" data-keys="">${esc(tx("copySummary"))}</button>${r._removed ? "" : `<button class="ubtn" type="button" data-ureport="${id}">${U_IC.flag}${esc(tx("u_report"))}</button>`}</div>`;
+  /* 1.3.4: on the Full TDS the PDF sits next to the code (one small link per PDF, EN and GR); the product page of the
+     3D showroom keeps its PDF buttons at the end, as before. The Greek translation stays with the buttons at the end. */
+  const show3d = U.tab === "showroom";
+  const pdfs = !show3d ? "" : pdfFiles(r).map(f2 => `<a class="ubtn pdf" href="${esc(f2.url)}" target="_blank" rel="noopener" title="${esc(f2.name)}">${PDF_ICON} ${esc(f2.lang === "GR" ? tx("pdfGR") : tx("pdfEN"))}</a>`).join("");
+  const grPdf = S.lang === "el" && !hasGreekPdf(r) && S.caps.downloads && !r._removed ? `<button class="ubtn" type="button" data-grpdf="${id}">${PDF_ICON} ${esc(tx("greekPdfTr"))}</button>` : "";
+  const acts = `<div class="uacts">${pdfs}${grPdf}<button class="ubtn" type="button" data-cmp="${id}" data-ucmpbtn="1">${inCmp ? U_IC.tick + esc(tx("u_inCmp")) : U_IC.plus + esc(tx("u_cmp"))}</button><button class="ubtn" type="button" data-copy="${id}" data-keys="">${esc(tx("copySummary"))}</button>${r._removed ? "" : `<button class="ubtn" type="button" data-ureport="${id}">${U_IC.flag}${esc(tx("u_report"))}</button>`}</div>`;
   const tags = [plantFull(r), procName(r.process), tx("u_xc_" + xcatOf(r)), uVer(r.version), r._overlay ? tx("updatedOn", fmtDate(r._syncedAt)) : ""].filter(Boolean).map(t => `<span class="utg">${esc(t)}</span>`).join("");
   /* 1.3.1: the PDF, Compare, Copy summary and Report to Quality buttons sit near the end of the page, under the
      certificates of the plant, just above Ask Copilot */
-  const head = `<section class="uphd"><div class="ubig">${esc(r.code)}</div><h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div></section>`;
+  const head = `<section class="uphd">${show3d ? `<div class="ubig">${esc(r.code)}</div>` : `<div class="uph-c"><div class="ubig">${esc(r.code)}</div>${uPdfLinks(r)}</div>`}<h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div></section>`;
   const notes = (r._removed ? `<div class="check"><b>${esc(tx("removed"))}</b><span>${esc(tx("removedText", r._removedAt ? fmtDate(r._removedAt) : ""))}</span></div>` : "")
     + (live ? `<div class="check"><b>${esc(tx("changedTitle"))}</b><span>${esc(tx("changedText", fmtDate(live.modified, true)))}</span></div>` : "");
   const checks = v.checks.map(c => `<div class="check"><b>${esc(tx("dataCheck"))}:</b> <span>${esc(c)}</span></div>`).join("");
   /* 1.3.2: the 3D, Photo and Drawing box stays at the top only on the product page opened from the 3D showroom; from
      Products (Full TDS) and the other tabs the page has no 3D, and a Photo and Drawing box sits under Palletising */
-  const show3d = U.tab === "showroom";
   const vis = !show3d ? "" : `<div class="upanel"><div class="useg" role="tablist" aria-label="${esc(tx("u_3d") + " · " + tx("u_photo") + " · " + tx("u_drawing"))}">${[["3d", "u_3d"], ["photo", "u_photo"], ["drawing", "u_drawing"]].map(([k, l]) => `<button type="button" role="tab" data-uvis="${k}" aria-selected="${U.vis === k}">${esc(tx(l))}</button>`).join("")}</div><div class="uvis" id="uVis">${uVisInner(r)}</div></div>`;
   const nW = weightCount(r);
   const kv = keyFigs(r).map(([k, val, t, more]) => `<div${more && nW > 1 ? ' class="w"' : ""}><small>${esc(k)}</small><b>${uFigHTML(val, t)}</b>${more && nW > 1 ? weightsLink(r, nW) : ""}</div>`).join("");
@@ -8766,8 +8831,9 @@ function productHTML(r) {
   const sameH = same.length ? `<section class="usec"><h3>${esc(tx("sameCode"))}</h3><div class="list" style="display:flex;flex-direction:column;gap:10px">${uGroups(same.slice(0, 8)).map(uCardHTML).join("")}</div></section>` : "";
   const more = `<section class="usec"><div class="uacts" style="margin-top:0">${copilotBtn(r.id)}${S.caps.mcp ? `<button class="ubtn sm" type="button" data-live="${id}">${esc(tx("readLive"))}</button>` : ""}</div><div id="liveOut"></div><div data-cpout></div></section>`;
   const kvH = kv ? `<div class="ukv">${kv}</div>` : "";
-  /* on a laptop the showroom's page shows the code and title next to the 3D box (the phone keeps them above it) */
-  const top = show3d ? `<div class="utop">${vis}<div class="utop-r"><div class="uphd2"><div class="ubig">${esc(r.code)}</div><h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div></div>${kvH}${checks}${appHTML}</div></div>` : kvH + checks + appHTML;
+  /* on a laptop the showroom's page shows the code and title next to the 3D box (the phone keeps them above it);
+     1.3.4: the Full TDS has no summary (key figures, Application, Perfect for): the title, then Product, Drawing and on */
+  const top = show3d ? `<div class="utop">${vis}<div class="utop-r"><div class="uphd2"><div class="ubig">${esc(r.code)}</div><h2 class="uttl">${esc(uNb(v.title))}</h2><div>${tags}</div></div>${kvH}${checks}${appHTML}</div></div>` : checks;
   return `${head}<div class="upage${show3d ? " u3d" : ""}">${notes}${top}${jump}<div class="usecs">${secs.map(x => x.html).join("")}</div>${ask}${sameH}<div class="uacts-end">${acts}</div>${more}
     <div class="notice"><b>INTERNAL USE ONLY</b>This application is for internal use by Thrace Group employees only and contains confidential information. Access by anyone else is unauthorized. Any form of disclosure, reproduction or distribution is strictly prohibited and may be unlawful.</div></div>`;
 }
@@ -8945,6 +9011,7 @@ document.addEventListener("click", ev => {
   if (d.ukeep !== undefined) { uSetFilter(f => { f.keep = d.ukeep === "1"; }); return; }
   if (d.usort !== undefined) { U.sort = d.usort; uSave(); listLimit = 60; uCloseSheet(); render(); uScrollToList(""); return; }
   if (d.usortcol) { const k = d.usortcol, cur = U.sort; U.sort = cur === k + "+" ? k + "-" : k + "+"; uSave(); render(); return; }
+  if (d.uvt) { const on = d.uvt === "table"; if (!!U.table !== on) { U.table = on; uSave(); render(); } return; }
   if (d.useg !== undefined) { U.seg = d.useg; uSave(); render(); return; }
   if (d.usecgo !== undefined) { if (U.sheet) { U.sheet.from = null; uCloseSheet(); } promotedSection = d.usecgo; render(); uScrollToList(d.usecgo); return; }
   if (d.utick) { ev.stopPropagation(); const id = d.utick, i = S.compare.indexOf(id); if (i >= 0) S.compare.splice(i, 1); else { S.compare.push(id); if (S.compare.length > 4) S.compare.shift(); } render(); return; }
@@ -9049,22 +9116,23 @@ function uSideRender() {
   else { const top = el.scrollTop; el.innerHTML = uRailHTML() + uFpHTML("side"); el.scrollTop = top; }
 }
 
-/* ---- the filter panel (photo 1): Size and weight with a Min and a Max box and a slider each, then Category, Type,
-   Plant and Process as ticks with their counts. Ticks work as before (several at once, live counts); the sliders
+/* ---- the filter panel (photo 1): Size and weight with a Min and a Max box and a slider each, then (1.3.4) Plant,
+   Process, Category and Type as ticks with their counts. Ticks work as before (several at once, live counts); the sliders
    move on the same log scale as the size filter had. While a slider moves or a box is typed in, only the numbers,
    ticks and counts change, so the panel is never redrawn under the pointer. ---- */
 const U_FR = ["c", "w", "h", "d"];
-Object.assign(I18N.en, { u_fr_c: "Capacity (ml)", u_fr_w: "Weight (g)", u_fr_h: "Height (mm)", u_fr_d: "Diameter (mm)", u_min: "Min", u_max: "Max", u_pv: "Photo and drawing" });
-Object.assign(I18N.el, { u_fr_c: "Χωρητικότητα (ml)", u_fr_w: "Βάρος (g)", u_fr_h: "Ύψος (mm)", u_fr_d: "Διάμετρος (mm)", u_min: "Ελάχ.", u_max: "Μέγ.", u_pv: "Φωτογραφία και σχέδιο" });
-U.pv = "photo";
+Object.assign(I18N.en, { u_fr_c: "Capacity (ml)", u_fr_w: "Weight (g)", u_fr_h: "Height (mm)", u_fr_d: "Diameter (mm)", u_min: "Min", u_max: "Max", u_pv: "Technical drawing" });
+Object.assign(I18N.el, { u_fr_c: "Χωρητικότητα (ml)", u_fr_w: "Βάρος (g)", u_fr_h: "Ύψος (mm)", u_fr_d: "Διάμετρος (mm)", u_min: "Ελάχ.", u_max: "Μέγ.", u_pv: "Τεχνικό σχέδιο" });
+U.pv = "drawing";
 function uFpCounts() {
   const cnt = (skip, test) => { let n = 0; for (const r of S.recs) if (test(r) && passFilter(r, skip)) n++; return n; };
   const all = test => { let n = 0; for (const r of S.recs) if (test(r)) n++; return n; };
-  /* plants and processes in the order of their size, as on photo 1; the order stays put while ticking */
+  /* 1.3.4: the plants in a fixed order (Xanthi, Ioannina, Ipoma, Greiner, Synthetic); the processes in the order of
+     their size; the order stays put while ticking */
   return {
     shapes: U_XCATS.map(s => [s, cnt("shape", r => xcatOf(r) === s)]),
     types: U_TYPES.map(t => [t, cnt("types", r => typeOf(r) === t)]),
-    plants: U_PLANTS.map(([v]) => [v, cnt("plants", r => plantKeyU(r) === v), all(r => plantKeyU(r) === v)]).sort((a, b) => b[2] - a[2]),
+    plants: U_PLANTS.map(([v]) => [v, cnt("plants", r => plantKeyU(r) === v), all(r => plantKeyU(r) === v)]),
     procs: U_PROCS.map(p => [p, cnt("procs", r => r.process === p), all(r => r.process === p)]).sort((a, b) => b[2] - a[2])
   };
 }
@@ -9089,10 +9157,10 @@ function uFpHTML(where) {
   return `<div class="ufp" data-ufp="${where}" data-lang="${S.lang}" data-n="${S.recs.length}">${head}
     <p class="ufh">${esc(tx("u_fSize"))}</p><div class="ufr-cols" aria-hidden="true"><span></span><span>${esc(tx("u_min"))}</span><span>${esc(tx("u_max"))}</span></div>
     ${U_FR.map(uFpRange).join("")}<div class="ufp-hint" data-ufhint>${uFpHint()}</div>
-    <p class="ufh">${esc(tx("u_fCat"))}</p>${ticks("data-ushape", c.shapes, f.shapes, s => tx("u_xc_" + s))}
-    <p class="ufh">${esc(tx("u_fType"))}</p>${ticks("data-utype", c.types, f.types, t => tx("u_ty_" + t))}
     <p class="ufh">${esc(tx("u_fPlant"))}</p>${ticks("data-uplant", c.plants, f.plants, uPlantName)}
-    <p class="ufh">${esc(tx("u_fProc"))}</p>${ticks("data-uproc", c.procs, f.procs, procName)}</div>`;
+    <p class="ufh">${esc(tx("u_fProc"))}</p>${ticks("data-uproc", c.procs, f.procs, procName)}
+    <p class="ufh">${esc(tx("u_fCat"))}</p>${ticks("data-ushape", c.shapes, f.shapes, s => tx("u_xc_" + s))}
+    <p class="ufh">${esc(tx("u_fType"))}</p>${ticks("data-utype", c.types, f.types, t => tx("u_ty_" + t))}</div>`;
 }
 let uFpDrag = null, uFpT = 0, uFpRaf = 0;
 function uFpFill(row) {
@@ -9166,21 +9234,16 @@ document.addEventListener("input", ev => {
 document.addEventListener("change", ev => { const t = ev.target; if (t && t.dataset && t.dataset.ufrin) { clearTimeout(uFpT); uFpType(t); } });
 document.addEventListener("keydown", ev => { const t = ev.target; if (ev.key === "Enter" && t && t.dataset && t.dataset.ufrin) { ev.preventDefault(); clearTimeout(uFpT); uFpType(t); } });
 
-/* ---- the product page from Products (Full TDS) and the other tabs: Photo and Drawing in one box under Palletising,
-   without 3D; the product page of the 3D showroom keeps its 3D, Photo and Drawing box at the top ---- */
-function uPvInner(r) {
-  if (U.pv === "drawing") return uPicsOf(r, "drawing");
-  const src = xpPhotoSrc(r);
-  return (src ? `<div class="xp-frame">${xpImg(src, true, r.code)}</div>` : "") + uPicsOf(r, "photo");
-}
+/* ---- the product page from Products (Full TDS) and the other tabs: (1.3.4) the technical drawing alone in a box under
+   Palletising, without photo and without 3D; the product page of the 3D showroom keeps its 3D, Photo and Drawing box ---- */
+function uPvInner(r) { return uPicsOf(r, "drawing"); }
 function uPvHTML(r) {
-  if (U.pv !== "photo" && U.pv !== "drawing") U.pv = "photo";
-  return `<section class="usec upv" id="u-sec-pics" aria-label="${esc(tx("u_pv"))}"><div class="useg" role="tablist" aria-label="${esc(tx("u_pv"))}">${[["photo", "u_photo"], ["drawing", "u_drawing"]].map(([k, l]) => `<button type="button" role="tab" data-upv="${k}" aria-selected="${U.pv === k}">${esc(tx(l))}</button>`).join("")}</div><div class="uvis" id="uPv">${uPvInner(r)}</div></section>`;
+  U.pv = "drawing";
+  return `<section class="usec upv" id="u-sec-pics" aria-label="${esc(tx("u_pv"))}"><h3>${esc(tx("u_pv"))}</h3><div class="uvis" id="uPv">${uPvInner(r)}</div></section>`;
 }
 function uMountPv(r) {
   const host = $("#uPv"); if (!host) return;
-  host.innerHTML = uPvInner(r);
-  for (const b of document.querySelectorAll("#sheet [data-upv]")) b.setAttribute("aria-selected", String(b.dataset.upv === U.pv));
+  U.pv = "drawing"; host.innerHTML = uPvInner(r);
   xpWatch();
 }
 
@@ -9238,6 +9301,44 @@ function uSideFold(off) {
   uLapMeasure();
 }
 document.addEventListener("click", ev => { const b = ev.target && ev.target.closest && ev.target.closest("[data-uside]"); if (b) uSideFold(b.dataset.uside === "0"); });
+
+/* ==================== TDS Expert 1.3.4: filter order, Cards | Table on the phone, PDF next to every code (15 Dec 2026) ====================
+   (1) Filters: Size and weight, then Plant (Xanthi, Ioannina, Ipoma, Greiner, Synthetic), Process, Category and Type.
+   (2) Phone: the grey bar holds Filters and Cards | Table. (3) The email for a renewed certificate goes to Quality.
+   (4) Full TDS: no summary; the PDF next to the code; the drawing alone under Palletising.
+   (5) A small PDF link next to every code in the list, in every view, as cards and as a table.
+   (6) The card values with the ± their TDS prints. */
+Object.assign(I18N.en, { u_cardsW: "Cards", u_tableW: "Table", u_layout: "Show as", u_pdfOf: c => "PDF of " + c });
+Object.assign(I18N.el, { u_cardsW: "Κάρτες", u_tableW: "Πίνακας", u_layout: "Εμφάνιση ως", u_pdfOf: c => "PDF του " + c });
+U_IC.list = uSvg('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.4" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.4" cy="17.5" r="1.3" fill="currentColor" stroke="none"/>', 19, 2.1);
+U_IC.grid = uSvg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>', 19, 2);
+/* the TDS PDF on SharePoint: in Greek the Greek PDF when there is one; none for a PDF that left SharePoint */
+function uPdfLink(r, iconOnly) {
+  const f = r && !r._removed ? pdfFiles(r).find(x => x && x.url) : null; if (!f) return "";
+  return `<a class="updf${iconOnly ? " i" : ""}" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name || "PDF")}" aria-label="${esc(tx("u_pdfOf", r.code))}">${PDF_ICON}${iconOnly ? "" : "<span>PDF</span>"}</a>`;
+}
+/* next to the code of the Full TDS: one link per PDF (EN and GR) */
+function uPdfLinks(r) {
+  const fs = r._removed ? [] : pdfFiles(r).filter(x => x && x.url); if (!fs.length) return "";
+  return `<span class="uphpdf">${fs.map(f => `<a class="updf lg" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name || "PDF")}" aria-label="${esc(tx("u_pdfOf", r.code) + (fs.length > 1 ? " (" + (f.lang === "GR" ? "GR" : "EN") + ")" : ""))}">${PDF_ICON}<span>${fs.length > 1 ? "PDF " + (f.lang === "GR" ? "GR" : "EN") : "PDF"}</span></a>`).join("")}</span>`;
+}
+/* the ± of a value on a card or in the table, as its TDS prints it: "± 0.35", "± 1%"; a group of data sheets shows
+   it when every sheet with the value prints one, as from - to when they differ */
+function uTolOf(g, key, div) {
+  const rs = g.filter(r => r && (r.facts || {})[key] != null); if (!rs.length) return "";
+  const ts = rs.map(r => factTol(r, key));
+  if (ts.some(t => !t)) return "";
+  const pct = ts.every(t => t.pct != null); if (!pct && !ts.every(t => t.abs != null)) return "";
+  const v = ts.map(t => pct ? t.pct : t.abs / (div || 1));
+  if (v.some(x => !(x > 0))) return "";
+  const a = Math.min(...v), b = Math.max(...v);
+  return "± " + (a === b ? nT(a) : nT(a) + "–" + nT(b)) + (pct ? "%" : "");
+}
+/* a card value: the number, then small its ± and its unit */
+function uUnitT(num, unit, tol) {
+  if (!tol) return unit ? uUnit(num, unit) : esc(num);
+  return `${esc(num)} <i><span class="tl">${esc(tol)}</span>${unit ? " " + esc(unit) : ""}</i>`;
+}
 
 /* ---------------- boot ---------------- */
 /* when the search box scrolls away, a search button appears in the title strip */

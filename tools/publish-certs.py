@@ -5,11 +5,14 @@ the data sheets: a new changes/<stamp>.json holding { published, records: {}, ce
 The daily sync keeps it (it only ever adds files); the app uses the newest certificates and settings it finds.
 
   python tools/publish-certs.py ../tds-expert-app/source/data/certs.json
+  python tools/publish-certs.py ../tds-expert-app/source/data/certs.json --config-only   (only the settings; the
+      certificates already published stay as they are)
 
 The input stays in the private tds-expert-app repository and is never copied here unlocked. Its format:
   { "certs": { "updated": "YYYY-MM-DD", "plants": { "<company>|<plant>": [ { "type", "name", "number", "body",
       "issued": "YYYY-MM-DD", "until": "YYYY-MM-DD" or null, "url", "kind": "certificate"|"scorecard"|"annex" } ] } },
-    "config": { "reportTo": "<email address that gets problem reports>" } }
+    "config": { "reportTo": "<email address that gets problem reports>",
+                "qualityTo": "<email address that gets Ask Quality emails about expired certificates (1.3.4)>" } }
 Run it again whenever a certificate is renewed or the report address changes; then commit and push this repository.
 Needs only Python 3 (standard library) and tools/public-key.txt, which can lock data but never open it.
 """
@@ -23,14 +26,17 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import tdsseal  # noqa: E402
 
-if len(sys.argv) != 2:
+if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--config-only"):
     sys.exit(__doc__)
+config_only = len(sys.argv) == 3
 data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 certs, config = data.get("certs"), data.get("config", {})
 
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 problems = []
-if not isinstance(certs, dict) or not isinstance(certs.get("plants"), dict):
+if config_only:
+    pass
+elif not isinstance(certs, dict) or not isinstance(certs.get("plants"), dict):
     problems.append('"certs.plants" is missing')
 else:
     for plant, items in certs["plants"].items():
@@ -46,8 +52,11 @@ else:
                     problems.append(f"{where}: {k} must be YYYY-MM-DD")
             if c.get("url") and not str(c["url"]).startswith("https://thrace.sharepoint.com/"):
                 problems.append(f"{where}: the link must be a thrace.sharepoint.com link")
-if config.get("reportTo") and not re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", config["reportTo"], re.I):
-    problems.append("config.reportTo is not an email address")
+for key in ("reportTo", "qualityTo"):
+    if config.get(key) and not re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", config[key], re.I):
+        problems.append(f"config.{key} is not an email address")
+if config_only and not config:
+    problems.append('"config" is missing')
 if problems:
     sys.exit("Not published:\n- " + "\n- ".join(problems))
 
@@ -61,12 +70,16 @@ while not name or (repo / name).exists():
     name = f"changes/{now.replace(':', '-')}{'-' + str(n) if n else ''}.json"
     n += 1
 public_key = (here / "public-key.txt").read_text(encoding="utf-8").strip()
-env = tdsseal.seal(public_key, "changes", now, {"published": now, "records": {}, "certs": certs, "config": config})
+payload = {"published": now, "records": {}, "config": config} if config_only else {"published": now, "records": {}, "certs": certs, "config": config}
+env = tdsseal.seal(public_key, "changes", now, payload)
 (repo / "changes").mkdir(exist_ok=True)
 (repo / name).write_text(json.dumps(env) + "\n", encoding="utf-8", newline="\n")
 manifest["files"].append({"file": name, "version": now, "records": 0})
 manifest["version"] = now
 manifest["published"] = now
 (repo / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
-count = sum(len(v) for v in certs["plants"].values())
-print(f"Published {count} certificates of {len(certs['plants'])} plants (list of {certs.get('updated', '?')}) in {name}.")
+if config_only:
+    print(f"Published the settings ({', '.join(sorted(config))}) in {name}; the certificates stay as published.")
+else:
+    count = sum(len(v) for v in certs["plants"].values())
+    print(f"Published {count} certificates of {len(certs['plants'])} plants (list of {certs.get('updated', '?')}) in {name}.")
