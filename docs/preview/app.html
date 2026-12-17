@@ -1768,6 +1768,21 @@ html.lap .sheet-body:has(.upage.u3d)>.uphd{display:none}
 html.lap .upage.u3d{padding-top:16px}
 /* a drawing sits in the middle of its box, like a photo */
 html.lap .uvis .pic .pics button{width:auto}
+/* 17 Dec 2026: how fresh a page's data is, under its title (amber when the daily update stopped) */
+.upg-h p.ufresh{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.ufresh .dot{width:8px;height:8px;border-radius:50%;background:#2FB45A;flex:none}
+.upg-h p.ufresh.old{color:#8A5A00;font-weight:600}
+.ufresh.old .dot{background:#E0A100}
+html.lap .upg-h p.ufresh{font-size:15px;margin-top:10px}
+/* 17 Dec 2026: decoration names on the cards wrap instead of being cut off */
+.uvals .tx small{white-space:normal;overflow:visible;text-overflow:clip}
+/* 17 Dec 2026: "298 data sheets (282 products)": the products small under the data sheets on a phone, in the same
+   height; beside them on a laptop */
+.ucount .ucn{display:flex;flex-direction:column;justify-content:center;line-height:1.1}
+.ucount .ucn>span,.ucount .ucn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucount .ucn small{font-size:12px;font-weight:500;color:var(--muted)}
+html.lap .ucount .ucn{flex-direction:row;align-items:baseline;gap:6px;line-height:inherit}
+html.lap .ucount .ucn small{font-size:inherit;font-weight:400}
 </style>
 </head>
 <body>
@@ -8031,7 +8046,10 @@ function uSpecs(g) {
   }
   out.push(["h", tx("u_v_h"), uSpan(pick("height_mm"), withTol("height_mm", "mm"))]);
   out.push(["w", tx("u_v_w"), uSpan(pick("weight_g"), withTol("weight_g", "g"))]);
-  out.push(["lw", tx("u_v_lidw"), uSpan(pick("lid_weight_g"), withTol("lid_weight_g", "g"))]);
+  /* 17 Dec 2026: a product with two or more lids shows each lid's weight (Lid 1 weight, Lid 2 weight), in the TDS's order */
+  const lids = uLidCells(g);
+  if (lids) lids.forEach(([l, v, name], i) => out.push(["lw" + (i + 1), l, v, false, name]));
+  else out.push(["lw", tx("u_v_lidw"), uSpan(pick("lid_weight_g"), withTol("lid_weight_g", "g"))]);
   const pk = F.some(f => f.units_per_pallet != null) ? "units_per_pallet" : "units_per_pallet_box";
   out.push(["p", tx("u_v_upp"), uSpan(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), (a, b) => uUnitT(b == null ? n0(a) : n0(a) + " – " + n0(b), "", uTolOf(g, pk)))]);
   return out;
@@ -8055,12 +8073,14 @@ function uPallet(r) {
 function uDeco(r) {
   const rows = uSecRows(r, /^decoration$/i).slice(0, 4);
   if (!rows.length) return [["x", tx("u_v_deco"), null]];
-  return rows.map(x => { const [l, v] = uTr(r, x); return ["x", l, esc(uVal(v, x.l)), true]; });
+  /* 17 Dec 2026: "Container IML length" and "170.3 mm" instead of "Container In Mould Label length (mm)", which a card
+     cut off; the TDS's own name stays on the product page */
+  return rows.map(x => { const [l, v] = uTr(r, x), d = uDecoCell(l, uVal(v, x.l)); return ["x", d.l, d.v, true, l]; });
 }
 function uValsHTML(cells) {
   const so = U.sort && U.sort !== "code" ? U.sort[0] : "", dir = U.sort.endsWith("-") ? " ↓" : " ↑";
   /* 1.3.1: a value made of two numbers (L × W, or a from-to range) is set a little smaller, so its numbers stay on one line */
-  return `<div class="uvals">${cells.map(([k, l, v, txt]) => `<div class="${v == null ? "na" : ""}${so && so === k ? " sc" : ""}${txt ? " tx" : ""}${v != null && !txt && /×| – /.test(v) ? " lg" : ""}"><small>${esc(l)}${so && so === k ? dir : ""}</small><b>${v == null ? "–" : v}</b></div>`).join("")}</div>`;
+  return `<div class="uvals">${cells.map(([k, l, v, txt, title]) => `<div class="${v == null ? "na" : ""}${so && so === k ? " sc" : ""}${txt ? " tx" : ""}${v != null && !txt && /×| – /.test(v) ? " lg" : ""}"><small${title ? ` title="${esc(title)}"` : ""}>${esc(l)}${so && so === k ? dir : ""}</small><b>${v == null ? "–" : v}</b></div>`).join("")}</div>`;
 }
 
 /* ---- the list: data sheets of one code fold into one product ---- */
@@ -8127,7 +8147,9 @@ function uTableHTML(groups) {
     const lw = F[0].length_mm ? (() => { const a = uTolOf([r], "length_mm"), b = F[0].width_mm ? uTolOf([r], "width_mm") : a; return a === b ? tl(n0(F[0].length_mm) + (F[0].width_mm ? " × " + n0(F[0].width_mm) : ""), a) : tl(n0(F[0].length_mm), a) + " × " + tl(n0(F[0].width_mm), b); })() : null;
     const dd = plain(pick("top_diameter_mm"), n0) != null ? tl(plain(pick("top_diameter_mm"), n0), uTolOf(g, "top_diameter_mm")) : lw;
     const pk = F.some(f => f.units_per_pallet != null) ? "units_per_pallet" : "units_per_pallet_box";
-    return new Map([["c", tl(plain(pick("capacity_ml"), n0), uTolOf(g, "capacity_ml"))], ["d", dd], ["h", tl(plain(pick("height_mm"), n0), uTolOf(g, "height_mm"))], ["w", tl(plain(pick("weight_g"), n0), uTolOf(g, "weight_g"))], ["lw", tl(plain(pick("lid_weight_g"), n0), uTolOf(g, "lid_weight_g"))], ["p", tl(plain(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), n0), uTolOf(g, pk))]]);
+    /* 17 Dec 2026: with two or more lids, each lid's weight in the TDS's order, as on the cards */
+    const lr = uLidRanges(g), lidW = lr ? lr.map(x => tl(x.num, x.tol)).join(" / ") : tl(plain(pick("lid_weight_g"), n0), uTolOf(g, "lid_weight_g"));
+    return new Map([["c", tl(plain(pick("capacity_ml"), n0), uTolOf(g, "capacity_ml"))], ["d", dd], ["h", tl(plain(pick("height_mm"), n0), uTolOf(g, "height_mm"))], ["w", tl(plain(pick("weight_g"), n0), uTolOf(g, "weight_g"))], ["lw", lidW], ["p", tl(plain(F.map(f => f.units_per_pallet != null ? f.units_per_pallet : f.units_per_pallet_box), n0), uTolOf(g, pk))]]);
   };
   const row = (g, sub) => {
     const r = g[0], id = esc(r.id), sel = uSel(g), map = cellsOf(g), n = g.length, checks = uChecksOf(g);
@@ -8189,7 +8211,8 @@ function uRbar(list, q) {
   if (plain) {
     const secs = document.querySelector("#results .usecnav") ? `<button type="button" class="usortb sm usecb" data-u="sections" aria-haspopup="dialog">${esc(tx("u_sections"))}${uSvg('<path d="M6 9l6 6 6-6"/>', 13, 2.8)}</button>` : "";
     el.className = "urbar plain";
-    el.innerHTML = `<div class="ucount"><span><b>${esc(n.toLocaleString(locale()))}</b> ${esc(tx("u_sheetsW", n))}</span><span class="sp"></span>${secs}${sortBtn}${tblBtn}</div>`;
+    /* 17 Dec 2026: the products too, "298 data sheets (282 products)": beside it on a laptop, small under it on a phone */
+    el.innerHTML = `<div class="ucount"><span class="ucn"><span><b>${esc(n.toLocaleString(locale()))}</b> ${esc(tx("u_sheetsW", n))}</span> <small>${esc(tx("u_prodsP", p))}</small></span><span class="sp"></span>${secs}${sortBtn}${tblBtn}</div>`;
     uSecWatch();
     return;
   }
@@ -8425,7 +8448,8 @@ function uCertRow(c, plant) {
 }
 function uListAnd(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " " + tx("u_and") + " " + a[a.length - 1] : a.join(""); }
 function uCertsPage() {
-  let h = `<div class="upg-h"><h1>${esc(tx("u_certsTitle"))}</h1><p>${esc(tx("u_certsNote"))}</p></div><div class="upg-list ucerts">`;
+  /* 17 Dec 2026: with the date the list was last checked against SharePoint */
+  let h = `<div class="upg-h"><h1>${esc(tx("u_certsTitle"))}</h1><p>${esc(tx("u_certsNote"))}</p>${uCertsFresh()}</div><div class="upg-list ucerts">`;
   if (!S.certs || !S.certs.plants) h += `<div class="uempty">${esc(tx("u_certsWait"))}</div>`;
   else {
     if (!U.certOpen) U.certOpen = new Set([U_PLANTS[0][0]]);
@@ -8449,7 +8473,7 @@ function uChecksPage() {
   const plants = U_PLANTS.filter(([p]) => all.some(r => plantKeyU(r) === p));
   if (U.ckPlant && !plants.some(([p]) => p === U.ckPlant)) U.ckPlant = "";
   const list = U.ckPlant ? all.filter(r => plantKeyU(r) === U.ckPlant) : all;
-  let h = `<div class="upg-h"><h1>${esc(tx("u_checksTitle"))} <span class="uwarn st">${all.length}</span></h1><p>${esc(tx("u_checksNote"))}</p>
+  let h = `<div class="upg-h"><h1>${esc(tx("u_checksTitle"))} <span class="uwarn st">${all.length}</span></h1><p>${esc(tx("u_checksNote"))}</p>${uDataFresh()}
     <div class="uwrapc">${[["", "u_allPlants"]].concat(plants).map(([p, k]) => `<button type="button" class="uchip${U.ckPlant === p ? " on" : ""}" data-uckplant="${esc(p)}" aria-pressed="${U.ckPlant === p}">${esc(p ? plantLabel(S.recs.find(r => plantKeyU(r) === p)) : tx(k))}</button>`).join("")}</div></div><div class="upg-list uchecks">`;
   h += list.map(r => `<article class="ucard uckcard" data-uopen="${esc(r.id)}"><div class="uc-h"><span class="ucode">${esc(r.code)}</span><span class="uc-pl">${esc(plantLabel(r))}</span><span class="sp"></span>${U_IC.chev}</div><p class="uc-d">${vw(r).checks.map(esc).join(" ")}</p><div class="uacts"><button type="button" class="ubtn xs" data-open="${esc(r.id)}">${esc(tx("u_openTds"))}</button>${r._removed ? "" : `<button type="button" class="ubtn xs" data-ureport="${esc(r.id)}">${esc(tx("u_report"))}</button>`}</div></article>`).join("");
   $("#results").innerHTML = h + "</div>";
@@ -8476,7 +8500,7 @@ function uShowroomPage() {
   else {
     /* the chips scroll sideways: keep them where they were when one is tapped */
     const row = $("#results .upg-h .uwrapc"), left = row ? row.scrollLeft : 0;
-    $("#results").innerHTML = `<div class="upg-h"><h1>${esc(tx("u_showTitle"))}</h1><p>${esc(tx("u_showNote"))}</p>
+    $("#results").innerHTML = `<div class="upg-h"><h1>${esc(tx("u_showTitle"))}</h1><p>${esc(tx("u_showNote"))}</p>${uDataFresh()}
     <label class="uxp-search">${uSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 20)}<span class="vh">${esc(tx("u_showPh"))}</span><input id="uxq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${esc(tx("u_showPh"))}" value="${esc(U.xq)}"></label>
     <div class="uwrapc" role="group" aria-label="${esc(tx("u_showTitle"))}">${[""].concat(U_XCATS).map(k => `<button type="button" class="uchip${U.xcat === k ? " on" : ""}" data-uxcat="${k}" aria-pressed="${U.xcat === k}">${esc(tx(k ? "u_xc_" + k : "u_all"))}</button>`).join("")}</div></div>${grid}`;
     const row2 = $("#results .upg-h .uwrapc"); if (row2 && left) row2.scrollLeft = left;
@@ -8720,9 +8744,13 @@ function uPicsOf(r, kind) {
   const figs = st.figs.map((x, i) => [x, i]).filter(([x]) => x.kind === kind);
   if (!figs.length) return `<p class="vnone">${esc(tx(kind === "photo" ? "u_noPhoto" : "u_noDrawing"))}</p>`;
   const img = x => `<img src="${x.url}" width="${x.w}" height="${x.h}" style="max-width:min(100%,${x.w}px)" alt="${esc(r.code + " · " + picName(x))}">`;
+  /* 17 Dec 2026: pictures cut from an older version of the TDS say so (the daily update brings the new TDS, its pictures
+     are cut by hand), as the Photos view always did */
+  const vn = v => clean(v).replace(/\s+/g, " ").trim();
+  const old = st.version && r.version && vn(st.version) !== vn(r.version) ? `<div class="check" style="margin:0 0 10px"><b>${esc(tx("dataCheck"))}</b><span>${esc(tx("picsOld", st.version))}</span></div>` : "";
   /* 1.3.1: a photo is shown as it is, with no Enlarge button and no full-screen view; drawings keep Enlarge */
-  if (kind === "photo") return figs.map(([x]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics">${img(x)}</div></figure>`).join("");
-  return figs.map(([x, i]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics"><button type="button" data-pic="${esc(r.id)}" data-i="${i}" aria-label="${esc(picName(x) + " · " + tx("picOpen"))}">${img(x)}</button></div><figcaption class="upcap"><span class="note">${esc(tx("u_realSize", x.w, x.h, x.page || 1))}</span><button type="button" class="ubtn xs" data-pic="${esc(r.id)}" data-i="${i}">${esc(tx("u_enlarge"))}</button></figcaption></figure>`).join("");
+  if (kind === "photo") return old + figs.map(([x]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics">${img(x)}</div></figure>`).join("");
+  return old + figs.map(([x, i]) => `<figure class="pic" style="margin:0 0 12px"><div class="pics"><button type="button" data-pic="${esc(r.id)}" data-i="${i}" aria-label="${esc(picName(x) + " · " + tx("picOpen"))}">${img(x)}</button></div><figcaption class="upcap"><span class="note">${esc(tx("u_realSize", x.w, x.h, x.page || 1))}</span><button type="button" class="ubtn xs" data-pic="${esc(r.id)}" data-i="${i}">${esc(tx("u_enlarge"))}</button></figcaption></figure>`).join("");
 }
 function uVisInner(r) {
   if (U.vis === "photo") { const src = xpPhotoSrc(r); return (src ? `<div class="xp-frame">${xpImg(src, true, r.code)}</div>` : "") + uPicsOf(r, "photo"); }
@@ -9202,6 +9230,78 @@ function uTolOf(g, key, div) {
 function uUnitT(num, unit, tol) {
   if (!tol) return unit ? uUnit(num, unit) : esc(num);
   return `${esc(num)} <i><span class="tl">${esc(tol)}</span>${unit ? " " + esc(unit) : ""}</i>`;
+}
+
+/* ==================== TDS Expert, 17 Dec 2026: every tab says how fresh its data is ====================
+   (1) Certificates: when the list was last checked against SharePoint (the daily update checks the certificate folders
+   from 17 Dec 2026 on; before that the list changed only by hand, which is how renewed certificates showed as expired),
+   amber when that is more than 4 days ago. (2) 3D showroom and Data checks: the date of the data, as at the top of
+   Products, which phones do not show on those tabs. (3) Photos and drawings on the product pages say when they come from
+   an older version of the TDS. (4) Decoration cards: "IML" for "In Mould Label", and the unit next to the number, so the
+   names fit. (5) Info cards: one weight per lid when the TDS gives two or more lids. (6) Above the list: the number of
+   products next to the number of data sheets. */
+Object.assign(I18N.en, {
+  u_certsChecked: d => "Checked against SharePoint on " + d, u_certsList: d => "Certificate list of " + d, u_dataDate: d => "Data of " + d,
+  u_lidN: i => "Lid " + i + " weight", u_prodsP: n => "(" + n.toLocaleString(locale()) + (n === 1 ? " product)" : " products)"),
+  "act_certificate renewed": "certificate renewed", "act_certificate new": "new certificate", "act_certificate updated": "certificate updated",
+  "act_certificate removed": "certificate removed", "act_certificate could not read": "certificate could not be read"
+});
+Object.assign(I18N.el, {
+  u_certsChecked: d => "Έλεγχος στο SharePoint στις " + d, u_certsList: d => "Λίστα πιστοποιητικών της " + d, u_dataDate: d => "Δεδομένα της " + d,
+  u_lidN: i => "Βάρος καπακιού " + i, u_prodsP: n => "(" + n.toLocaleString(locale()) + (n === 1 ? " προϊόν)" : " προϊόντα)"),
+  "act_certificate renewed": "ανανεώθηκε πιστοποιητικό", "act_certificate new": "νέο πιστοποιητικό", "act_certificate updated": "ενημερώθηκε πιστοποιητικό",
+  "act_certificate removed": "αφαιρέθηκε πιστοποιητικό", "act_certificate could not read": "δεν διαβάστηκε πιστοποιητικό"
+});
+/* a date line under a page title: green, or amber when the date is more than 4 days old (the daily update stopped) */
+function uFreshHTML(text, at) {
+  const t = at ? new Date(at).getTime() : NaN, old = NATIVE && isFinite(t) && Date.now() - t > 4 * 864e5;
+  return `<p class="ufresh${old ? " old" : ""}"><span class="dot" aria-hidden="true"></span><span>${esc(text)}</span></p>`;
+}
+function uCertsFresh() {
+  const at = (S.syncMeta && S.syncMeta.certsCheckedAt) || (S.certs && S.certs.checkedAt) || "";
+  if (at) return uFreshHTML(tx("u_certsChecked", fmtDate(at, true)), at);
+  const d = S.certs && S.certs.updated;
+  return d ? uFreshHTML(tx("u_certsList", fmtDate(d)), d) : "";
+}
+function uDataFresh() { const d = uDataDate(); return d ? uFreshHTML(tx("u_dataDate", fmtDate(d)), d) : ""; }
+/* the lids' weights as the TDS prints them, in its order: one row per lid ("Lid 10.2 lt (TBL1020) weight"), or one row
+   with two weights ("Lid weight (TB089 / TBF089)": 7.1 ± 0.4 gr / 6.2 ± 0.3 gr). Empty with fewer than two, so a
+   product with one lid keeps its one "Lid weight" */
+function uLidWeights(r) {
+  if (!r || (r.facts || {}).is_lid) return [];
+  const out = [];
+  for (const s of r.sections) {
+    if (!/^product$/i.test(s.title)) continue;
+    for (const [l, v] of s.rows) {
+      if (!/^lids?\b/i.test(l) || !/weight/i.test(l)) continue;
+      const parts = splitWeight(v), names = altNames(l, parts.length);
+      parts.forEach((p, i) => {
+        const m = p.text.match(/(?:±|\+\/-|\+-)\s*(\d+(?:[.,]\d+)?)\s*(%)?/);
+        out.push({ g: p.g, tol: m ? "± " + nT(parseFloat(m[1].replace(",", "."))) + (m[2] ? "%" : "") : "", name: names[i] || l });
+      });
+    }
+  }
+  return out.length > 1 ? out : [];
+}
+/* for one product or a group of its data sheets: [{ label, num ("7.1", or "7.1 – 7.3" for a group), tol, name }, ...],
+   or null when the data sheets don't all give the same number of lids */
+function uLidRanges(g) {
+  const L = g.map(uLidWeights), k = L[0].length;
+  if (k < 2 || L.some(x => x.length !== k)) return null;
+  return L[0].map((x, i) => {
+    const tols = new Set(L.map(y => y[i].tol));
+    return { label: tx("u_lidN", i + 1), num: uSpan(L.map(y => y[i].g), (a, b) => b == null ? n0(a) : n0(a) + " – " + n0(b)), tol: tols.size === 1 ? x.tol : "", name: x.name };
+  });
+}
+/* the cards' cells: [label, value html, TDS name] */
+function uLidCells(g) { const L = uLidRanges(g); return L ? L.map(x => [x.label, uUnitT(x.num, "g", x.tol), x.name]) : null; }
+/* a decoration row on a card: "IML" for "In Mould Label" (Greek: "IML" for "ετικέτα IML"), and a unit in brackets
+   moves next to its number ("Container IML length", "170.3 mm") */
+function uDecoCell(label, val) {
+  const l = String(label || "").replace(/\bIn[\s-]*Mou?ld(?:[\s-]*Label(?:s|l?ing)?)?\b/gi, "IML").replace(/ετικέτας?\s+IML/gi, "IML").replace(/\s{2,}/g, " ").trim();
+  const v = String(val == null ? "" : val).trim(), m = /^(.*?)\s*\((mm|cm)\)\s*$/i.exec(l);
+  if (m && m[1] && /^\d[\d.,]*(?:\s*(?:×|x|–|-)\s*\d[\d.,]*)*(?:\s*±\s*\d[\d.,]*\s*%?)?$/i.test(v)) return { l: m[1], v: uUnit(v, m[2].toLowerCase()) };
+  return { l, v: esc(v) };
 }
 
 /* ---------------- boot ---------------- */

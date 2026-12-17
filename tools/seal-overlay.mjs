@@ -3206,6 +3206,41 @@ for (const [id, doc] of Object.entries(given)) {
 }
 var sync = input.sync && typeof input.sync === "object" ? input.sync : null;
 if (!sync) fail("The run file has no sync document (meta/sync).");
+var DATE = /^\d{4}-\d{2}-\d{2}$/;
+var KINDS = ["certificate", "scorecard", "annex"];
+function certProblems(c) {
+  if (!c || typeof c !== "object" || Array.isArray(c) || !c.plants || typeof c.plants !== "object" || Array.isArray(c.plants)) return ["the list has no plants"];
+  const out = [];
+  let n = 0;
+  if (c.updated != null && !DATE.test(String(c.updated))) out.push("updated must be YYYY-MM-DD");
+  for (const [plant, list] of Object.entries(c.plants)) {
+    if (!plant.includes("|") || !Array.isArray(list)) {
+      out.push(`${plant}: not a plant list`);
+      continue;
+    }
+    for (const x2 of list) {
+      const where = `${plant} / ${x2 && (x2.name || x2.file) || "?"}`;
+      if (!x2 || typeof x2 !== "object" || Array.isArray(x2)) {
+        out.push(`${where}: not a certificate`);
+        continue;
+      }
+      n++;
+      if (!x2.name || !x2.type) out.push(`${where}: name and type are needed`);
+      for (const k of ["issued", "until"]) if (x2[k] != null && x2[k] !== "" && !DATE.test(String(x2[k]))) out.push(`${where}: ${k} must be YYYY-MM-DD`);
+      if (x2.url && !String(x2.url).startsWith("https://thrace.sharepoint.com/")) out.push(`${where}: the link must be a thrace.sharepoint.com link`);
+      if (x2.kind != null && !KINDS.includes(x2.kind)) out.push(`${where}: kind must be certificate, scorecard or annex`);
+    }
+  }
+  if (!n) out.push("the list holds no certificates");
+  return out;
+}
+var certs = null;
+if (input.certs != null) {
+  const problems = certProblems(input.certs);
+  if (problems.length) console.log(`Certificates not published: ${problems.slice(0, 8).join("; ")}${problems.length > 8 ? ` (and ${problems.length - 8} more)` : ""}.`);
+  else certs = input.certs;
+}
+var certCount = certs ? Object.values(certs.plants).reduce((a, l) => a + l.length, 0) : 0;
 var publicKey = readFileSync(keyPath, "utf8").trim();
 var published = (/* @__PURE__ */ new Date()).toISOString().replace(/\.\d+Z$/, "Z");
 var manifestPath = join(outDir, "manifest.json");
@@ -3218,15 +3253,16 @@ try {
 var files = manifest && manifest.v === 2 && Array.isArray(manifest.files) ? manifest.files : [];
 var count = Object.keys(records).length;
 var file = "";
-if (count) {
+if (count || certs) {
   mkdirSync(join(outDir, "changes"), { recursive: true });
   const stamp = published.replace(/:/g, "-");
   for (let n = 0; !file || existsSync(join(outDir, file)); n++) file = `changes/${stamp}${n ? "-" + n : ""}.json`;
-  const env = seal(publicKey, "changes", published, { published, records });
+  const env = seal(publicKey, "changes", published, certs ? { published, records, certs } : { published, records });
   writeFileSync(join(outDir, file), JSON.stringify(env) + "\n");
   files.push({ file, version: published, records: count });
 }
 var syncEnv = seal(publicKey, "sync", published, { published, sync });
 writeFileSync(manifestPath, JSON.stringify({ v: 2, version: published, published, sync: syncEnv, files }, null, 1) + "\n");
 if (existsSync(join(outDir, "overlay.json"))) rmSync(join(outDir, "overlay.json"));
-console.log(count ? `Published ${count} data sheet(s) in ${file} and the sync of ${published}.` : `Published the sync of ${published} (no data sheets changed).`);
+var what = [count ? `${count} data sheet(s)` : "", certs ? `the certificates (${certCount})` : ""].filter(Boolean).join(" and ");
+console.log(file ? `Published ${what} in ${file} and the sync of ${published}.` : `Published the sync of ${published} (no data sheets changed).`);

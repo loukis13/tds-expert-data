@@ -9,7 +9,8 @@ Daily changes for the TDS Expert phone app, published by the TDS Expert sync eve
 - `tools/seal-overlay.mjs` is the sealer the sync uses (one file, needs only Node.js), with the app's public key in
   `tools/public-key.txt`. The public key can lock data but cannot open it.
 
-The app checks this repository when it opens (at most every 3 hours). Do not edit the files by hand.
+The app checks this repository when it opens and every hour while it is open (computers since 17 Dec 2026; phones from
+their next build, before that at most every 3 hours). Do not edit the files by hand.
 
 Installing the app: **https://tds-expert-app.com/** (the page is in `docs/`). Android phones download
 `TDS-Expert.apk` from the latest [release](https://github.com/loukis13/tds-expert-data/releases/latest); the release is
@@ -32,11 +33,14 @@ After new screens are built in tds-expert-app ("Update packages and screens"), r
 `python tools/build-preview.py ../tds-expert-app/src/generated/webapp.ts <app version>` and commit `docs/app/index.html`
 and `docs/preview/app.html`.
 
-Plant certificates and app settings (who gets problem reports): `python tools/publish-certs.py
-../tds-expert-app/source/data/certs.json` seals them like the data sheets into a new `changes/` file and adds it to
-`manifest.json`; phones and computers pick it up with their next data check. Run it again when a certificate is renewed
-or the report address changes, then push. `tools/tdsseal.py` is the same lock in plain Python
-(`python tools/tdsseal.py --selftest` checks it against the published test vectors).
+Plant certificates: since 17 Dec 2026 the daily sync checks the plants' CERTIFICATES folders on SharePoint every
+weekday and, when a certificate changed, puts the whole list into its run (`"certs"` in the run file); `tools/seal-overlay.mjs`
+seals it into the same `changes/` file as the data sheets (a list that fails its checks is left out, with the reason,
+and the data sheets still go out). App settings (who gets problem reports and Ask Quality emails): `python
+tools/publish-certs.py ../tds-expert-app/source/data/certs.json --config-only`, then push; phones and computers pick
+it up with their next data check. The certificates of that file are older than the daily list, so publishing them
+needs `--force`. `tools/tdsseal.py` is the same lock in plain Python (`python tools/tdsseal.py --selftest` checks it
+against the published test vectors).
 
 Photos and drawings for the app's **Focus on > Photos & drawings** view: `img/` holds one locked file per data sheet
 with the product photo(s) and drawing(s) cut from its English TDS PDF exactly as printed (rendered at 216 dpi, cropped to

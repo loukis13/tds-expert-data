@@ -60,6 +60,7 @@
     return { bundle: changed ? next : cur, changed: changed };
   }
   async function checkUpdate() {
+    lastCheck = Date.now();
     try {
       var man = JSON.parse(await getText("manifest.json?t=" + Date.now()));
       var r = await applyManifest(overlay, man), at = new Date().toISOString();
@@ -70,6 +71,25 @@
       return { offline: true, checkedAt: ls(CHECKED) || "" };
     }
   }
+  /* 17 Dec 2026: a computer keeps the app open for days, and until now it looked for new data only when it started, so
+     a renewed certificate published at noon was not seen until the next day. It now also looks when its window comes
+     back to the front (at most every 15 minutes), when the connection comes back, and every hour while it is open. New
+     data redraws every tab: Products, Certificates, 3D showroom and Data checks. */
+  var lastCheck = 0, started = false, AGAIN_MS = 15 * 60 * 1000, EVERY_MS = 60 * 60 * 1000;
+  function backgroundCheck() {
+    checkUpdate().then(function (r) {
+      if (r.overlay) send({ type: "update", overlay: r.overlay, checkedAt: r.checkedAt });
+      else if (r.checkedAt && !r.offline) send({ type: "updateStatus", state: "none", checkedAt: r.checkedAt });
+    });
+  }
+  function checkAgain(wait) {
+    if (!started || document.visibilityState === "hidden" || Date.now() - lastCheck < wait) return;
+    backgroundCheck();
+  }
+  document.addEventListener("visibilitychange", function () { checkAgain(AGAIN_MS); });
+  window.addEventListener("focus", function () { checkAgain(AGAIN_MS); });
+  window.addEventListener("online", function () { checkAgain(0); });
+  setInterval(function () { checkAgain(EVERY_MS - 60 * 1000); }, 5 * 60 * 1000);
 
   /* Copying has to happen while this window still has the focus: once the Copilot or Claude window opens, the browser
      refuses to write to the clipboard (that was why nothing was pasted before 2 Dec 2026). So the text is copied at
@@ -201,10 +221,8 @@
           send(Object.assign({ type: "init" }, settings, { sk: ls(KEY) || null, overlay: overlay, checkedAt: ls(CHECKED) || "" }));
           break;
         case "loaded":
-          checkUpdate().then(function (r) {
-            if (r.overlay) send({ type: "update", overlay: r.overlay, checkedAt: r.checkedAt });
-            else if (r.checkedAt && !r.offline) send({ type: "updateStatus", state: "none", checkedAt: r.checkedAt });
-          });
+          started = true;
+          backgroundCheck();
           break;
         case "unlocked": if (typeof m.sk === "string") ls(KEY, m.sk); break;
         case "forget": ls(KEY, null); if (m.reload) location.reload(); break;
