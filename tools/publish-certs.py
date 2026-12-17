@@ -4,16 +4,20 @@ Publishes the plant certificates and the app settings for TDS Expert (phone app 
 the data sheets: a new changes/<stamp>.json holding { published, records: {}, certs, config }, added to manifest.json.
 The daily sync keeps it (it only ever adds files); the app uses the newest certificates and settings it finds.
 
-  python tools/publish-certs.py ../tds-expert-app/source/data/certs.json
   python tools/publish-certs.py ../tds-expert-app/source/data/certs.json --config-only   (only the settings; the
       certificates already published stay as they are)
+  python tools/publish-certs.py ../tds-expert-app/source/data/certs.json --force   (the certificates too)
+
+Since 17 Dec 2026 the daily update (TDS Expert sync) checks the certificate folders on SharePoint every weekday and
+publishes the certificates itself (meta/certs in the TDS Expert database), so this file's list goes out of date. Publishing
+it would put its older list back on every phone and computer: that is why the certificates need --force.
 
 The input stays in the private tds-expert-app repository and is never copied here unlocked. Its format:
   { "certs": { "updated": "YYYY-MM-DD", "plants": { "<company>|<plant>": [ { "type", "name", "number", "body",
       "issued": "YYYY-MM-DD", "until": "YYYY-MM-DD" or null, "url", "kind": "certificate"|"scorecard"|"annex" } ] } },
     "config": { "reportTo": "<email address that gets problem reports>",
                 "qualityTo": "<email address that gets Ask Quality emails about expired certificates (1.3.4)>" } }
-Run it again whenever a certificate is renewed or the report address changes; then commit and push this repository.
+Run it with --config-only when an email address changes; then commit and push this repository.
 Needs only Python 3 (standard library) and tools/public-key.txt, which can lock data but never open it.
 """
 import json
@@ -26,9 +30,9 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import tdsseal  # noqa: E402
 
-if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--config-only"):
+if len(sys.argv) != 3 or sys.argv[2] not in ("--config-only", "--force"):
     sys.exit(__doc__)
-config_only = len(sys.argv) == 3
+config_only = sys.argv[2] == "--config-only"
 data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 certs, config = data.get("certs"), data.get("config", {})
 
